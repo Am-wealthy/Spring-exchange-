@@ -1,0 +1,428 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated student profile containing registration details and PII, accessible only to the owning user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "gender": {
+          "type": "string",
+          "enum": ["Male", "Female"],
+          "maxLength": 16
+        },
+        "level": {
+          "type": "string",
+          "enum": ["ND1", "ND2", "HND1", "HND2"],
+          "maxLength": 16
+        },
+        "matricNumber": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "department": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "hostelZone": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "roomNumber": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "availability": {
+          "type": "string",
+          "enum": ["Free Now", "In Lecture Hall"],
+          "maxLength": 32
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 350000
+        },
+        "hasCustomAvatar": {
+          "type": "boolean"
+        },
+        "registrationCompleted": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "name", "updatedAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Non-PII public campus vendor identity used to synchronize uploaded profile avatars across listings, videos, and seller storefronts.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 350000
+        },
+        "department": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "level": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "availability": {
+          "type": "string",
+          "enum": ["Free Now", "In Lecture Hall"],
+          "maxLength": 32
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "avatarUrl", "isPublic", "updatedAt"]
+    },
+    "CampusListing": {
+      "title": "CampusListing",
+      "description": "Student-published product or skill listing in the campus marketplace.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sellerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sellerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "sellerAvatarUrl": {
+          "type": "string",
+          "maxLength": 350000
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "listingType": {
+          "type": "string",
+          "enum": ["product", "skill"],
+          "maxLength": 16
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "price": {
+          "type": "number"
+        },
+        "department": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "level": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "zone": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "locationDetails": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "availability": {
+          "type": "string",
+          "enum": ["Free Now", "In Lecture Hall"],
+          "maxLength": 32
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500000
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "deliveryAvailable": {
+          "type": "boolean"
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "sellerId", "sellerName", "title", "listingType", "category", "price", "isActive", "createdAt", "updatedAt"]
+    },
+    "CampusFlashDrop": {
+      "title": "CampusFlashDrop",
+      "description": "Time-limited slashed-price Flash Hostel Drop published by a student seller.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sellerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sellerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "sellerAvatarUrl": {
+          "type": "string",
+          "maxLength": 350000
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "originalPrice": {
+          "type": "number"
+        },
+        "price": {
+          "type": "number"
+        },
+        "minutesLeft": {
+          "type": "number"
+        },
+        "tag": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500000
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "sellerId", "sellerName", "title", "originalPrice", "price", "isActive", "createdAt", "updatedAt"]
+    },
+    "CampusOrderRecord": {
+      "title": "CampusOrderRecord",
+      "description": "Student marketplace order and Squad payment status record restricted to buyer and seller.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orderNumber": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64
+        },
+        "buyerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sellerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "listingId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "listingTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "listingType": {
+          "type": "string",
+          "enum": ["product", "skill"],
+          "maxLength": 16
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "price": {
+          "type": "number"
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "buyerName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "sellerName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "deliveryLocation": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 400
+        },
+        "orderNote": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Order Placed",
+            "Confirmed by Vendor",
+            "Preparing / Out for Delivery",
+            "Completed & Received",
+            "Disputed",
+            "Refunded"
+          ],
+          "maxLength": 40
+        },
+        "statusNote": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["Paid via Squad", "Awaiting Squad Payment", "Payment Failed"],
+          "maxLength": 40
+        },
+        "paymentReference": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "checkoutUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "orderNumber",
+        "buyerId",
+        "sellerId",
+        "listingTitle",
+        "listingType",
+        "price",
+        "quantity",
+        "deliveryLocation",
+        "status",
+        "paymentStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private student profile documents isolated by UID."
+    },
+    "/public_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Public vendor display names and avatar URLs without PII."
+    },
+    "/listings/{listingId}": {
+      "schema": { "$ref": "#/entities/CampusListing" },
+      "description": "Active student product and skill listings."
+    },
+    "/flash_drops/{dropId}": {
+      "schema": { "$ref": "#/entities/CampusFlashDrop" },
+      "description": "Active time-limited Flash Hostel Drops."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/CampusOrderRecord" },
+      "description": "Orders scoped to buyerId and sellerId."
+    }
+  }
+}

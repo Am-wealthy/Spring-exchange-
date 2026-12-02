@@ -1,0 +1,255 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #F8FAFC;
+    color: #0F172A;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html.dark body {
+    background-color: #020617;
+    color: #F1F5F9;
+  }
+
+  h1, h2, h3, .font-heading {
+    font-family: 'Cabinet Grotesk', 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.font-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@keyframes wsWaveRipple {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scaleX(0.92);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, -1.5px, 0) scaleX(1.015);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scaleX(1);
+  }
+}
+
+@keyframes wsWaterDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -1.5px, 0);
+  }
+}
+
+@keyframes wsBookLeftUnfold {
+  0% {
+    opacity: 0;
+    transform: translate3d(20px, 6px, 0) scaleX(0.18) scaleY(0.72) rotate(-14deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(-1px, -0.5px, 0) scaleX(1.02) scaleY(1.01) rotate(1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scaleX(1) scaleY(1) rotate(0deg);
+  }
+}
+
+@keyframes wsBookRightUnfold {
+  0% {
+    opacity: 0;
+    transform: translate3d(-20px, 6px, 0) scaleX(0.18) scaleY(0.72) rotate(14deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(1px, -0.5px, 0) scaleX(1.02) scaleY(1.01) rotate(-1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scaleX(1) scaleY(1) rotate(0deg);
+  }
+}
+
+@keyframes wsTurningPageSweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-14px, 14px, 0) scale(0.28) rotate(-24deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(1px, -1px, 0) scale(1.02) rotate(1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes wsCrossRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 44px, 0) scaleY(0.55);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) scaleY(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+}
+
+@keyframes wsCrossGlow {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.55);
+  }
+  60% {
+    opacity: 0.9;
+    transform: translate3d(0, 0, 0) scale(1.08);
+  }
+  100% {
+    opacity: 0.65;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes wsWordmarkSlideUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes wsSubtitleExpand {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scaleX(0.84);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scaleX(1);
+  }
+}
+
+@keyframes wsBylineFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.ws-anim-wave {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  will-change: transform, opacity;
+  animation-name: wsWaveRipple;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: forwards;
+}
+
+.ws-anim-water-drift {
+  will-change: transform;
+  animation: wsWaterDrift 4.8s ease-in-out 1.5s infinite;
+}
+
+.ws-anim-book-left {
+  opacity: 0;
+  transform-origin: 200px 132px;
+  will-change: transform, opacity;
+  animation: wsBookLeftUnfold 1320ms cubic-bezier(0.22, 1, 0.36, 1) 1200ms forwards;
+}
+
+.ws-anim-book-right {
+  opacity: 0;
+  transform-origin: 200px 132px;
+  will-change: transform, opacity;
+  animation: wsBookRightUnfold 1320ms cubic-bezier(0.22, 1, 0.36, 1) 1200ms forwards;
+}
+
+.ws-anim-turning-page {
+  opacity: 0;
+  transform-origin: 204px 128px;
+  will-change: transform, opacity;
+  animation: wsTurningPageSweep 1280ms cubic-bezier(0.22, 1, 0.36, 1) 1560ms forwards;
+}
+
+.ws-anim-cross {
+  opacity: 0;
+  transform-origin: 200px 135px;
+  will-change: transform, opacity;
+  animation: wsCrossRise 1520ms cubic-bezier(0.22, 1, 0.36, 1) 1440ms forwards;
+}
+
+.ws-anim-cross-glow {
+  opacity: 0;
+  transform-origin: center;
+  will-change: transform, opacity;
+  animation: wsCrossGlow 1300ms ease-out 1700ms forwards;
+}
+
+.ws-anim-wordmark {
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: wsWordmarkSlideUp 1100ms cubic-bezier(0.22, 1, 0.36, 1) 2200ms forwards;
+}
+
+.ws-anim-subtitle {
+  opacity: 0;
+  transform-origin: left center;
+  will-change: transform, opacity;
+  animation: wsSubtitleExpand 1160ms cubic-bezier(0.22, 1, 0.36, 1) 2800ms forwards;
+}
+
+.ws-anim-byline {
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: wsBylineFadeUp 1000ms cubic-bezier(0.22, 1, 0.36, 1) 3400ms forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-anim-wave,
+  .ws-anim-water-drift,
+  .ws-anim-book-left,
+  .ws-anim-book-right,
+  .ws-anim-turning-page,
+  .ws-anim-cross,
+  .ws-anim-cross-glow,
+  .ws-anim-wordmark,
+  .ws-anim-subtitle,
+  .ws-anim-byline {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+

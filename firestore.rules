@@ -1,0 +1,12 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Gozie Poly Connect uses Supabase (PostgreSQL + RLS + SECURITY DEFINER RPCs)
+    // as the single source of truth for all marketplace, wallet, order, and chat data.
+    // Firebase is used solely for Google Sign-In OAuth authentication, so all
+    // client-side Firestore reads and writes are strictly denied.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

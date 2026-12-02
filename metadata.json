@@ -1,0 +1,6 @@
+{
+  "name": "Spring Market",
+  "description": "Community e-commerce marketplace for Wordspring church members to buy, sell, and book trusted services and products within the church family.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
