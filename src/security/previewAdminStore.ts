@@ -4,11 +4,14 @@ import {
   getSchoolAdminEmail,
   getSchoolAdminPassword,
   getSuperAdminEmail,
+  getSuperAdminPassword,
   resolveRoleForVerifiedEmail,
   verifySchoolAdminCredentials,
   verifySuperAdminCredentials,
 } from './adminPolicy.ts';
 import { koboToNaira } from '../utils/marketplace.js';
+
+import { verifyPassword } from './crypto.ts';
 
 export interface PreviewAdminUser {
   id: number;
@@ -24,6 +27,7 @@ export interface PreviewAdminUser {
   avatarPublicId?: string | null;
   isActive: boolean;
   password?: string;
+  passwordHash?: string;
   createdAt: string;
 }
 
@@ -118,8 +122,10 @@ const previewRevenueLedger: PreviewRevenueLedgerEntry[] = [];
 let previewEntitySeq = 1;
 let previewUserSeq = 1;
 
-function sanitizePreviewUser(user: PreviewAdminUser): Omit<PreviewAdminUser, 'password'> {
-  const { password: _pw, ...safe } = user;
+function sanitizePreviewUser(
+  user: PreviewAdminUser
+): Omit<PreviewAdminUser, 'password' | 'passwordHash'> {
+  const { password: _pw, passwordHash: _ph, ...safe } = user;
   return safe;
 }
 
@@ -136,6 +142,92 @@ export function getPreviewSuperAdminUser() {
 export function getPreviewAdminUserById(id: number) {
   const found = previewUsersStore.find((u) => u.id === id);
   return found ? sanitizePreviewUser(found) : null;
+}
+
+export function isPreviewSuperAdminClaimed(): boolean {
+  if (getSuperAdminPassword()) return true;
+  const supa = previewUsersStore.find((u) => u.id === -100 || u.email === getSuperAdminEmail());
+  return Boolean(supa?.passwordHash);
+}
+
+export function registerPreviewMember(params: {
+  email: string;
+  passwordHash: string;
+  fullName: string;
+  department?: string | null;
+  level?: string | null;
+  registrationNumber?: string | null;
+}) {
+  const normalized = params.email.trim().toLowerCase();
+  if (!normalized || !params.passwordHash) {
+    return { error: 'Email and password are required.', status: 400 as const };
+  }
+
+  if (normalized === getSchoolAdminEmail()) {
+    return {
+      error: 'Forbidden: reserved Church Admin email cannot be registered publicly.',
+      status: 403 as const,
+    };
+  }
+
+  if (normalized === getSuperAdminEmail()) {
+    const supa = previewUsersStore.find((u) => u.id === -100 || u.email === normalized);
+    if (!supa || getSuperAdminPassword() || supa.passwordHash) {
+      return {
+        error: 'Forbidden: reserved Market Admin email cannot be registered publicly.',
+        status: 403 as const,
+      };
+    }
+    // One-time atomic preview claim before SUPER_ADMIN_PASSWORD is configured; locks immediately
+    supa.passwordHash = params.passwordHash;
+    if (params.fullName.trim()) {
+      supa.fullName = params.fullName.trim();
+    }
+    if (params.department) {
+      supa.department = params.department;
+    }
+    if (params.level) {
+      supa.level = params.level;
+    }
+    if (params.registrationNumber) {
+      supa.registrationNumber = params.registrationNumber;
+    }
+    return {
+      created: true as const,
+      claimedPreviewAdmin: true as const,
+      user: sanitizePreviewUser(supa),
+    };
+  }
+
+  const existing = previewUsersStore.find((u) => u.email === normalized);
+  if (existing) {
+    return {
+      error: 'An account with this email already exists.',
+      status: 409 as const,
+    };
+  }
+
+  const created: PreviewAdminUser = {
+    id: previewUserSeq++,
+    uid: `stu_${crypto.randomUUID()}`,
+    email: normalized,
+    fullName: params.fullName.trim(),
+    role: 'student',
+    gender: null,
+    department: params.department || null,
+    level: params.level || null,
+    registrationNumber: params.registrationNumber || null,
+    avatarUrl: null,
+    isActive: true,
+    passwordHash: params.passwordHash,
+    createdAt: new Date().toISOString(),
+  };
+  previewUsersStore.push(created);
+  return {
+    created: true as const,
+    claimedPreviewAdmin: false as const,
+    user: sanitizePreviewUser(created),
+  };
 }
 
 export function verifyPreviewPasswordLogin(email: string, password: string) {
@@ -162,6 +254,37 @@ export function verifyPreviewPasswordLogin(email: string, password: string) {
     return null;
   }
   return sanitizePreviewUser(matched);
+}
+
+export async function verifyPreviewPasswordLoginAsync(email: string, password: string) {
+  const normalized = email.trim().toLowerCase();
+  if (!normalized || !password) return null;
+
+  // Configured env secrets always override any fallback claim hash
+  if (verifySuperAdminCredentials(normalized, password)) {
+    return getPreviewSuperAdminUser();
+  }
+  if (verifySchoolAdminCredentials(normalized, password)) {
+    const defaultSchoolAdmin = previewUsersStore.find((u) => u.id === -101);
+    if (!defaultSchoolAdmin || !defaultSchoolAdmin.isActive || defaultSchoolAdmin.role !== 'school_admin') {
+      return null;
+    }
+    return sanitizePreviewUser(defaultSchoolAdmin);
+  }
+
+  if (normalized === getSuperAdminEmail() && getSuperAdminPassword()) {
+    return null;
+  }
+
+  const matched = previewUsersStore.find((u) => u.email === normalized);
+  if (!matched || !matched.isActive) return null;
+
+  if (matched.passwordHash) {
+    const valid = await verifyPassword(password, matched.passwordHash);
+    return valid ? sanitizePreviewUser(matched) : null;
+  }
+
+  return verifyPreviewPasswordLogin(normalized, password);
 }
 
 export function upsertPreviewGoogleUser(params: {
@@ -482,7 +605,7 @@ export function updatePreviewUserAvatar(
   userId: number,
   avatarUrl: string,
   avatarPublicId: string | null
-): { user: Omit<PreviewAdminUser, 'password'>; previousAvatarPublicId: string | null } | null {
+): { user: Omit<PreviewAdminUser, 'password' | 'passwordHash'>; previousAvatarPublicId: string | null } | null {
   const target = previewUsersStore.find((u) => u.id === userId);
   if (!target) return null;
   const previousAvatarPublicId = target.avatarPublicId ?? null;

@@ -24,11 +24,11 @@ export const BottomGmailPrompt: React.FC<BottomGmailPromptProps> = ({
       role="region"
       aria-label="Continue with your real Gmail"
     >
-      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
-        {/* Royal Blue Top Strip */}
-        <div className="bg-[#1D4ED8] text-white px-4 py-2.5 flex items-center justify-between gap-2">
+      <div className="bg-white dark:bg-[#0B1340] rounded-2xl shadow-2xl border border-slate-200 dark:border-[#1E2E7A] overflow-hidden">
+        {/* Midnight Navy Top Strip */}
+        <div className="bg-[#0B1340] border-b border-[#1D2B6F] text-white px-4 py-2.5 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <ShieldCheck className="w-4 h-4 text-emerald-300 flex-shrink-0" />
+            <ShieldCheck className="w-4 h-4 text-[#4CC417] flex-shrink-0" />
             <span className="font-heading font-extrabold text-xs sm:text-sm truncate">
               Continue with your Google Account
             </span>
@@ -64,7 +64,7 @@ export const BottomGmailPrompt: React.FC<BottomGmailPromptProps> = ({
           >
             {isSigningIn ? (
               <>
-                <Loader2 className="w-4 h-4 animate-spin text-[#1D4ED8]" />
+                <Loader2 className="w-4 h-4 animate-spin text-[#0B1340] dark:text-[#4CC417]" />
                 <span>Opening your Google accounts...</span>
               </>
             ) : (

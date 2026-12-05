@@ -27,6 +27,7 @@ import { OptimizedImage } from './OptimizedImage';
 import { VideoThumbnail } from './VideoThumbnail';
 import { ThemePreference } from '../utils/themePrefs';
 import { getLevelDisplayLabel, getZoneDisplayLabel } from '../utils/marketplace';
+import type { BackendAuthSuccessPayload } from '../utils/authValidation';
 
 export type ProfileSubPage = 'listings' | 'wallet' | 'services' | 'settings';
 
@@ -39,6 +40,7 @@ interface ProfileViewProps {
   onSelectVideo: (video: CampusVideo, openComments?: boolean) => void;
   onOpenPostChoice: () => void;
   onSignInGoogle?: () => void;
+  onBackendAuthenticated?: (payload: BackendAuthSuccessPayload) => Promise<void> | void;
   onOpenCompleteRegistration?: () => void;
   onSignOutGoogle?: () => void;
   onAdCreated?: (ad: CampusAd, boostedListingId?: string) => void;
@@ -61,6 +63,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   onSelectVideo,
   onOpenPostChoice,
   onSignInGoogle,
+  onBackendAuthenticated,
   onOpenCompleteRegistration,
   onSignOutGoogle,
   onAdCreated,
@@ -112,11 +115,11 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-5 space-y-6 w-full">
       {/* Incomplete Registration Reminder Banner */}
       {isPartial && onOpenCompleteRegistration && (
-        <div className="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
+        <div className="bg-[#EEF2FB] dark:bg-[#14205C] border border-[#C6D2EC] dark:border-[#24368A] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
           <div className="flex items-start gap-2.5 min-w-0">
-            <BellRing className="w-5 h-5 text-[#DC2626] flex-shrink-0 mt-0.5" />
-            <div className="text-xs text-amber-950 dark:text-amber-100 leading-relaxed">
-              <strong className="font-extrabold text-slate-900 dark:text-amber-50 block">
+            <BellRing className="w-5 h-5 text-[#2A7D0E] dark:text-[#4CC417] flex-shrink-0 mt-0.5" />
+            <div className="text-xs text-[#0B1340] dark:text-slate-100 leading-relaxed">
+              <strong className="font-extrabold text-[#0B1340] dark:text-white block">
                 Gmail Registered — Complete Your Member Registration
               </strong>
               <span>
@@ -127,7 +130,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           <button
             type="button"
             onClick={onOpenCompleteRegistration}
-            className="px-4 py-2 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white font-bold text-xs shadow-xs transition flex-shrink-0 cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-[#4CC417] hover:bg-[#5CD624] text-[#0B1340] font-extrabold text-xs shadow-xs transition flex-shrink-0 cursor-pointer"
           >
             Complete Registration
           </button>
@@ -136,12 +139,12 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 
       {/* Profile Card (or Sign-In Prompt when not registered) */}
       {!isSignedIn ? (
-        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xs p-6 sm:p-8 text-center space-y-4">
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-[#1D4ED8] dark:text-blue-400 flex items-center justify-center">
+        <div className="bg-white dark:bg-[#0B1340] rounded-3xl border border-slate-200 dark:border-[#1E2E7A] shadow-2xs p-6 sm:p-8 text-center space-y-4">
+          <div className="w-14 h-14 mx-auto rounded-2xl bg-[#EEF2FB] dark:bg-[#14205C] text-[#0B1340] dark:text-[#6BE33A] flex items-center justify-center">
             <ShieldCheck className="w-7 h-7" />
           </div>
           <div className="space-y-1 max-w-md mx-auto">
-            <h1 className="font-heading font-extrabold text-lg sm:text-xl text-slate-900 dark:text-slate-100">
+            <h1 className="font-heading font-extrabold text-lg sm:text-xl text-[#0B1340] dark:text-slate-100">
               Sign in to Create Your Member Profile
             </h1>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
@@ -152,7 +155,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             <button
               type="button"
               onClick={onSignInGoogle}
-              className="px-5 py-3 rounded-2xl bg-[#1D4ED8] hover:bg-blue-800 text-white font-bold text-sm shadow-sm transition inline-flex items-center gap-2 cursor-pointer"
+              className="px-5 py-3 rounded-2xl bg-[#0B1340] hover:bg-[#14205C] dark:bg-[#4CC417] dark:hover:bg-[#5CD624] text-white dark:text-[#0B1340] font-bold text-sm shadow-sm transition inline-flex items-center gap-2 cursor-pointer"
             >
               <Mail className="w-4 h-4" />
               <span>Sign In to Spring Market</span>
@@ -160,16 +163,17 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           )}
         </div>
       ) : (
-      <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xs overflow-hidden">
-        {/* Banner Top Accent in Royal Blue */}
-        <div className="h-20 sm:h-24 bg-gradient-to-r from-[#1D4ED8] to-indigo-800 relative">
+      <div className="bg-white dark:bg-[#0B1340] rounded-3xl border border-slate-200 dark:border-[#1E2E7A] shadow-2xs overflow-hidden">
+        {/* Banner Top Accent in Midnight Navy & Church Logo Gradient */}
+        <div className="h-20 sm:h-24 bg-gradient-to-r from-[#0B1340] via-[#14205C] to-[#1D2B6F] relative">
+          <div className="h-1 bg-[#4CC417]" />
           <div className="absolute top-3 left-4 right-4 flex items-center justify-between gap-2 flex-wrap">
             <div className="flex items-center gap-2">
               {isSignedIn && onSignInGoogle && (
                 <button
                   type="button"
                   onClick={onSignInGoogle}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/20 hover:bg-white/30 text-white text-[10px] font-bold backdrop-blur-md transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 text-white text-[10px] font-bold backdrop-blur-md transition cursor-pointer"
                 >
                   <UserCog className="w-3.5 h-3.5" />
                   <span>Switch Real Gmail</span>
@@ -187,14 +191,14 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               )}
             </div>
 
-            <div className="ml-auto flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/20 text-white text-[10px] font-bold backdrop-blur-md">
+            <div className="ml-auto flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 text-white text-[10px] font-bold backdrop-blur-md">
               <ShieldCheck
                 className={`w-3.5 h-3.5 ${
                   profile.registrationCompleted
-                    ? 'text-emerald-300'
+                    ? 'text-[#6BE33A]'
                     : isPartial
-                    ? 'text-amber-300'
-                    : 'text-blue-200'
+                    ? 'text-[#6BE33A]'
+                    : 'text-white/80'
                 }`}
               />
               <span>
@@ -220,10 +224,10 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                     loading="lazy"
                     decoding="async"
                     referrerPolicy="no-referrer"
-                    className="w-20 h-20 sm:w-22 sm:h-22 rounded-2xl object-cover border-4 border-white dark:border-slate-900 shadow-md bg-white dark:bg-slate-800"
+                    className="w-20 h-20 sm:w-22 sm:h-22 rounded-2xl object-cover border-4 border-white dark:border-[#0B1340] shadow-md bg-white dark:bg-[#14205C]"
                   />
                 ) : (
-                  <div className="w-20 h-20 sm:w-22 sm:h-22 rounded-2xl border-4 border-white dark:border-slate-900 shadow-md bg-blue-50 dark:bg-blue-950/60 text-[#1D4ED8] dark:text-blue-400 flex items-center justify-center">
+                  <div className="w-20 h-20 sm:w-22 sm:h-22 rounded-2xl border-4 border-white dark:border-[#0B1340] shadow-md bg-[#EEF2FB] dark:bg-[#14205C] text-[#0B1340] dark:text-[#6BE33A] flex items-center justify-center">
                     <User className="w-9 h-9" />
                   </div>
                 )}
@@ -249,7 +253,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                       }}
                       aria-label="Add or change profile photo from phone"
                       title="Upload profile photo from phone"
-                      className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-[#1D4ED8] hover:bg-blue-800 text-white border-2 border-white dark:border-slate-900 shadow-md flex items-center justify-center transition active:scale-95 cursor-pointer disabled:opacity-60"
+                      className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-[#4CC417] hover:bg-[#5CD624] text-[#0B1340] border-2 border-white dark:border-[#0B1340] shadow-md flex items-center justify-center transition active:scale-95 cursor-pointer disabled:opacity-60"
                     >
                       {isUpdatingAvatar ? (
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -260,11 +264,11 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   </>
                 )}
                 <span
-                  className={`absolute top-1 right-1 w-3.5 h-3.5 rounded-full border-2 border-white dark:border-slate-900 ${
+                  className={`absolute top-1 right-1 w-3.5 h-3.5 rounded-full border-2 border-white dark:border-[#0B1340] ${
                     !isSignedIn
-                      ? 'bg-amber-400'
+                      ? 'bg-slate-400'
                       : isFree
-                      ? 'bg-emerald-500'
+                      ? 'bg-[#4CC417]'
                       : 'bg-[#DC2626]'
                   }`}
                 />
@@ -272,11 +276,11 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 
               <div className="min-w-0 flex-1 pt-2.5 sm:pt-3">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h1 className="font-heading font-extrabold text-lg sm:text-xl text-slate-900 dark:text-slate-100 leading-snug break-words">
+                  <h1 className="font-heading font-extrabold text-lg sm:text-xl text-[#0B1340] dark:text-slate-100 leading-snug break-words">
                     {isSignedIn ? profile.name : 'Guest Member'}
                   </h1>
                   {isSignedIn && profile.gender ? (
-                    <span className="px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-[#1D4ED8] dark:text-blue-300 border border-blue-200 dark:border-blue-800 text-[10px] font-bold">
+                    <span className="px-2 py-0.5 rounded-full bg-[#EEF2FB] dark:bg-[#14205C] text-[#0B1340] dark:text-[#6BE33A] border border-[#C6D2EC] dark:border-[#24368A] text-[10px] font-bold">
                       {profile.gender}
                     </span>
                   ) : null}
@@ -298,28 +302,28 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               <button
                 type="button"
                 onClick={onSignInGoogle}
-                className="px-4 py-2.5 rounded-2xl bg-[#1D4ED8] hover:bg-blue-800 text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-2 self-start sm:self-end cursor-pointer"
+                className="px-4 py-2.5 rounded-2xl bg-[#0B1340] hover:bg-[#14205C] dark:bg-[#4CC417] dark:hover:bg-[#5CD624] text-white dark:text-[#0B1340] font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-2 self-start sm:self-end cursor-pointer"
               >
                 <Mail className="w-4 h-4" />
                 <span>Sign in with your Real Gmail</span>
               </button>
             ) : (
               /* Availability Status Toggle Switch */
-              <div className="bg-slate-50 dark:bg-slate-800/80 p-2 rounded-2xl border border-slate-200 dark:border-slate-700 flex-shrink-0 self-start sm:self-end">
-                <span className="block text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
+              <div className="bg-slate-50 dark:bg-[#14205C] p-2 rounded-2xl border border-slate-200 dark:border-[#24368A] flex-shrink-0 self-start sm:self-end">
+                <span className="block text-[10px] font-bold text-slate-500 dark:text-slate-300 uppercase tracking-wider mb-1">
                   My Live Status:
                 </span>
-                <div className="inline-flex rounded-xl bg-slate-200 dark:bg-slate-900 p-0.5">
+                <div className="inline-flex rounded-xl bg-slate-200 dark:bg-[#080E30] p-0.5">
                   <button
                     type="button"
                     onClick={() => onUpdateAvailability('Free Now')}
                     className={`px-3 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                       isFree
-                        ? 'bg-emerald-600 text-white shadow-xs'
+                        ? 'bg-[#4CC417] text-[#0B1340] shadow-xs font-extrabold'
                         : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
-                    <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
+                    <span className={`w-2 h-2 rounded-full ${isFree ? 'bg-[#0B1340]' : 'bg-white'} animate-pulse`} />
                     <span>Free Now</span>
                   </button>
 
@@ -347,9 +351,9 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           )}
 
           {/* Location, Gmail & Contact Info */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs pt-4 mt-4 border-t border-slate-100 dark:border-slate-800">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs pt-4 mt-4 border-t border-slate-100 dark:border-[#1E2E7A]">
             <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400 min-w-0">
-              <Mail className="w-4 h-4 text-[#1D4ED8] dark:text-blue-400 flex-shrink-0" />
+              <Mail className="w-4 h-4 text-[#0B1340] dark:text-[#6BE33A] flex-shrink-0" />
               <span className="truncate">
                 Gmail:{' '}
                 <strong className="text-slate-800 dark:text-slate-200">
@@ -358,7 +362,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               </span>
             </div>
             <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400 min-w-0">
-              <MapPin className="w-4 h-4 text-[#1D4ED8] dark:text-blue-400 flex-shrink-0" />
+              <MapPin className="w-4 h-4 text-[#0B1340] dark:text-[#6BE33A] flex-shrink-0" />
               <span className="truncate">
                 Location:{' '}
                 <strong className="text-slate-800 dark:text-slate-200">
@@ -369,7 +373,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               </span>
             </div>
             <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400 min-w-0">
-              <Phone className="w-4 h-4 text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
+              <Phone className="w-4 h-4 text-[#2A7D0E] dark:text-[#6BE33A] flex-shrink-0" />
               <span className="truncate">
                 Phone:{' '}
                 <strong className="text-slate-800 dark:text-slate-200">
@@ -380,9 +384,9 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           </div>
 
           {/* Quick Stats Grid */}
-          <div className="grid grid-cols-3 gap-2.5 pt-4 mt-3 border-t border-slate-100 dark:border-slate-800 text-center">
-            <div className="p-2.5 rounded-xl bg-blue-50/70 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900">
-              <span className="block font-heading font-black text-base text-[#1D4ED8] dark:text-blue-400 tabular-nums">
+          <div className="grid grid-cols-3 gap-2.5 pt-4 mt-3 border-t border-slate-100 dark:border-[#1E2E7A] text-center">
+            <div className="p-2.5 rounded-xl bg-[#EEF2FB] dark:bg-[#14205C] border border-[#C6D2EC] dark:border-[#24368A]">
+              <span className="block font-heading font-black text-base text-[#0B1340] dark:text-white tabular-nums">
                 {myListings.length}
               </span>
               <span className="text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase">
@@ -390,8 +394,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               </span>
             </div>
 
-            <div className="p-2.5 rounded-xl bg-red-50/70 dark:bg-red-950/40 border border-red-100 dark:border-red-900">
-              <span className="block font-heading font-black text-base text-[#DC2626] dark:text-red-400 tabular-nums">
+            <div className="p-2.5 rounded-xl bg-[#ECFBE5] dark:bg-[#102B14]/70 border border-[#B9EAA5] dark:border-[#2A7D0E]/60">
+              <span className="block font-heading font-black text-base text-[#2A7D0E] dark:text-[#6BE33A] tabular-nums">
                 {myVideos.length}
               </span>
               <span className="text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase">
@@ -399,8 +403,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               </span>
             </div>
 
-            <div className="p-2.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/40 border border-amber-100 dark:border-amber-900">
-              <span className="block font-heading font-black text-base text-amber-600 dark:text-amber-400 tabular-nums">
+            <div className="p-2.5 rounded-xl bg-[#EEF2FB] dark:bg-[#14205C] border border-[#C6D2EC] dark:border-[#24368A]">
+              <span className="block font-heading font-black text-base text-[#0B1340] dark:text-[#6BE33A] tabular-nums">
                 4.7 ★
               </span>
               <span className="text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase">
@@ -416,7 +420,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
       <div
         role="tablist"
         aria-label="Profile pages"
-        className="bg-white dark:bg-slate-900 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs flex items-center gap-1.5 overflow-x-auto no-scrollbar"
+        className="bg-white dark:bg-[#0B1340] p-1.5 rounded-2xl border border-slate-200 dark:border-[#1E2E7A] shadow-2xs flex items-center gap-1.5 overflow-x-auto no-scrollbar"
       >
         <button
           type="button"
@@ -425,8 +429,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           onClick={() => setCurrentPage('listings')}
           className={`flex-1 min-w-fit min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 transition whitespace-nowrap shrink-0 cursor-pointer ${
             currentPage === 'listings'
-              ? 'bg-[#1D4ED8] text-white shadow-xs'
-              : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800'
+              ? 'bg-[#0B1340] dark:bg-[#4CC417] text-white dark:text-[#0B1340] shadow-xs'
+              : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-[#14205C]'
           }`}
         >
           <ShoppingBag className="w-4 h-4 flex-shrink-0" />
@@ -434,8 +438,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           <span
             className={`px-1.5 py-0.5 rounded-md text-[10px] font-extrabold tabular-nums ${
               currentPage === 'listings'
-                ? 'bg-white/20 text-white'
-                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                ? 'bg-white/20 dark:bg-[#0B1340]/20 text-white dark:text-[#0B1340]'
+                : 'bg-slate-100 dark:bg-[#14205C] text-slate-600 dark:text-slate-300'
             }`}
           >
             {myListings.length + myVideos.length}
@@ -449,8 +453,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           onClick={() => setCurrentPage('wallet')}
           className={`flex-1 min-w-fit min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 transition whitespace-nowrap shrink-0 cursor-pointer ${
             currentPage === 'wallet'
-              ? 'bg-[#1D4ED8] text-white shadow-xs'
-              : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800'
+              ? 'bg-[#0B1340] dark:bg-[#4CC417] text-white dark:text-[#0B1340] shadow-xs'
+              : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-[#14205C]'
           }`}
         >
           <Wallet className="w-4 h-4 flex-shrink-0" />
@@ -464,8 +468,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           onClick={() => setCurrentPage('services')}
           className={`flex-1 min-w-fit min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 transition whitespace-nowrap shrink-0 cursor-pointer ${
             currentPage === 'services'
-              ? 'bg-[#1D4ED8] text-white shadow-xs'
-              : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800'
+              ? 'bg-[#0B1340] dark:bg-[#4CC417] text-white dark:text-[#0B1340] shadow-xs'
+              : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-[#14205C]'
           }`}
         >
           <Megaphone className="w-4 h-4 flex-shrink-0" />
@@ -479,8 +483,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           onClick={() => setCurrentPage('settings')}
           className={`flex-1 min-w-fit min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 transition whitespace-nowrap shrink-0 cursor-pointer ${
             currentPage === 'settings'
-              ? 'bg-[#1D4ED8] text-white shadow-xs'
-              : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800'
+              ? 'bg-[#0B1340] dark:bg-[#4CC417] text-white dark:text-[#0B1340] shadow-xs'
+              : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-[#14205C]'
           }`}
         >
           <Settings className="w-4 h-4 flex-shrink-0" />
@@ -494,21 +498,21 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           {/* My Active Listings on Campus */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <h2 className="font-heading font-extrabold text-base text-slate-900 dark:text-slate-100 flex items-center gap-2">
-                <ShoppingBag className="w-4 h-4 text-[#1D4ED8] dark:text-blue-400" />
+              <h2 className="font-heading font-extrabold text-base text-[#0B1340] dark:text-slate-100 flex items-center gap-2">
+                <ShoppingBag className="w-4 h-4 text-[#0B1340] dark:text-[#6BE33A]" />
                 <span>My Listed Products &amp; Services</span>
               </h2>
               <button
                 type="button"
                 onClick={onOpenPostChoice}
-                className="text-xs font-bold text-[#1D4ED8] dark:text-blue-400 hover:underline cursor-pointer"
+                className="text-xs font-bold text-[#2A7D0E] dark:text-[#6BE33A] hover:underline cursor-pointer"
               >
                 + Post New Item
               </button>
             </div>
 
             {myListings.length === 0 ? (
-              <div className="p-6 text-center bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+              <div className="p-6 text-center bg-white dark:bg-[#0B1340] rounded-2xl border border-slate-200 dark:border-[#1E2E7A] text-xs text-slate-500 dark:text-slate-400">
                 You haven&apos;t listed any services or items for sale yet.
               </div>
             ) : (
@@ -517,19 +521,19 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   <div
                     key={listing.id}
                     onClick={() => onSelectListing(listing)}
-                    className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 p-2.5 cursor-pointer shadow-2xs transition"
+                    className="bg-white dark:bg-[#0B1340] rounded-2xl border border-slate-200 dark:border-[#1E2E7A] hover:border-[#4CC417] p-2.5 cursor-pointer shadow-2xs transition"
                   >
                     <OptimizedImage
                       src={listing.imageUrl}
                       alt={listing.title}
                       cloudinaryWidth={480}
-                      wrapperClassName="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 mb-2"
+                      wrapperClassName="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-slate-100 dark:bg-[#14205C] mb-2"
                       className="w-full h-full object-cover"
                     />
-                    <span className="font-bold text-xs text-slate-900 dark:text-slate-100 line-clamp-1 block">
+                    <span className="font-bold text-xs text-[#0B1340] dark:text-slate-100 line-clamp-1 block">
                       {listing.title}
                     </span>
-                    <span className="text-xs font-black text-[#1D4ED8] dark:text-blue-400 block mt-0.5 tabular-nums">
+                    <span className="text-xs font-black text-[#2A7D0E] dark:text-[#6BE33A] block mt-0.5 tabular-nums">
                       ₦{listing.price.toLocaleString()}
                     </span>
                   </div>
@@ -541,21 +545,21 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           {/* My Posted Wordspring Videos */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <h2 className="font-heading font-extrabold text-base text-slate-900 dark:text-slate-100 flex items-center gap-2">
-                <Film className="w-4 h-4 text-[#DC2626] dark:text-red-400" />
+              <h2 className="font-heading font-extrabold text-base text-[#0B1340] dark:text-slate-100 flex items-center gap-2">
+                <Film className="w-4 h-4 text-[#2A7D0E] dark:text-[#6BE33A]" />
                 <span>My Posted Church Videos</span>
               </h2>
               <button
                 type="button"
                 onClick={onOpenPostChoice}
-                className="text-xs font-bold text-[#DC2626] dark:text-red-400 hover:underline cursor-pointer"
+                className="text-xs font-bold text-[#2A7D0E] dark:text-[#6BE33A] hover:underline cursor-pointer"
               >
                 + Post New Video
               </button>
             </div>
 
             {myVideos.length === 0 ? (
-              <div className="p-6 text-center bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+              <div className="p-6 text-center bg-white dark:bg-[#0B1340] rounded-2xl border border-slate-200 dark:border-[#1E2E7A] text-xs text-slate-500 dark:text-slate-400">
                 You haven&apos;t shared any church videos today.
               </div>
             ) : (
@@ -564,7 +568,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   <div
                     key={video.id}
                     onClick={() => onSelectVideo(video, false)}
-                    className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-red-500 p-2.5 cursor-pointer shadow-2xs transition flex flex-col"
+                    className="bg-white dark:bg-[#0B1340] rounded-2xl border border-slate-200 dark:border-[#1E2E7A] hover:border-[#4CC417] p-2.5 cursor-pointer shadow-2xs transition flex flex-col"
                   >
                     <div className="relative aspect-[9/14] rounded-xl overflow-hidden mb-1.5">
                       <VideoThumbnail
@@ -572,14 +576,14 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                         thumbnailUrl={video.thumbnailUrl}
                         alt={video.title}
                         width={360}
-                        wrapperClassName="relative w-full h-full bg-slate-900"
+                        wrapperClassName="relative w-full h-full bg-[#0B1340]"
                         className="w-full h-full object-cover"
                       />
-                      <span className="absolute bottom-1 right-1 text-[9px] font-bold bg-black/60 text-white px-1.5 py-0.5 rounded">
+                      <span className="absolute bottom-1 right-1 text-[9px] font-bold bg-[#0B1340]/85 text-[#6BE33A] px-1.5 py-0.5 rounded">
                         {video.activityType}
                       </span>
                     </div>
-                    <span className="font-bold text-xs text-slate-900 dark:text-slate-100 line-clamp-1 block">
+                    <span className="font-bold text-xs text-[#0B1340] dark:text-slate-100 line-clamp-1 block">
                       {video.title}
                     </span>
                     <span className="text-[10px] text-slate-500 dark:text-slate-400 block mt-0.5">
@@ -593,7 +597,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                         e.stopPropagation();
                         onSelectVideo(video, true);
                       }}
-                      className="mt-2 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/70 text-[#1D4ED8] dark:text-blue-300 font-bold text-[11px] transition cursor-pointer"
+                      className="mt-2 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#EEF2FB] dark:bg-[#14205C] hover:bg-[#DCE4F7] dark:hover:bg-[#1D2B6F] text-[#0B1340] dark:text-[#6BE33A] font-bold text-[11px] transition cursor-pointer"
                     >
                       <MessageCircle className="w-3.5 h-3.5" />
                       <span>
@@ -614,6 +618,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           <WalletSection
             profile={profile}
             onSignInGoogle={onSignInGoogle}
+            onBackendAuthenticated={onBackendAuthenticated}
             refreshTrigger={walletRefreshTrigger}
             onBalanceSynced={onBalanceSynced}
           />

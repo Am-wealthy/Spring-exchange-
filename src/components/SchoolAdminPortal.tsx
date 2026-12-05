@@ -554,7 +554,7 @@ export const SchoolAdminPortal: React.FC = () => {
 
   if (authStatus === 'loading') {
     return (
-      <div className="min-h-screen bg-slate-950 text-white flex items-center justify-center p-6">
+      <div className="min-h-screen bg-[#060A24] text-white flex items-center justify-center p-6">
         <div className="text-sm font-semibold text-slate-300">Verifying Church Admin Session...</div>
       </div>
     );
@@ -562,21 +562,21 @@ export const SchoolAdminPortal: React.FC = () => {
 
   if (authStatus === 'unauthenticated' || authStatus === 'forbidden') {
     return (
-      <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4">
-        <div className="max-w-md w-full bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-5 shadow-2xl">
+      <div className="min-h-screen bg-[#060A24] text-slate-100 flex items-center justify-center p-4">
+        <div className="max-w-md w-full bg-[#0B1340] border border-[#1E2E7A] rounded-3xl p-6 space-y-5 shadow-2xl">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400">
+            <div className="w-11 h-11 rounded-2xl bg-[#14205C] border border-[#4CC417]/40 flex items-center justify-center text-[#4CC417]">
               {authStatus === 'forbidden' ? (
                 <ShieldAlert className="w-6 h-6 text-red-400" />
               ) : (
-                <ShieldCheck className="w-6 h-6 text-blue-400" />
+                <ShieldCheck className="w-6 h-6 text-[#4CC417]" />
               )}
             </div>
             <div>
               <h1 className="font-heading font-extrabold text-lg text-white">
                 Church Admin Portal
               </h1>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-300">
                 Wordspring News, Official Videos &amp; Member Dispute Resolution
               </p>
             </div>
@@ -607,7 +607,7 @@ export const SchoolAdminPortal: React.FC = () => {
                   value={loginEmail}
                   onChange={(e) => setLoginEmail(e.target.value)}
                   placeholder="Church Admin Email"
-                  className="w-full px-3.5 py-2.5 text-sm bg-slate-950 border border-slate-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#060A24] border border-[#24368A] rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-[#4CC417]"
                 />
                 <input
                   type="password"
@@ -615,32 +615,32 @@ export const SchoolAdminPortal: React.FC = () => {
                   value={loginPassword}
                   onChange={(e) => setLoginPassword(e.target.value)}
                   placeholder="Church Admin Password"
-                  className="w-full px-3.5 py-2.5 text-sm bg-slate-950 border border-slate-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#060A24] border border-[#24368A] rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-[#4CC417]"
                 />
                 <button
                   type="submit"
                   disabled={isLoggingIn}
-                  className="w-full py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-blue-700 text-white text-xs font-extrabold cursor-pointer disabled:opacity-60"
+                  className="w-full py-2.5 rounded-xl bg-[#4CC417] hover:bg-[#5CD624] text-[#0B1340] text-xs font-extrabold cursor-pointer disabled:opacity-60"
                 >
                   {isLoggingIn ? 'Signing In...' : 'Authenticate Church Admin'}
                 </button>
               </form>
 
               <div className="relative flex items-center justify-center">
-                <span className="h-px bg-slate-800 flex-1" />
-                <span className="px-3 text-[10px] uppercase font-bold text-slate-500 bg-slate-900 whitespace-nowrap">
+                <span className="h-px bg-[#1E2E7A] flex-1" />
+                <span className="px-3 text-[10px] uppercase font-bold text-slate-400 bg-[#0B1340] whitespace-nowrap">
                   Or Church Google Sign-In
                 </span>
-                <span className="h-px bg-slate-800 flex-1" />
+                <span className="h-px bg-[#1E2E7A] flex-1" />
               </div>
 
               <button
                 type="button"
                 disabled={isLoggingIn}
                 onClick={handleGoogleSignIn}
-                className="w-full py-3 px-4 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm flex items-center justify-center gap-2 transition cursor-pointer disabled:opacity-60"
+                className="w-full py-3 px-4 rounded-2xl bg-[#14205C] hover:bg-[#1D2B6F] border border-[#24368A] text-white font-bold text-sm flex items-center justify-center gap-2 transition cursor-pointer disabled:opacity-60"
               >
-                <Mail className="w-4 h-4" />
+                <Mail className="w-4 h-4 text-[#4CC417]" />
                 <span>Sign In with Google</span>
               </button>
             </div>
@@ -650,7 +650,7 @@ export const SchoolAdminPortal: React.FC = () => {
 
           <a
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 hover:text-white pt-1"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-[#6BE33A] pt-1"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Spring Market</span>
@@ -667,19 +667,19 @@ export const SchoolAdminPortal: React.FC = () => {
   });
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#060A24] text-[#0B1340] dark:text-white">
       {/* Header */}
-      <header className="bg-[#1D4ED8] text-white border-b border-blue-800 sticky top-0 z-30">
+      <header className="bg-[#0B1340] text-white border-b-2 border-[#4CC417] sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3 flex-wrap">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-white text-[#1D4ED8] flex items-center justify-center">
+            <div className="w-9 h-9 rounded-xl bg-[#4CC417] text-[#0B1340] flex items-center justify-center">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
               <h1 className="font-heading font-extrabold text-base text-white">
                 Wordspring Church Admin (/school-admin)
               </h1>
-              <p className="text-[11px] text-blue-100">
+              <p className="text-[11px] text-white/80">
                 {adminUser?.fullName} ({adminUser?.email}) • News, Videos &amp; Disputes
               </p>
             </div>
@@ -688,14 +688,14 @@ export const SchoolAdminPortal: React.FC = () => {
           <div className="flex items-center gap-2">
             <a
               href="/"
-              className="px-3 py-1.5 rounded-xl bg-blue-800/80 hover:bg-blue-800 text-xs font-bold whitespace-nowrap"
+              className="px-3 py-1.5 rounded-xl bg-[#14205C] hover:bg-[#1D2B6F] border border-[#24368A] text-xs font-bold whitespace-nowrap"
             >
               Spring Market
             </a>
             <button
               type="button"
               onClick={() => void loadSchoolOverview()}
-              className="px-3 py-1.5 rounded-xl bg-blue-800/80 hover:bg-blue-800 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+              className="px-3 py-1.5 rounded-xl bg-[#14205C] hover:bg-[#1D2B6F] border border-[#24368A] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>Refresh</span>
@@ -714,7 +714,7 @@ export const SchoolAdminPortal: React.FC = () => {
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
         {actionMsg && (
-          <div className="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-xs font-bold text-emerald-800 dark:text-emerald-200">
+          <div className="p-3 rounded-2xl bg-[#ECFBE5] dark:bg-[#102B14]/70 border border-[#B9EAA5] dark:border-[#2A7D0E]/60 text-xs font-bold text-[#2A7D0E] dark:text-[#6BE33A]">
             {actionMsg}
           </div>
         )}
@@ -727,32 +727,32 @@ export const SchoolAdminPortal: React.FC = () => {
         {/* Metrics */}
         {metrics && (
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-            <div className="p-3.5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
-              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase">Wordspring News</span>
+            <div className="p-3.5 bg-white dark:bg-[#0B1340] rounded-2xl border border-slate-200 dark:border-[#1E2E7A]">
+              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-300 uppercase">Wordspring News</span>
               <span className="block font-heading font-black text-xl mt-0.5 tabular-nums">
                 {metrics.newsCount}
               </span>
             </div>
-            <div className="p-3.5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
-              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase">Wordspring Videos</span>
+            <div className="p-3.5 bg-white dark:bg-[#0B1340] rounded-2xl border border-slate-200 dark:border-[#1E2E7A]">
+              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-300 uppercase">Wordspring Videos</span>
               <span className="block font-heading font-black text-xl mt-0.5 tabular-nums">
                 {metrics.videosCount}
               </span>
             </div>
-            <div className="p-3.5 bg-white dark:bg-slate-900 rounded-2xl border border-red-200 dark:border-red-900/60">
+            <div className="p-3.5 bg-white dark:bg-[#0B1340] rounded-2xl border border-red-200 dark:border-red-900/60">
               <span className="text-[10px] font-bold text-red-600 dark:text-red-400 uppercase">Open Disputes</span>
               <span className="block font-heading font-black text-xl text-red-700 dark:text-red-400 mt-0.5 tabular-nums">
                 {metrics.openDisputesCount}
               </span>
             </div>
-            <div className="p-3.5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
-              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase">Total Orders</span>
+            <div className="p-3.5 bg-white dark:bg-[#0B1340] rounded-2xl border border-slate-200 dark:border-[#1E2E7A]">
+              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-300 uppercase">Total Orders</span>
               <span className="block font-heading font-black text-xl mt-0.5 tabular-nums">
                 {metrics.ordersCount}
               </span>
             </div>
-            <div className="p-3.5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
-              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase">Members</span>
+            <div className="p-3.5 bg-white dark:bg-[#0B1340] rounded-2xl border border-slate-200 dark:border-[#1E2E7A]">
+              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-300 uppercase">Members</span>
               <span className="block font-heading font-black text-xl mt-0.5 tabular-nums">
                 {metrics.usersCount}
               </span>
@@ -780,8 +780,8 @@ export const SchoolAdminPortal: React.FC = () => {
                 onClick={() => setActiveTab(tab.id as SchoolTab)}
                 className={`px-2.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap flex-shrink-0 ${
                   active
-                    ? 'bg-[#1D4ED8] text-white shadow-xs'
-                    : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                    ? 'bg-[#0B1340] dark:bg-[#4CC417] text-white dark:text-[#0B1340] shadow-xs'
+                    : 'bg-white dark:bg-[#0B1340] border border-slate-200 dark:border-[#1E2E7A] text-[#0B1340] dark:text-slate-200 hover:bg-[#EEF2FB] dark:hover:bg-[#14205C]'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
@@ -796,10 +796,10 @@ export const SchoolAdminPortal: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
             <form
               onSubmit={handleCreateNews}
-              className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3 h-fit"
+              className="bg-white dark:bg-[#0B1340] rounded-2xl border border-slate-200 dark:border-[#1E2E7A] p-5 space-y-3 h-fit"
             >
-              <h2 className="font-heading font-extrabold text-sm flex items-center gap-1.5 text-slate-900 dark:text-slate-100">
-                <Plus className="w-4 h-4 text-[#1D4ED8] dark:text-blue-400" />
+              <h2 className="font-heading font-extrabold text-sm flex items-center gap-1.5 text-[#0B1340] dark:text-white">
+                <Plus className="w-4 h-4 text-[#2A7D0E] dark:text-[#6BE33A]" />
                 <span>Publish Official Wordspring News</span>
               </h2>
               <input
@@ -809,12 +809,12 @@ export const SchoolAdminPortal: React.FC = () => {
                 value={newsTitle}
                 onChange={(e) => setNewsTitle(e.target.value)}
                 placeholder="Headline (e.g. Sunday Worship & Fellowship Schedule)"
-                className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl"
+                className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-[#14205C] border border-slate-300 dark:border-[#24368A] text-[#0B1340] dark:text-white rounded-xl"
               />
               <select
                 value={newsCategory}
                 onChange={(e) => setNewsCategory(e.target.value)}
-                className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl font-semibold"
+                className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-[#14205C] border border-slate-300 dark:border-[#24368A] text-[#0B1340] dark:text-white rounded-xl font-semibold"
               >
                 <option value="Announcement">{getNewsCategoryDisplayLabel('Announcement')}</option>
                 <option value="Academics">{getNewsCategoryDisplayLabel('Academics')}</option>
@@ -828,7 +828,7 @@ export const SchoolAdminPortal: React.FC = () => {
                 value={newsBody}
                 onChange={(e) => setNewsBody(e.target.value)}
                 placeholder="Write official announcements for Wordspring Church members..."
-                className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl"
+                className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-[#14205C] border border-slate-300 dark:border-[#24368A] text-[#0B1340] dark:text-white rounded-xl"
               />
 
               <div className="space-y-1.5">
@@ -844,7 +844,7 @@ export const SchoolAdminPortal: React.FC = () => {
                     type="button"
                     disabled={isUploadingNewsMedia}
                     onClick={() => newsFileRef.current?.click()}
-                    className="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                    className="px-3 py-2 rounded-xl bg-[#EEF2FB] dark:bg-[#14205C] hover:bg-[#E1E9F8] dark:hover:bg-[#1D2B6F] text-[#0B1340] dark:text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer border border-[#C6D2EC] dark:border-[#24368A]"
                   >
                     <Upload className="w-3.5 h-3.5" />
                     <span>{isUploadingNewsMedia ? 'Uploading...' : 'Attach News Video'}</span>
@@ -864,11 +864,11 @@ export const SchoolAdminPortal: React.FC = () => {
                   value={newsVideoUrl}
                   onChange={(e) => setNewsVideoUrl(e.target.value)}
                   placeholder="Or paste Cloudinary video URL (optional)"
-                  className="w-full px-3 py-1.5 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl"
+                  className="w-full px-3 py-1.5 text-xs bg-slate-50 dark:bg-[#14205C] border border-slate-300 dark:border-[#24368A] text-[#0B1340] dark:text-white rounded-xl"
                 />
               </div>
 
-              <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300 cursor-pointer">
+              <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={newsPinned}
@@ -880,7 +880,7 @@ export const SchoolAdminPortal: React.FC = () => {
               <button
                 type="submit"
                 disabled={isSavingNews || isUploadingNewsMedia}
-                className="w-full py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white text-xs font-bold cursor-pointer disabled:opacity-60"
+                className="w-full py-2.5 rounded-xl bg-[#4CC417] hover:bg-[#5CD624] text-[#0B1340] text-xs font-extrabold cursor-pointer disabled:opacity-60"
               >
                 {isSavingNews ? 'Publishing...' : 'Publish & Notify Members'}
               </button>
@@ -888,14 +888,14 @@ export const SchoolAdminPortal: React.FC = () => {
 
             <div className="lg:col-span-2 space-y-3">
               {news.length === 0 ? (
-                <div className="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 text-center">
+                <div className="p-6 bg-white dark:bg-[#0B1340] rounded-2xl border border-slate-200 dark:border-[#1E2E7A] text-xs text-slate-500 dark:text-slate-300 text-center">
                   No official church bulletins published yet.
                 </div>
               ) : (
                 news.map((item) => (
                   <div
                     key={item.id}
-                    className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 flex items-start justify-between gap-3"
+                    className="bg-white dark:bg-[#0B1340] rounded-2xl border border-slate-200 dark:border-[#1E2E7A] p-4 flex items-start justify-between gap-3"
                   >
                     {editingNewsId === item.id ? (
                       <form onSubmit={handleSaveEditNews} className="flex-1 space-y-2.5">
@@ -905,12 +905,12 @@ export const SchoolAdminPortal: React.FC = () => {
                           minLength={3}
                           value={editNewsTitle}
                           onChange={(e) => setEditNewsTitle(e.target.value)}
-                          className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl font-semibold"
+                          className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-[#14205C] border border-slate-300 dark:border-[#24368A] text-[#0B1340] dark:text-white rounded-xl font-semibold"
                         />
                         <select
                           value={editNewsCategory}
                           onChange={(e) => setEditNewsCategory(e.target.value)}
-                          className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl font-semibold"
+                          className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-[#14205C] border border-slate-300 dark:border-[#24368A] text-[#0B1340] dark:text-white rounded-xl font-semibold"
                         >
                           <option value="Announcement">{getNewsCategoryDisplayLabel('Announcement')}</option>
                           <option value="Academics">{getNewsCategoryDisplayLabel('Academics')}</option>
@@ -923,9 +923,9 @@ export const SchoolAdminPortal: React.FC = () => {
                           minLength={10}
                           value={editNewsBody}
                           onChange={(e) => setEditNewsBody(e.target.value)}
-                          className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl"
+                          className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-[#14205C] border border-slate-300 dark:border-[#24368A] text-[#0B1340] dark:text-white rounded-xl"
                         />
-                        <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300 cursor-pointer">
+                        <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer">
                           <input
                             type="checkbox"
                             checked={editNewsPinned}
@@ -937,14 +937,14 @@ export const SchoolAdminPortal: React.FC = () => {
                           <button
                             type="submit"
                             disabled={isUpdatingNews}
-                            className="px-3.5 py-1.5 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white text-xs font-bold cursor-pointer disabled:opacity-60"
+                            className="px-3.5 py-1.5 rounded-xl bg-[#4CC417] hover:bg-[#5CD624] text-[#0B1340] text-xs font-extrabold cursor-pointer disabled:opacity-60"
                           >
                             {isUpdatingNews ? 'Saving...' : 'Save Changes'}
                           </button>
                           <button
                             type="button"
                             onClick={() => setEditingNewsId(null)}
-                            className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold cursor-pointer"
+                            className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#14205C] hover:bg-slate-200 dark:hover:bg-[#1D2B6F] text-slate-700 dark:text-slate-200 text-xs font-bold cursor-pointer"
                           >
                             Cancel
                           </button>
@@ -954,19 +954,19 @@ export const SchoolAdminPortal: React.FC = () => {
                       <>
                         <div className="space-y-1.5 flex-1 min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className="px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-[#1D4ED8] dark:text-blue-400 text-[10px] font-bold">
+                            <span className="px-2 py-0.5 rounded-full bg-[#EEF2FB] dark:bg-[#14205C] text-[#0B1340] dark:text-[#6BE33A] text-[10px] font-bold">
                               {getNewsCategoryDisplayLabel(item.category)}
                             </span>
                             {item.isPinned && (
-                              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-700 dark:text-amber-400">
+                              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#2A7D0E] dark:text-[#6BE33A]">
                                 <Pin className="w-3 h-3" /> Pinned
                               </span>
                             )}
                           </div>
-                          <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100">{item.title}</h3>
+                          <h3 className="font-bold text-sm text-[#0B1340] dark:text-white">{item.title}</h3>
                           <p className="text-xs text-slate-600 dark:text-slate-300 whitespace-pre-line">{item.body}</p>
                           {item.videoUrl && (
-                            <div className="mt-2 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 max-w-sm bg-slate-900">
+                            <div className="mt-2 rounded-xl overflow-hidden border border-slate-200 dark:border-[#24368A] max-w-sm bg-[#060A24]">
                               <video
                                 src={optimizeCloudinaryVideoUrl(item.videoUrl)}
                                 poster={getCloudinaryVideoPosterUrl(item.videoUrl)}
@@ -981,7 +981,7 @@ export const SchoolAdminPortal: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => startEditNews(item)}
-                            className="p-2 rounded-xl text-[#1D4ED8] dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/60 cursor-pointer"
+                            className="p-2 rounded-xl text-[#0B1340] dark:text-[#6BE33A] hover:bg-[#EEF2FB] dark:hover:bg-[#14205C] cursor-pointer"
                             aria-label={`Edit news ${item.title}`}
                             title="Edit post"
                           >
@@ -990,7 +990,7 @@ export const SchoolAdminPortal: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => void handleTogglePinNews(item)}
-                            className="p-2 rounded-xl text-amber-600 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/60 cursor-pointer"
+                            className="p-2 rounded-xl text-[#2A7D0E] dark:text-[#6BE33A] hover:bg-[#ECFBE5] dark:hover:bg-[#102B14]/70 cursor-pointer"
                             title={item.isPinned ? 'Unpin' : 'Pin to top'}
                           >
                             <Pin className="w-4 h-4" />
@@ -1018,10 +1018,10 @@ export const SchoolAdminPortal: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
             <form
               onSubmit={handlePublishOfficialVideo}
-              className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3 h-fit"
+              className="bg-white dark:bg-[#0B1340] rounded-2xl border border-slate-200 dark:border-[#1E2E7A] p-5 space-y-3 h-fit"
             >
-              <h2 className="font-heading font-extrabold text-sm flex items-center gap-1.5 text-slate-900 dark:text-slate-100">
-                <Video className="w-4 h-4 text-[#1D4ED8] dark:text-blue-400" />
+              <h2 className="font-heading font-extrabold text-sm flex items-center gap-1.5 text-[#0B1340] dark:text-white">
+                <Video className="w-4 h-4 text-[#2A7D0E] dark:text-[#6BE33A]" />
                 <span>Post Official Church Video</span>
               </h2>
               <input
@@ -1031,14 +1031,14 @@ export const SchoolAdminPortal: React.FC = () => {
                 value={videoTitle}
                 onChange={(e) => setVideoTitle(e.target.value)}
                 placeholder="Video Title (e.g. Sunday Sermon Highlights)"
-                className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl"
+                className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-[#14205C] border border-slate-300 dark:border-[#24368A] text-[#0B1340] dark:text-white rounded-xl"
               />
               <textarea
                 rows={3}
                 value={videoCaption}
                 onChange={(e) => setVideoCaption(e.target.value)}
                 placeholder="Caption / notes for Wordspring members..."
-                className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl"
+                className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-[#14205C] border border-slate-300 dark:border-[#24368A] text-[#0B1340] dark:text-white rounded-xl"
               />
               <div className="space-y-1.5">
                 <input
@@ -1052,7 +1052,7 @@ export const SchoolAdminPortal: React.FC = () => {
                   type="button"
                   disabled={isUploadingVideo}
                   onClick={() => videoFileRef.current?.click()}
-                  className="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-3 py-2 rounded-xl bg-[#EEF2FB] dark:bg-[#14205C] hover:bg-[#E1E9F8] dark:hover:bg-[#1D2B6F] text-[#0B1340] dark:text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer border border-[#C6D2EC] dark:border-[#24368A]"
                 >
                   <Upload className="w-3.5 h-3.5" />
                   <span>{isUploadingVideo ? 'Uploading...' : 'Upload Church Video'}</span>
@@ -1063,33 +1063,33 @@ export const SchoolAdminPortal: React.FC = () => {
                   value={videoUrl}
                   onChange={(e) => setVideoUrl(e.target.value)}
                   placeholder="https://res.cloudinary.com/.../video.mp4"
-                  className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl"
+                  className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-[#14205C] border border-slate-300 dark:border-[#24368A] text-[#0B1340] dark:text-white rounded-xl"
                 />
               </div>
               <button
                 type="submit"
                 disabled={isSavingVideo || isUploadingVideo}
-                className="w-full py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white text-xs font-bold cursor-pointer disabled:opacity-60"
+                className="w-full py-2.5 rounded-xl bg-[#4CC417] hover:bg-[#5CD624] text-[#0B1340] text-xs font-extrabold cursor-pointer disabled:opacity-60"
               >
                 {isSavingVideo ? 'Publishing...' : 'Publish Official Church Video'}
               </button>
             </form>
 
-            <div className="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+            <div className="lg:col-span-2 bg-white dark:bg-[#0B1340] rounded-2xl border border-slate-200 dark:border-[#1E2E7A] overflow-hidden">
               {videos.length === 0 ? (
-                <div className="p-6 text-xs text-slate-500 dark:text-slate-400 text-center">No uploaded videos yet.</div>
+                <div className="p-6 text-xs text-slate-500 dark:text-slate-300 text-center">No uploaded videos yet.</div>
               ) : (
-                <div className="divide-y divide-slate-100 dark:divide-slate-800">
+                <div className="divide-y divide-slate-100 dark:divide-[#1E2E7A]">
                   {videos.map((v) => (
                     <div key={v.id} className="p-4 flex items-center justify-between gap-3 text-xs">
                       <div className="min-w-0 space-y-0.5">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <p className="font-bold text-slate-900 dark:text-slate-100 truncate">{v.title}</p>
-                          <span className="px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-[#1D4ED8] dark:text-blue-400 text-[10px] font-bold">
+                          <p className="font-bold text-[#0B1340] dark:text-white truncate">{v.title}</p>
+                          <span className="px-2 py-0.5 rounded-full bg-[#EEF2FB] dark:bg-[#14205C] text-[#0B1340] dark:text-[#6BE33A] text-[10px] font-bold">
                             {v.uploaderName}
                           </span>
                         </div>
-                        <p className="text-slate-500 dark:text-slate-400 truncate">
+                        <p className="text-slate-500 dark:text-slate-300 truncate">
                           {v.likeCount} likes • {v.shareCount} shares • {v.videoUrl}
                         </p>
                       </div>
@@ -1111,18 +1111,18 @@ export const SchoolAdminPortal: React.FC = () => {
 
         {/* Tab 3: Transaction Disputes & Evidence Review */}
         {activeTab === 'disputes' && (
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
-            <div className="px-4 py-3 bg-slate-50 dark:bg-slate-950/60 border-b border-slate-200 dark:border-slate-800">
-              <h2 className="font-heading font-extrabold text-sm text-slate-900 dark:text-slate-100">
+          <div className="bg-white dark:bg-[#0B1340] rounded-2xl border border-slate-200 dark:border-[#1E2E7A] overflow-hidden">
+            <div className="px-4 py-3 bg-[#EEF2FB]/60 dark:bg-[#080E30] border-b border-slate-200 dark:border-[#1E2E7A]">
+              <h2 className="font-heading font-extrabold text-sm text-[#0B1340] dark:text-white">
                 Member Transaction Disputes &amp; Escrow Resolution
               </h2>
             </div>
             {disputedFirstOrders.length === 0 ? (
-              <div className="p-6 text-xs text-slate-500 dark:text-slate-400 text-center">
+              <div className="p-6 text-xs text-slate-500 dark:text-slate-300 text-center">
                 No orders or disputes recorded yet.
               </div>
             ) : (
-              <div className="divide-y divide-slate-100 dark:divide-slate-800">
+              <div className="divide-y divide-slate-100 dark:divide-[#1E2E7A]">
                 {disputedFirstOrders.map((order) => (
                   <div
                     key={order.id}
@@ -1133,11 +1133,11 @@ export const SchoolAdminPortal: React.FC = () => {
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                       <div className="space-y-0.5">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="font-mono font-bold text-slate-900 dark:text-slate-100">
+                          <span className="font-mono font-bold text-[#0B1340] dark:text-white">
                             #{order.orderNumber}
                           </span>
-                          <span className="font-bold text-slate-900 dark:text-slate-100">{order.productTitle}</span>
-                          <strong className="text-[#1D4ED8] dark:text-blue-400 tabular-nums">
+                          <span className="font-bold text-[#0B1340] dark:text-white">{order.productTitle}</span>
+                          <strong className="text-[#0B1340] dark:text-[#6BE33A] tabular-nums">
                             ₦{order.totalAmountNaira.toLocaleString()}
                           </strong>
                           <span
@@ -1145,10 +1145,10 @@ export const SchoolAdminPortal: React.FC = () => {
                               order.status === 'disputed'
                                 ? 'bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-300'
                                 : order.status === 'completed'
-                                ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
+                                ? 'bg-[#ECFBE5] dark:bg-[#102B14]/70 text-[#2A7D0E] dark:text-[#6BE33A]'
                                 : order.status === 'refunded'
-                                ? 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
-                                : 'bg-blue-50 dark:bg-blue-950/60 text-[#1D4ED8] dark:text-blue-400'
+                                ? 'bg-slate-200 dark:bg-[#14205C] text-slate-700 dark:text-slate-300'
+                                : 'bg-[#EEF2FB] dark:bg-[#14205C] text-[#0B1340] dark:text-[#6BE33A]'
                             }`}
                           >
                             {order.status}
@@ -1158,12 +1158,12 @@ export const SchoolAdminPortal: React.FC = () => {
                           Buyer: <strong>{order.buyerName}</strong> ({order.buyerEmail}) • Seller:{' '}
                           <strong>{order.sellerName}</strong> ({order.sellerEmail})
                         </p>
-                        <p className="text-slate-500 dark:text-slate-400">Delivery: {order.deliveryLocation}</p>
+                        <p className="text-slate-500 dark:text-slate-300">Delivery: {order.deliveryLocation}</p>
                       </div>
                     </div>
 
                     {order.disputeReason && (
-                      <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-800/80 border border-red-200 dark:border-red-900/60 space-y-2.5">
+                      <div className="p-3.5 rounded-2xl bg-white dark:bg-[#14205C] border border-red-200 dark:border-red-900/60 space-y-2.5">
                         <div className="flex items-center justify-between gap-2 flex-wrap">
                           <span className="font-bold text-red-700 dark:text-red-400 flex items-center gap-1.5">
                             <AlertTriangle className="w-4 h-4" />
@@ -1173,14 +1173,14 @@ export const SchoolAdminPortal: React.FC = () => {
 
                         {order.evidenceItems.length > 0 && (
                           <div>
-                            <span className="block text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase mb-1.5">
+                            <span className="block text-[10px] font-bold text-slate-500 dark:text-slate-300 uppercase mb-1.5">
                               Buyer Attached Evidence ({order.evidenceItems.length})
                             </span>
                             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                               {order.evidenceItems.map((ev, idx) => (
                                 <div
                                   key={`${order.id}-ev-${idx}`}
-                                  className="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-900 aspect-video"
+                                  className="rounded-xl overflow-hidden border border-slate-200 dark:border-[#24368A] bg-[#060A24] aspect-video"
                                 >
                                   {ev.mediaType === 'video' ? (
                                     <video
@@ -1207,7 +1207,7 @@ export const SchoolAdminPortal: React.FC = () => {
                         )}
 
                         {order.resolutionNote && (
-                          <p className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
+                          <p className="text-[11px] font-semibold text-[#2A7D0E] dark:text-[#6BE33A]">
                             Resolution Note: {order.resolutionNote}
                           </p>
                         )}
@@ -1226,13 +1226,13 @@ export const SchoolAdminPortal: React.FC = () => {
                             }))
                           }
                           placeholder="Optional Church Admin ruling note..."
-                          className="flex-1 px-3 py-1.5 text-xs bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl"
+                          className="flex-1 px-3 py-1.5 text-xs bg-white dark:bg-[#14205C] border border-slate-300 dark:border-[#24368A] text-[#0B1340] dark:text-white rounded-xl"
                         />
                         <div className="flex items-center gap-2">
                           <button
                             type="button"
                             onClick={() => void handleResolveOrder(order.id, 'release_to_seller')}
-                            className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                            className="px-3 py-1.5 rounded-xl bg-[#4CC417] hover:bg-[#5CD624] text-[#0B1340] font-extrabold inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
                           >
                             <CheckCircle2 className="w-3.5 h-3.5" />
                             <span>Release to Seller (95%)</span>

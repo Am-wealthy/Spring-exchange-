@@ -1,5 +1,5 @@
 import crypto from 'crypto';
-import { Request, Response } from 'express';
+import { CookieOptions, Request, Response } from 'express';
 import { eq } from 'drizzle-orm';
 import { OAuth2Client } from 'google-auth-library';
 import firebaseConfig from '../../firebase-applet-config.json';
@@ -10,6 +10,7 @@ import { AuthRequest } from '../middleware/security.ts';
 import {
   getSchoolAdminEmail,
   getSuperAdminEmail,
+  getSuperAdminPassword,
   isSuperAdminRole,
   resolveRoleForVerifiedEmail,
   verifySchoolAdminCredentials,
@@ -22,10 +23,12 @@ import {
 import {
   getPreviewAdminUserById,
   getPreviewSuperAdminUser,
+  isPreviewSuperAdminClaimed,
+  registerPreviewMember,
   revokedPreviewTokenJtis,
   updatePreviewUserAvatar,
   upsertPreviewGoogleUser,
-  verifyPreviewPasswordLogin,
+  verifyPreviewPasswordLoginAsync,
 } from '../security/previewAdminStore.ts';
 import {
   hashOpaqueToken,
@@ -48,26 +51,76 @@ const googleClient = new OAuth2Client(
 
 const isProd = process.env.NODE_ENV === 'production';
 
-function setAuthCookies(res: Response, accessToken: string, refreshToken: string) {
-  res.cookie('access_token', accessToken, {
-    httpOnly: true,
-    secure: isProd,
-    sameSite: 'lax',
-    maxAge: 15 * 60 * 1000,
-    path: '/',
-  });
-  res.cookie('refresh_token', refreshToken, {
-    httpOnly: true,
-    secure: isProd,
-    sameSite: 'lax',
-    maxAge: 7 * 24 * 60 * 60 * 1000,
-    path: '/api/auth',
-  });
+type ExtendedCookieOptions = CookieOptions & {
+  partitioned?: boolean;
+};
+
+function isHttpsRequest(req: Request): boolean {
+  const forwardedProto = String(req.headers['x-forwarded-proto'] || '')
+    .split(',')[0]
+    .trim()
+    .toLowerCase();
+  return Boolean(req.secure || forwardedProto === 'https' || isProd);
 }
 
-function clearAuthCookies(res: Response) {
-  res.clearCookie('access_token', { path: '/' });
-  res.clearCookie('refresh_token', { path: '/api/auth' });
+function getBaseCookieOptions(req: Request, pathValue: string, maxAge?: number): ExtendedCookieOptions {
+  const https = isHttpsRequest(req);
+  return {
+    httpOnly: true,
+    secure: https,
+    sameSite: https ? 'none' : 'lax',
+    ...(https ? { partitioned: true } : {}),
+    path: pathValue,
+    ...(typeof maxAge === 'number' ? { maxAge } : {}),
+  };
+}
+
+function setAuthCookies(req: Request, res: Response, accessToken: string, refreshToken: string) {
+  res.cookie('access_token', accessToken, getBaseCookieOptions(req, '/', 15 * 60 * 1000));
+  res.cookie(
+    'refresh_token',
+    refreshToken,
+    getBaseCookieOptions(req, '/api/auth', 7 * 24 * 60 * 60 * 1000)
+  );
+}
+
+function clearAuthCookies(req: Request, res: Response) {
+  res.clearCookie('access_token', getBaseCookieOptions(req, '/'));
+  res.clearCookie('refresh_token', getBaseCookieOptions(req, '/api/auth'));
+}
+
+function verifyCookieMutationOrigin(req: Request): boolean {
+  const authHeader = req.headers.authorization || '';
+  if (/^Bearer\s+\S+/i.test(authHeader)) {
+    return true;
+  }
+
+  const originHeader = typeof req.headers.origin === 'string' ? req.headers.origin.trim() : '';
+  const refererHeader = typeof req.headers.referer === 'string' ? req.headers.referer.trim() : '';
+  const expectedHost = String(req.headers['x-forwarded-host'] || req.headers.host || '')
+    .split(',')[0]
+    .trim()
+    .toLowerCase();
+
+  if (originHeader) {
+    try {
+      const originHost = new URL(originHeader).host.toLowerCase();
+      return Boolean(expectedHost && originHost === expectedHost);
+    } catch {
+      return false;
+    }
+  }
+
+  if (refererHeader) {
+    try {
+      const refHost = new URL(refererHeader).host.toLowerCase();
+      return Boolean(expectedHost && refHost === expectedHost);
+    } catch {
+      return false;
+    }
+  }
+
+  return Boolean(req.headers['x-requested-with']);
 }
 
 function sanitizeUserOutput(user: typeof users.$inferSelect) {
@@ -111,24 +164,54 @@ export async function registerStudent(req: Request, res: Response) {
 
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return res.status(400).json({ success: false, error: 'A valid email address is required.' });
-    } else if (email === getSuperAdminEmail()) {
-      return res.status(403).json({
-        success: false,
-        error: 'Forbidden: reserved Market Admin email cannot be registered publicly.',
-      });
-    } else if (password.length < 8) {
+    } else if (password.length < 6 || password.length > 128) {
       return res.status(400).json({
         success: false,
-        error: 'Password must be at least 8 characters long.',
+        error: 'Password must be between 6 and 128 characters long.',
       });
     } else if (fullName.length < 2) {
       return res.status(400).json({ success: false, error: 'Full name is required.' });
     }
 
     if (!isDatabaseConfigured) {
-      return res.status(503).json({
+      const passwordHash = await hashPassword(password);
+      const reg = registerPreviewMember({
+        email,
+        passwordHash,
+        fullName,
+        department,
+        level,
+        registrationNumber,
+      });
+
+      if (!('user' in reg) || !reg.user) {
+        return res.status(('status' in reg && reg.status) || 400).json({
+          success: false,
+          error: ('error' in reg && reg.error) || 'Could not register account.',
+        });
+      }
+
+      const tokens = issueTokenPair({
+        id: reg.user.id,
+        uid: reg.user.uid,
+        email: reg.user.email,
+        role: reg.user.role,
+      });
+
+      setAuthCookies(req, res, tokens.accessToken, tokens.refreshToken);
+
+      return res.status(201).json({
+        success: true,
+        user: reg.user,
+        accessToken: tokens.accessToken,
+        claimedPreviewAdmin: reg.claimedPreviewAdmin,
+      });
+    }
+
+    if (email === getSuperAdminEmail()) {
+      return res.status(403).json({
         success: false,
-        error: 'Member registration requires a PostgreSQL database connection.',
+        error: 'Forbidden: reserved Market Admin email cannot be registered publicly.',
       });
     }
 
@@ -177,7 +260,7 @@ export async function registerStudent(req: Request, res: Response) {
       expiresAt: tokens.refreshExpiresAt,
     });
 
-    setAuthCookies(res, tokens.accessToken, tokens.refreshToken);
+    setAuthCookies(req, res, tokens.accessToken, tokens.refreshToken);
 
     return res.status(201).json({
       success: true,
@@ -204,9 +287,20 @@ export async function loginWithPassword(req: Request, res: Response) {
     }
 
     if (!isDatabaseConfigured) {
-      const previewUser = verifyPreviewPasswordLogin(email, password);
+      const previewUser = await verifyPreviewPasswordLoginAsync(email, password);
 
       if (!previewUser) {
+        if (
+          email === getSuperAdminEmail() &&
+          !getSuperAdminPassword() &&
+          !isPreviewSuperAdminClaimed()
+        ) {
+          return res.status(401).json({
+            success: false,
+            error:
+              'No password has been set for this preview account yet. Switch to Create Account to claim your password.',
+          });
+        }
         return res.status(401).json({ success: false, error: 'Invalid email or password.' });
       }
 
@@ -216,7 +310,7 @@ export async function loginWithPassword(req: Request, res: Response) {
         email: previewUser.email,
         role: previewUser.role,
       });
-      setAuthCookies(res, tokens.accessToken, tokens.refreshToken);
+      setAuthCookies(req, res, tokens.accessToken, tokens.refreshToken);
 
       return res.json({
         success: true,
@@ -256,7 +350,7 @@ export async function loginWithPassword(req: Request, res: Response) {
       expiresAt: tokens.refreshExpiresAt,
     });
 
-    setAuthCookies(res, tokens.accessToken, tokens.refreshToken);
+    setAuthCookies(req, res, tokens.accessToken, tokens.refreshToken);
 
     return res.json({
       success: true,
@@ -290,10 +384,16 @@ export async function superAdminLogin(req: Request, res: Response) {
     }
 
     if (!isDatabaseConfigured) {
-      if (!verifySuperAdminCredentials(email, password)) {
+      const envValid = verifySuperAdminCredentials(email, password);
+      const claimedUser =
+        envValid || getSuperAdminPassword()
+          ? null
+          : await verifyPreviewPasswordLoginAsync(email, password);
+
+      if (!envValid && !claimedUser) {
         return res.status(401).json({ success: false, error: 'Invalid Market Admin credentials.' });
       }
-      const previewUser = getPreviewSuperAdminUser();
+      const previewUser = claimedUser || getPreviewSuperAdminUser();
       if (!isSuperAdminRole(previewUser.role, previewUser.email) || !previewUser.isActive) {
         return res.status(403).json({ success: false, error: 'Market Admin access denied.' });
       }
@@ -304,7 +404,7 @@ export async function superAdminLogin(req: Request, res: Response) {
         email: previewUser.email,
         role: previewUser.role,
       });
-      setAuthCookies(res, tokens.accessToken, tokens.refreshToken);
+      setAuthCookies(req, res, tokens.accessToken, tokens.refreshToken);
 
       return res.json({
         success: true,
@@ -334,7 +434,7 @@ export async function superAdminLogin(req: Request, res: Response) {
       expiresAt: tokens.refreshExpiresAt,
     });
 
-    setAuthCookies(res, tokens.accessToken, tokens.refreshToken);
+    setAuthCookies(req, res, tokens.accessToken, tokens.refreshToken);
 
     return res.json({
       success: true,
@@ -432,7 +532,7 @@ export async function loginWithGoogle(req: Request, res: Response) {
         email: previewUser.email,
         role: previewUser.role,
       });
-      setAuthCookies(res, tokens.accessToken, tokens.refreshToken);
+      setAuthCookies(req, res, tokens.accessToken, tokens.refreshToken);
       return res.json({
         success: true,
         user: previewUser,
@@ -501,7 +601,7 @@ export async function loginWithGoogle(req: Request, res: Response) {
       expiresAt: tokens.refreshExpiresAt,
     });
 
-    setAuthCookies(res, tokens.accessToken, tokens.refreshToken);
+    setAuthCookies(req, res, tokens.accessToken, tokens.refreshToken);
 
     return res.json({
       success: true,
@@ -520,6 +620,13 @@ export async function loginWithGoogle(req: Request, res: Response) {
  */
 export async function refreshSession(req: Request, res: Response) {
   try {
+    if (!verifyCookieMutationOrigin(req)) {
+      return res.status(403).json({
+        success: false,
+        error: 'Forbidden: cross-origin refresh request rejected.',
+      });
+    }
+
     const rawRefresh =
       (typeof req.cookies?.refresh_token === 'string' && req.cookies.refresh_token) ||
       (typeof req.body?.refreshToken === 'string' && req.body.refreshToken) ||
@@ -542,7 +649,7 @@ export async function refreshSession(req: Request, res: Response) {
         email: previewUser.email,
         role: previewUser.role,
       });
-      setAuthCookies(res, newPair.accessToken, newPair.refreshToken);
+      setAuthCookies(req, res, newPair.accessToken, newPair.refreshToken);
       return res.json({
         success: true,
         accessToken: newPair.accessToken,
@@ -588,7 +695,7 @@ export async function refreshSession(req: Request, res: Response) {
       });
     });
 
-    setAuthCookies(res, newPair.accessToken, newPair.refreshToken);
+    setAuthCookies(req, res, newPair.accessToken, newPair.refreshToken);
 
     return res.json({
       success: true,
@@ -606,11 +713,18 @@ export async function refreshSession(req: Request, res: Response) {
  */
 export async function logoutSession(req: AuthRequest, res: Response) {
   try {
+    if (!verifyCookieMutationOrigin(req)) {
+      return res.status(403).json({
+        success: false,
+        error: 'Forbidden: cross-origin logout request rejected.',
+      });
+    }
+
     if (!isDatabaseConfigured) {
       if (req.authUser?.jti) {
         revokedPreviewTokenJtis.add(req.authUser.jti);
       }
-      clearAuthCookies(res);
+      clearAuthCookies(req, res);
       return res.json({ success: true, message: 'Logged out securely.' });
     }
 
@@ -636,7 +750,7 @@ export async function logoutSession(req: AuthRequest, res: Response) {
         .where(eq(refreshTokens.tokenHash, hashOpaqueToken(rawRefresh)));
     }
 
-    clearAuthCookies(res);
+    clearAuthCookies(req, res);
     return res.json({ success: true, message: 'Logged out securely.' });
   } catch (err) {
     console.error('Logout error:', err);

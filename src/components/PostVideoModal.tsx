@@ -203,18 +203,18 @@ export const PostVideoModal: React.FC<PostVideoModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
-      <div className="relative bg-white dark:bg-slate-900 rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-100 dark:border-slate-800 max-h-[92vh] flex flex-col">
+      <div className="relative bg-white dark:bg-[#0B1340] rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-100 dark:border-[#1E2E7A] max-h-[92vh] flex flex-col">
         {/* Header */}
-        <div className="bg-[#DC2626] text-white px-5 sm:px-6 py-4 flex items-center justify-between flex-shrink-0">
+        <div className="bg-gradient-to-r from-[#0B1340] via-[#14205C] to-[#1D2B6F] border-b-2 border-[#4CC417] text-white px-5 sm:px-6 py-4 flex items-center justify-between flex-shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center font-bold">
-              <Film className="w-4 h-4 text-white" />
+            <div className="w-8 h-8 rounded-lg bg-[#4CC417]/20 border border-[#4CC417]/50 flex items-center justify-center font-bold">
+              <Film className="w-4 h-4 text-[#4CC417]" />
             </div>
             <div>
               <h2 className="font-heading font-extrabold text-lg text-white">
                 Post Wordspring Video of the Day
               </h2>
-              <p className="text-xs text-red-100">
+              <p className="text-xs text-white/80">
                 Share worship, sermon clips, fellowship &amp; community moments
               </p>
             </div>
@@ -255,8 +255,8 @@ export const PostVideoModal: React.FC<PostVideoModalProps> = ({
             />
 
             {!videoPreviewUrl ? (
-              <div className="border-2 border-dashed border-red-300 dark:border-red-700/70 hover:border-red-500 bg-red-50/50 dark:bg-red-950/30 rounded-2xl p-5 text-center transition flex flex-col items-center justify-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-white dark:bg-slate-800 text-red-600 dark:text-red-400 shadow-md flex items-center justify-center">
+              <div className="border-2 border-dashed border-[#C6D2EC] dark:border-[#24368A] hover:border-[#4CC417] bg-[#EEF2FB]/60 dark:bg-[#080E30] rounded-2xl p-5 text-center transition flex flex-col items-center justify-center gap-3">
+                <div className="w-12 h-12 rounded-full bg-white dark:bg-[#14205C] text-[#0B1340] dark:text-[#6BE33A] shadow-md flex items-center justify-center">
                   <Upload className="w-6 h-6" />
                 </div>
                 <div>
@@ -271,7 +271,7 @@ export const PostVideoModal: React.FC<PostVideoModalProps> = ({
                   <button
                     type="button"
                     onClick={handleTriggerPicker}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#DC2626] hover:bg-red-700 text-white text-xs font-bold shadow-xs transition cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#4CC417] hover:bg-[#5CD624] text-[#0B1340] text-xs font-extrabold shadow-xs transition cursor-pointer"
                   >
                     <Upload className="w-3.5 h-3.5" />
                     <span>Choose Existing Video</span>
@@ -279,29 +279,29 @@ export const PostVideoModal: React.FC<PostVideoModalProps> = ({
                   <button
                     type="button"
                     onClick={handleTriggerCamera}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 text-xs font-bold shadow-2xs transition cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-[#14205C] hover:bg-slate-100 dark:hover:bg-[#1D2B6F] text-[#0B1340] dark:text-slate-100 border border-[#C6D2EC] dark:border-[#24368A] text-xs font-bold shadow-2xs transition cursor-pointer"
                   >
-                    <Video className="w-3.5 h-3.5 text-[#DC2626] dark:text-red-400" />
+                    <Video className="w-3.5 h-3.5 text-[#0B1340] dark:text-[#6BE33A]" />
                     <span>Record with Camera</span>
                   </button>
                 </div>
               </div>
             ) : (
-              <div className="rounded-2xl border border-red-200 bg-slate-900 overflow-hidden relative">
+              <div className="rounded-2xl border border-[#C6D2EC] dark:border-[#24368A] bg-[#060A24] overflow-hidden relative">
                 <video
                   src={videoPreviewUrl}
                   poster={videoThumbnailUrl || undefined}
                   controls
                   className="w-full max-h-48 object-contain bg-black"
                 />
-                <div className="bg-slate-900/90 text-white p-2.5 flex items-center justify-between text-xs">
+                <div className="bg-[#0B1340] text-white p-2.5 flex items-center justify-between text-xs border-t border-[#1E2E7A]">
                   <div className="flex items-center gap-2 truncate">
-                    <FileVideo className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                    <FileVideo className="w-4 h-4 text-[#4CC417] flex-shrink-0" />
                     <span className="truncate font-medium">
                       {videoFile?.name || 'Selected church video clip'}
                     </span>
                     {videoFile && (
-                      <span className="text-[10px] text-slate-400">
+                      <span className="text-[10px] text-white/60">
                         ({(videoFile.size / (1024 * 1024)).toFixed(1)} MB)
                       </span>
                     )}
@@ -309,7 +309,7 @@ export const PostVideoModal: React.FC<PostVideoModalProps> = ({
                   <button
                     type="button"
                     onClick={handleTriggerPicker}
-                    className="text-xs text-blue-400 hover:text-blue-300 font-bold ml-2 flex-shrink-0"
+                    className="text-xs text-[#6BE33A] hover:underline font-bold ml-2 flex-shrink-0 cursor-pointer"
                   >
                     Change Video
                   </button>
@@ -332,7 +332,7 @@ export const PostVideoModal: React.FC<PostVideoModalProps> = ({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Sunday Choir Ministration or Youth Fellowship Highlight"
-              className="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 rounded-xl focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-red-600 font-medium"
+              className="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-[#14205C] border border-slate-300 dark:border-[#24368A] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 rounded-xl focus:bg-white dark:focus:bg-[#14205C] focus:outline-none focus:ring-2 focus:ring-[#4CC417] font-medium"
             />
           </div>
 
@@ -344,7 +344,7 @@ export const PostVideoModal: React.FC<PostVideoModalProps> = ({
               <select
                 value={activityType}
                 onChange={(e) => setActivityType(e.target.value as any)}
-                className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-600 font-medium"
+                className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-[#14205C] border border-slate-300 dark:border-[#24368A] text-slate-900 dark:text-slate-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#4CC417] font-medium"
               >
                 <option value="Class Lecture">Sunday Service / Teaching</option>
                 <option value="Lab / Practical">Ministry &amp; Workshop</option>
@@ -361,7 +361,7 @@ export const PostVideoModal: React.FC<PostVideoModalProps> = ({
               <select
                 value={level}
                 onChange={(e) => setLevel(e.target.value)}
-                className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl font-bold"
+                className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-[#14205C] border border-slate-300 dark:border-[#24368A] text-slate-900 dark:text-slate-100 rounded-xl font-bold"
               >
                 <option value="ND1">{getLevelDisplayLabel('ND1')}</option>
                 <option value="ND2">{getLevelDisplayLabel('ND2')}</option>
@@ -381,7 +381,7 @@ export const PostVideoModal: React.FC<PostVideoModalProps> = ({
                 required
                 value={studentName}
                 onChange={(e) => setStudentName(e.target.value)}
-                className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl font-medium"
+                className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-[#14205C] border border-slate-300 dark:border-[#24368A] text-slate-900 dark:text-slate-100 rounded-xl font-medium"
               />
             </div>
 
@@ -392,7 +392,7 @@ export const PostVideoModal: React.FC<PostVideoModalProps> = ({
               <select
                 value={department}
                 onChange={(e) => setDepartment(e.target.value)}
-                className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl font-medium"
+                className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-[#14205C] border border-slate-300 dark:border-[#24368A] text-slate-900 dark:text-slate-100 rounded-xl font-medium"
               >
                 {WORDSPRING_DEPARTMENTS.map((dept) => (
                   <option key={dept} value={dept}>
@@ -413,23 +413,23 @@ export const PostVideoModal: React.FC<PostVideoModalProps> = ({
               value={caption}
               onChange={(e) => setCaption(e.target.value)}
               placeholder="Tell your Wordspring family about this worship, fellowship, or ministry moment..."
-              className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-600"
+              className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-[#14205C] border border-slate-300 dark:border-[#24368A] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#4CC417]"
             />
           </div>
 
           {/* Modal Footer */}
-          <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-2.5">
+          <div className="pt-3 border-t border-slate-100 dark:border-[#1E2E7A] flex items-center justify-end gap-2.5">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold cursor-pointer"
+              className="px-4 py-2 rounded-xl border border-slate-300 dark:border-[#24368A] text-[#0B1340] dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#14205C] text-xs font-bold cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isUploadingCloud}
-              className="px-5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-md transition active:scale-95 cursor-pointer disabled:opacity-60"
+              className="px-5 py-2 rounded-xl bg-[#4CC417] hover:bg-[#5CD624] text-[#0B1340] text-xs font-extrabold shadow-md transition active:scale-95 cursor-pointer disabled:opacity-60"
             >
               {isUploadingCloud ? 'Uploading Video...' : 'Publish Video'}
             </button>

@@ -166,7 +166,7 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
       aria-modal="true"
       aria-label={video.title}
     >
-      <div className="relative bg-slate-900 rounded-3xl shadow-2xl max-w-sm sm:max-w-md w-full overflow-hidden flex flex-col aspect-[9/16] max-h-[88vh] border border-slate-800">
+      <div className="relative bg-[#0B1340] rounded-3xl shadow-2xl max-w-sm sm:max-w-md w-full overflow-hidden flex flex-col aspect-[9/16] max-h-[88vh] border border-[#1E2E7A]">
         {/* Video Player */}
         <div className="relative w-full h-full bg-black flex items-center justify-center overflow-hidden">
           <video
@@ -211,7 +211,7 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
                 <button
                   type="button"
                   onClick={handleUnmuteFromPolicy}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#DC2626] hover:bg-red-700 text-white text-[11px] font-bold shadow-md transition cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#4CC417] hover:bg-[#5CD624] text-[#0B1340] text-[11px] font-bold shadow-md transition cursor-pointer"
                   aria-label="Tap for sound"
                 >
                   <Volume2 className="w-3.5 h-3.5" />
@@ -234,7 +234,7 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
                 title="Share video link"
                 aria-label="Share video"
               >
-                {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Share2 className="w-4 h-4" />}
+                {copied ? <Check className="w-4 h-4 text-[#6BE33A]" /> : <Share2 className="w-4 h-4" />}
               </button>
 
               <button
@@ -290,7 +290,7 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
           {/* Bottom Details Overlay */}
           <div className="absolute bottom-0 inset-x-0 p-4 pr-16 bg-gradient-to-t from-black via-black/70 to-transparent z-10 text-white">
             <div className="flex items-center gap-2 mb-1.5">
-              <div className="w-8 h-8 rounded-full bg-[#1D4ED8] flex items-center justify-center font-bold text-xs text-white">
+              <div className="w-8 h-8 rounded-full bg-[#0B1340] border border-[#4CC417]/60 flex items-center justify-center font-bold text-xs text-[#4CC417]">
                 {video.studentName.charAt(0)}
               </div>
               <div>
@@ -332,34 +332,34 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
               onClick={() => setShowComments(false)}
             >
               <div
-                className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 rounded-t-3xl h-[70%] flex flex-col shadow-2xl overflow-hidden border-t border-slate-200 dark:border-slate-800"
+                className="bg-white dark:bg-[#0B1340] text-[#0B1340] dark:text-white rounded-t-3xl h-[70%] flex flex-col shadow-2xl overflow-hidden border-t border-slate-200 dark:border-[#1E2E7A]"
                 onClick={(e) => e.stopPropagation()}
               >
-                <div className="px-4 py-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between flex-shrink-0">
+                <div className="px-4 py-3 border-b border-slate-100 dark:border-[#1E2E7A] flex items-center justify-between flex-shrink-0">
                   <div>
-                    <h4 className="font-heading font-extrabold text-sm text-slate-900 dark:text-slate-100">
+                    <h4 className="font-heading font-extrabold text-sm text-[#0B1340] dark:text-white">
                       Comments on Video ({video.comments.length})
                     </h4>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-[230px]">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-300 truncate max-w-[230px]">
                       {video.title}
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => setShowComments(false)}
-                    className="p-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 transition cursor-pointer"
+                    className="p-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-[#14205C] text-slate-500 dark:text-slate-300 transition cursor-pointer"
                     aria-label="Close comments drawer"
                   >
                     <X className="w-4 h-4" />
                   </button>
                 </div>
 
-                <div className="flex-1 overflow-y-auto px-4 py-3 space-y-3 bg-[#F8FAFC] dark:bg-slate-950/80">
+                <div className="flex-1 overflow-y-auto px-4 py-3 space-y-3 bg-[#F8FAFC] dark:bg-[#060A24]">
                   {video.comments.length === 0 ? (
                     <div className="py-10 text-center">
                       <MessageCircle className="w-8 h-8 text-slate-300 dark:text-slate-600 mx-auto mb-1.5" />
                       <p className="text-xs font-semibold text-slate-600 dark:text-slate-300">No comments yet</p>
-                      <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">
+                      <p className="text-[11px] text-slate-400 dark:text-slate-400 mt-0.5">
                         Comments from Wordspring Church members will appear here.
                       </p>
                     </div>
@@ -376,31 +376,31 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
                               loading="lazy"
                               decoding="async"
                               referrerPolicy="no-referrer"
-                              className="w-8 h-8 rounded-full object-cover flex-shrink-0 border border-slate-200 dark:border-slate-700"
+                              className="w-8 h-8 rounded-full object-cover flex-shrink-0 border border-slate-200 dark:border-[#24368A]"
                             />
                           ) : (
-                            <div className="w-8 h-8 rounded-full bg-[#1D4ED8] text-white flex items-center justify-center font-bold text-xs flex-shrink-0">
+                            <div className="w-8 h-8 rounded-full bg-[#0B1340] dark:bg-[#14205C] text-[#4CC417] flex items-center justify-center font-bold text-xs flex-shrink-0 border border-[#4CC417]/40">
                               {comment.authorName.charAt(0)}
                             </div>
                           )}
-                          <div className="min-w-0 flex-1 bg-white dark:bg-slate-900 rounded-2xl px-3 py-2 border border-slate-100 dark:border-slate-800 shadow-2xs">
+                          <div className="min-w-0 flex-1 bg-white dark:bg-[#14205C] rounded-2xl px-3 py-2 border border-slate-100 dark:border-[#24368A] shadow-2xs">
                             <div className="flex items-center gap-1.5 flex-wrap">
-                              <span className="font-bold text-xs text-slate-900 dark:text-slate-100">
+                              <span className="font-bold text-xs text-[#0B1340] dark:text-white">
                                 {comment.authorName}
                               </span>
                               {isPoster && (
-                                <span className="px-1.5 py-0.2 rounded bg-red-100 dark:bg-red-950/60 text-[#DC2626] dark:text-red-400 text-[9px] font-extrabold uppercase">
+                                <span className="px-1.5 py-0.2 rounded bg-[#ECFBE5] dark:bg-[#102B14]/70 text-[#2A7D0E] dark:text-[#6BE33A] text-[9px] font-extrabold uppercase">
                                   Creator
                                 </span>
                               )}
-                              <span className="text-[10px] text-slate-400 dark:text-slate-500">
+                              <span className="text-[10px] text-slate-400 dark:text-slate-400">
                                 • {comment.authorDepartment}
                               </span>
                             </div>
-                            <p className="text-xs text-slate-700 dark:text-slate-300 mt-0.5 leading-relaxed break-words">
+                            <p className="text-xs text-slate-700 dark:text-slate-200 mt-0.5 leading-relaxed break-words">
                               {comment.text}
                             </p>
-                            <span className="text-[10px] text-slate-400 dark:text-slate-500 block mt-1">
+                            <span className="text-[10px] text-slate-400 dark:text-slate-400 block mt-1">
                               {comment.timestamp}
                             </span>
                           </div>
@@ -412,7 +412,7 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
 
                 <form
                   onSubmit={handleSubmitComment}
-                  className="p-3 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2 flex-shrink-0"
+                  className="p-3 bg-white dark:bg-[#0B1340] border-t border-slate-200 dark:border-[#1E2E7A] flex items-center gap-2 flex-shrink-0"
                 >
                   {currentUser.avatarUrl ? (
                     <img
@@ -421,10 +421,10 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
                       loading="lazy"
                       decoding="async"
                       referrerPolicy="no-referrer"
-                      className="w-8 h-8 rounded-full object-cover border border-slate-200 dark:border-slate-700 flex-shrink-0"
+                      className="w-8 h-8 rounded-full object-cover border border-slate-200 dark:border-[#24368A] flex-shrink-0"
                     />
                   ) : (
-                    <div className="w-8 h-8 rounded-full bg-[#1D4ED8] text-white flex items-center justify-center font-bold text-xs flex-shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-[#0B1340] dark:bg-[#14205C] text-[#4CC417] flex items-center justify-center font-bold text-xs flex-shrink-0 border border-[#4CC417]/40">
                       {currentUser.name.charAt(0)}
                     </div>
                   )}
@@ -437,12 +437,12 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
                         ? 'Reply to your comments...'
                         : 'Add a comment...'
                     }
-                    className="flex-1 px-3.5 py-2 text-xs bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 rounded-full focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] border border-transparent focus:border-blue-300 dark:focus:border-blue-500"
+                    className="flex-1 px-3.5 py-2 text-xs bg-slate-100 dark:bg-[#14205C] text-[#0B1340] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-400 rounded-full focus:bg-white dark:focus:bg-[#14205C] focus:outline-none focus:ring-2 focus:ring-[#4CC417] border border-transparent focus:border-[#4CC417]"
                   />
                   <button
                     type="submit"
                     disabled={!commentInput.trim()}
-                    className="p-2 rounded-full bg-[#1D4ED8] hover:bg-blue-800 disabled:opacity-40 text-white transition cursor-pointer flex-shrink-0"
+                    className="p-2 rounded-full bg-[#4CC417] hover:bg-[#5CD624] disabled:opacity-40 text-[#0B1340] transition cursor-pointer flex-shrink-0"
                     aria-label="Send comment"
                   >
                     <Send className="w-4 h-4" />

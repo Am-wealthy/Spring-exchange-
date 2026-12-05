@@ -57,13 +57,13 @@ if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
 }
 
 const SentryFallback: React.FC<{ resetError: () => void }> = ({ resetError }) => (
-  <div className="min-h-screen bg-[#F8FAFC] dark:bg-slate-950 flex items-center justify-center p-4">
-    <div className="max-w-md w-full bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 text-center space-y-4">
+  <div className="min-h-screen bg-[#F4F6FB] dark:bg-[#060A24] flex items-center justify-center p-4">
+    <div className="max-w-md w-full bg-white dark:bg-[#0B1340] rounded-3xl border border-slate-200 dark:border-[#1E2E7A] shadow-xl p-6 text-center space-y-4">
       <div className="w-12 h-12 rounded-2xl bg-red-100 dark:bg-red-950/60 text-[#DC2626] flex items-center justify-center mx-auto font-black text-xl">
         !
       </div>
       <div className="space-y-1.5">
-        <h1 className="font-heading font-extrabold text-lg text-slate-900 dark:text-slate-100">
+        <h1 className="font-heading font-extrabold text-lg text-[#0B1340] dark:text-white">
           Spring Market
         </h1>
         <p className="text-sm text-slate-600 dark:text-slate-300">
@@ -74,7 +74,7 @@ const SentryFallback: React.FC<{ resetError: () => void }> = ({ resetError }) =>
         <button
           type="button"
           onClick={resetError}
-          className="px-4 py-2 rounded-xl bg-[#1D4ED8] hover:bg-blue-700 text-white text-xs font-bold transition cursor-pointer"
+          className="px-4 py-2 rounded-xl bg-[#0B1340] hover:bg-[#14205C] text-white text-xs font-bold transition cursor-pointer"
         >
           Try Again
         </button>

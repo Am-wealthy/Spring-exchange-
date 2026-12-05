@@ -51,13 +51,13 @@ export const HorizontalCategoryRow: React.FC<HorizontalCategoryRowProps> = ({
       {/* Row Header */}
       <div className="flex items-center justify-between mb-3 px-1">
         <div className="flex items-center gap-2 min-w-0">
-          {icon && <div className="text-[#1D4ED8] dark:text-blue-400 flex-shrink-0">{icon}</div>}
+          {icon && <div className="text-[#0B1340] dark:text-[#6BE33A] flex-shrink-0">{icon}</div>}
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <h3 className="font-heading font-extrabold text-sm sm:text-base text-slate-900 dark:text-slate-100 tracking-tight truncate">
+              <h3 className="font-heading font-extrabold text-sm sm:text-base text-[#0B1340] dark:text-slate-100 tracking-tight truncate">
                 {title}
               </h3>
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-blue-100 dark:bg-blue-950/70 text-[#1D4ED8] dark:text-blue-300 flex-shrink-0">
+              <span className="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-[#ECFBE5] dark:bg-[#14205C] text-[#2A7D0E] dark:text-[#6BE33A] flex-shrink-0 tabular-nums">
                 {listings.length}
               </span>
             </div>
@@ -74,7 +74,7 @@ export const HorizontalCategoryRow: React.FC<HorizontalCategoryRowProps> = ({
           {category && onViewCategory && (
             <button
               onClick={() => onViewCategory(category)}
-              className="text-xs font-bold text-[#1D4ED8] dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 flex items-center gap-0.5 px-2 py-1 rounded-lg hover:bg-blue-50 dark:hover:bg-blue-950/60 transition mr-1"
+              className="text-xs font-bold text-[#0B1340] dark:text-[#6BE33A] hover:text-[#2A7D0E] dark:hover:text-[#4CC417] flex items-center gap-0.5 px-2 py-1 rounded-lg hover:bg-[#EEF2FB] dark:hover:bg-[#14205C] transition mr-1 cursor-pointer"
             >
               <span>See All</span>
               <ArrowRight className="w-3 h-3" />

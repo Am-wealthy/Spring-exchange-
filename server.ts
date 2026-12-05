@@ -25,6 +25,10 @@ import {
 import { eq } from 'drizzle-orm';
 import { verifyAccessToken, verifySquadWebhookSignature } from './src/security/crypto.ts';
 import { getSuperAdminEmail } from './src/security/adminPolicy.ts';
+import {
+  getPreviewAdminUserById,
+  revokedPreviewTokenJtis,
+} from './src/security/previewAdminStore.ts';
 import { db, isDatabaseConfigured } from './src/db/index.ts';
 import { users } from './src/db/schema.ts';
 import { sanitizePlainText } from './src/security/validation.ts';
@@ -220,12 +224,30 @@ async function startServer() {
     email: string;
     fullName: string;
     avatarUrl?: string;
-    source: 'supabase' | 'firebase';
+    source: 'supabase' | 'firebase' | 'backend';
   }
 
   async function resolveTokenIdentity(token: string): Promise<VerifiedRequestUser | null> {
     const cleanToken = token.trim();
     if (!cleanToken) return null;
+
+    try {
+      const payload = verifyAccessToken(cleanToken);
+      if (!payload.is_guest && (!isDatabaseConfigured ? !revokedPreviewTokenJtis.has(payload.jti) : true)) {
+        const preview = !isDatabaseConfigured ? getPreviewAdminUserById(payload.sub) : null;
+        if (preview ? preview.isActive : isDatabaseConfigured) {
+          return {
+            id: preview?.uid || payload.uid || String(payload.sub),
+            email: (preview?.email || payload.email || '').trim().toLowerCase(),
+            fullName: preview?.fullName || payload.email?.split('@')[0] || 'Wordspring Member',
+            avatarUrl: preview?.avatarUrl || undefined,
+            source: 'backend',
+          };
+        }
+      }
+    } catch {
+      // Fall through to Supabase / Firebase verification
+    }
 
     const admin = getSupabaseAdmin();
     if (admin) {
@@ -280,8 +302,10 @@ async function startServer() {
   async function resolveRequestUser(req: express.Request): Promise<VerifiedRequestUser | null> {
     const authHeader = req.header('authorization') || '';
     const match = authHeader.match(/^Bearer\s+(.+)$/i);
-    if (!match) return null;
-    return resolveTokenIdentity(match[1]);
+    const cookieToken = typeof req.cookies?.access_token === 'string' ? req.cookies.access_token : '';
+    const token = match ? match[1] : cookieToken;
+    if (!token) return null;
+    return resolveTokenIdentity(token);
   }
 
   function buildAllowedRedirectOrigins(req: express.Request): string[] {

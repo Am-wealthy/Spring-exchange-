@@ -42,7 +42,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
   hasActiveFilters,
 }) => {
   return (
-    <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 py-3.5 px-4 sm:px-6 lg:px-8 transition-colors">
+    <div className="bg-white dark:bg-[#0B1340] border-b border-slate-200 dark:border-[#1D2B6F] py-3.5 px-4 sm:px-6 lg:px-8 transition-colors">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-3">
         {/* Search Input */}
         <div className="relative flex-1 max-w-2xl">
@@ -54,12 +54,12 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search snacks, tailoring, books, hair styling, member seller..."
-            className="w-full pl-10 pr-9 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] focus:border-transparent text-slate-900 dark:text-slate-100 placeholder-slate-400 font-medium transition"
+            className="w-full pl-10 pr-9 py-2 text-sm bg-[#F4F6FB] dark:bg-[#14205C] border border-slate-300 dark:border-[#24347D] rounded-xl focus:bg-white dark:focus:bg-[#080E30] focus:outline-none focus:ring-2 focus:ring-[#0B1340] dark:focus:ring-[#4CC417] focus:border-transparent text-[#0B1340] dark:text-slate-100 placeholder-slate-400 font-medium transition"
           />
           {searchQuery && (
             <button
               onClick={() => onSearchChange('')}
-              className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+              className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-[#0B1340] dark:hover:text-white"
               aria-label="Clear search"
             >
               <X className="w-4 h-4" />
@@ -69,10 +69,10 @@ export const FilterBar: React.FC<FilterBarProps> = ({
 
         {/* Filter Controls Row */}
         <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 md:pb-0">
-          {/* Hostel / Zone Dropdown */}
+          {/* Location Dropdown */}
           <div className="relative flex-shrink-0">
-            <div className="flex items-center gap-1.5 px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:border-slate-400 dark:hover:border-slate-600 focus-within:ring-2 focus-within:ring-[#1D4ED8]">
-              <MapPin className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-blue-400" />
+            <div className="flex items-center gap-1.5 px-3 py-2 bg-[#F4F6FB] dark:bg-[#14205C] border border-slate-300 dark:border-[#24347D] rounded-xl text-xs sm:text-sm font-medium text-[#0B1340] dark:text-slate-100 hover:border-[#0B1340]/40 dark:hover:border-[#4CC417]/50 focus-within:ring-2 focus-within:ring-[#0B1340] dark:focus-within:ring-[#4CC417]">
+              <MapPin className="w-3.5 h-3.5 text-[#2A7D0E] dark:text-[#6BE33A]" />
               <label htmlFor="zone-select" className="sr-only">
                 Church or Community Location
               </label>
@@ -80,10 +80,10 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                 id="zone-select"
                 value={selectedZone}
                 onChange={(e) => onZoneChange(e.target.value as CampusZone)}
-                className="bg-transparent text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-semibold focus:outline-none cursor-pointer pr-2"
+                className="bg-transparent text-[#0B1340] dark:text-slate-100 text-xs sm:text-sm font-semibold focus:outline-none cursor-pointer pr-2"
               >
                 {ZONES.map((zone) => (
-                  <option key={zone} value={zone} className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">
+                  <option key={zone} value={zone} className="bg-white dark:bg-[#0B1340] text-[#0B1340] dark:text-slate-100">
                     {getZoneDisplayLabel(zone)}
                   </option>
                 ))}
@@ -92,31 +92,31 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           </div>
 
           {/* Availability Status Filter */}
-          <div className="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 text-xs font-semibold">
+          <div className="flex items-center bg-[#F4F6FB] dark:bg-[#14205C] p-1 rounded-xl border border-slate-200 dark:border-[#24347D] flex-shrink-0 text-xs font-semibold">
             <button
               onClick={() => onAvailabilityChange('All')}
-              className={`px-2.5 py-1 rounded-lg transition ${
+              className={`px-2.5 py-1 rounded-lg transition cursor-pointer ${
                 selectedAvailability === 'All'
-                  ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-white dark:bg-[#0B1340] text-[#0B1340] dark:text-white shadow-xs'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-[#0B1340] dark:hover:text-white'
               }`}
             >
               All Status
             </button>
             <button
               onClick={() => onAvailabilityChange('Free Now')}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg transition ${
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg transition cursor-pointer ${
                 selectedAvailability === 'Free Now'
-                  ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-bold shadow-xs border border-emerald-200 dark:border-emerald-800'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400'
+                  ? 'bg-[#ECFBE5] dark:bg-[#102916] text-[#2A7D0E] dark:text-[#6BE33A] font-bold shadow-xs border border-[#9EE084] dark:border-[#2E6B1E]'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-[#2A7D0E] dark:hover:text-[#6BE33A]'
               }`}
             >
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span className="w-2 h-2 rounded-full bg-[#4CC417]"></span>
               <span>Free Now</span>
             </button>
             <button
               onClick={() => onAvailabilityChange('In Lecture Hall')}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg transition ${
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg transition cursor-pointer ${
                 selectedAvailability === 'In Lecture Hall'
                   ? 'bg-red-50 dark:bg-red-950/60 text-red-700 dark:text-red-300 font-bold shadow-xs border border-red-200 dark:border-red-800'
                   : 'text-slate-600 dark:text-slate-300 hover:text-red-600 dark:hover:text-red-400'
@@ -130,14 +130,14 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           {/* Featured Sellers Toggle */}
           <button
             onClick={() => onTopHustlersOnlyChange(!topHustlersOnly)}
-            className={`flex-shrink-0 inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-semibold border transition ${
+            className={`flex-shrink-0 inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer ${
               topHustlersOnly
-                ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-900 dark:text-amber-200 border-amber-300 dark:border-amber-700 font-bold'
-                : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700'
+                ? 'bg-[#0B1340] dark:bg-[#4CC417] text-[#6BE33A] dark:text-[#0B1340] border-[#0B1340] dark:border-[#4CC417] font-bold'
+                : 'bg-white dark:bg-[#14205C] text-[#0B1340] dark:text-slate-100 border-slate-300 dark:border-[#24347D] hover:bg-[#EEF2FB] dark:hover:bg-[#1B2B78]'
             }`}
             title="Filter by Featured Wordspring Sellers"
           >
-            <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+            <Sparkles className={`w-3.5 h-3.5 ${topHustlersOnly ? 'text-[#4CC417] dark:text-[#0B1340]' : 'text-[#2A7D0E] dark:text-[#6BE33A]'}`} />
             <span className="hidden sm:inline">Featured Sellers</span>
             <span className="sm:hidden">Featured</span>
           </button>
@@ -146,7 +146,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           {hasActiveFilters && (
             <button
               onClick={onResetFilters}
-              className="flex-shrink-0 text-xs font-semibold text-red-600 dark:text-red-400 hover:text-red-700 underline px-2 py-1"
+              className="flex-shrink-0 text-xs font-semibold text-red-600 dark:text-red-400 hover:text-red-700 underline px-2 py-1 cursor-pointer"
             >
               Reset
             </button>

@@ -1019,22 +1019,22 @@ export const SkillChatModal: React.FC<SkillChatModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="w-full sm:max-w-lg bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 h-[88vh] sm:h-[660px] flex flex-col overflow-hidden"
+        className="w-full sm:max-w-lg bg-white dark:bg-[#0B1340] rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 dark:border-[#1E2E7A] h-[88vh] sm:h-[660px] flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Chat Header */}
-        <div className="bg-[#0F172A] text-white px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 flex-shrink-0">
+        <div className="bg-gradient-to-r from-[#0B1340] via-[#14205C] to-[#1D2B6F] border-b-2 border-[#4CC417] text-white px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 flex-shrink-0">
           <div className="flex items-center gap-3 min-w-0">
             {listing.sellerAvatarUrl ? (
               <OptimizedImage
                 src={listing.sellerAvatarUrl}
                 alt={listing.sellerName}
                 cloudinaryWidth={96}
-                wrapperClassName="relative w-10 h-10 rounded-full overflow-hidden border-2 border-white/25 flex-shrink-0 bg-slate-700"
+                wrapperClassName="relative w-10 h-10 rounded-full overflow-hidden border-2 border-[#4CC417]/70 flex-shrink-0 bg-[#14205C]"
                 className="w-full h-full object-cover"
               />
             ) : (
-              <div className="w-10 h-10 rounded-full bg-[#1D4ED8] text-white flex items-center justify-center font-bold text-sm border-2 border-white/25 flex-shrink-0">
+              <div className="w-10 h-10 rounded-full bg-[#4CC417] text-[#0B1340] flex items-center justify-center font-extrabold text-sm border-2 border-white/25 flex-shrink-0">
                 {listing.sellerName.charAt(0)}
               </div>
             )}
@@ -1051,19 +1051,19 @@ export const SkillChatModal: React.FC<SkillChatModalProps> = ({
                 <span
                   className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${
                     wsConnected
-                      ? 'bg-emerald-500/20 text-emerald-300'
-                      : 'bg-white/10 text-slate-300'
+                      ? 'bg-[#4CC417]/20 text-[#6BE33A]'
+                      : 'bg-white/10 text-white/75'
                   }`}
                 >
                   <span
                     className={`w-1.5 h-1.5 rounded-full ${
-                      isFreeNow ? 'bg-emerald-400' : 'bg-amber-400'
+                      isFreeNow ? 'bg-[#4CC417]' : 'bg-red-500'
                     }`}
                   />
                   <span>{isFreeNow ? 'Free Now' : 'In Service'}</span>
                 </span>
               </div>
-              <p className="text-[11px] text-slate-300 truncate">
+              <p className="text-[11px] text-white/75 truncate">
                 {listing.title} · Base Rate {formatNaira(listing.price)}
               </p>
             </div>
@@ -1074,7 +1074,7 @@ export const SkillChatModal: React.FC<SkillChatModalProps> = ({
               <button
                 type="button"
                 onClick={() => setShowOfferForm((prev) => !prev)}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-extrabold transition cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#4CC417] hover:bg-[#5CD624] text-[#0B1340] text-xs font-extrabold transition cursor-pointer"
               >
                 <FileText className="w-3.5 h-3.5" />
                 <span>{showOfferForm ? 'Close Offer' : 'Send Offer'}</span>
@@ -1095,7 +1095,7 @@ export const SkillChatModal: React.FC<SkillChatModalProps> = ({
         {isProvider &&
           ((chatBackend === 'supabase' && supabaseThreads.length > 0) ||
             (chatBackend === 'hybrid' && hybridThreads.length > 0)) && (
-            <div className="px-4 py-2 bg-slate-100 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-800 flex items-center gap-2 overflow-x-auto no-scrollbar flex-shrink-0">
+            <div className="px-4 py-2 bg-[#EEF2FB]/80 dark:bg-[#080E30] border-b border-slate-200 dark:border-[#1E2E7A] flex items-center gap-2 overflow-x-auto no-scrollbar flex-shrink-0">
               <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex-shrink-0">
                 Buyers:
               </span>
@@ -1110,8 +1110,8 @@ export const SkillChatModal: React.FC<SkillChatModalProps> = ({
                       }}
                       className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer flex-shrink-0 ${
                         activeChatThread?.id === t.id
-                          ? 'bg-[#1D4ED8] text-white'
-                          : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-500'
+                          ? 'bg-[#0B1340] dark:bg-[#4CC417] text-white dark:text-[#0B1340]'
+                          : 'bg-white dark:bg-[#14205C] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-[#24368A] hover:border-[#0B1340]/40 dark:hover:border-[#4CC417]/60'
                       }`}
                     >
                       {t.buyerName || 'Market Buyer'}
@@ -1124,8 +1124,8 @@ export const SkillChatModal: React.FC<SkillChatModalProps> = ({
                       onClick={() => setSelectedHybridRoomId(t.roomId)}
                       className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer flex-shrink-0 ${
                         activeHybridRoomId === t.roomId
-                          ? 'bg-[#1D4ED8] text-white'
-                          : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-500'
+                          ? 'bg-[#0B1340] dark:bg-[#4CC417] text-white dark:text-[#0B1340]'
+                          : 'bg-white dark:bg-[#14205C] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-[#24368A] hover:border-[#0B1340]/40 dark:hover:border-[#4CC417]/60'
                       }`}
                     >
                       {t.otherParticipantName}
@@ -1135,13 +1135,13 @@ export const SkillChatModal: React.FC<SkillChatModalProps> = ({
           )}
 
         {/* Service Info Bar */}
-        <div className="px-4 py-2 bg-blue-50/70 dark:bg-blue-950/30 border-b border-blue-100 dark:border-blue-900/50 flex items-center justify-between gap-2 text-[11px] text-slate-700 dark:text-slate-300 flex-shrink-0">
+        <div className="px-4 py-2 bg-[#EEF2FB] dark:bg-[#14205C] border-b border-[#C6D2EC] dark:border-[#24368A] flex items-center justify-between gap-2 text-[11px] text-slate-700 dark:text-slate-300 flex-shrink-0">
           <span className="inline-flex items-center gap-1 truncate font-medium">
-            <MapPin className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-blue-400 flex-shrink-0" />
+            <MapPin className="w-3.5 h-3.5 text-[#0B1340] dark:text-[#6BE33A] flex-shrink-0" />
             <span className="truncate">{listing.locationDetails}</span>
           </span>
-          <span className="inline-flex items-center gap-1 font-bold text-[#1D4ED8] dark:text-blue-400 flex-shrink-0">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+          <span className="inline-flex items-center gap-1 font-bold text-[#0B1340] dark:text-[#6BE33A] flex-shrink-0">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#2A7D0E] dark:text-[#6BE33A]" />
             <span>5% Spring Market Escrow</span>
           </span>
         </div>
@@ -1150,14 +1150,14 @@ export const SkillChatModal: React.FC<SkillChatModalProps> = ({
         {canProviderSendOffer && showOfferForm && (
           <form
             onSubmit={handleSendBookingOffer}
-            className="p-3.5 sm:p-4 bg-amber-50/90 dark:bg-amber-950/30 border-b border-amber-200 dark:border-amber-800/60 space-y-2.5 flex-shrink-0"
+            className="p-3.5 sm:p-4 bg-[#EEF2FB] dark:bg-[#080E30] border-b border-[#C6D2EC] dark:border-[#1E2E7A] space-y-2.5 flex-shrink-0"
           >
             <div className="flex items-center justify-between">
-              <h3 className="font-heading font-extrabold text-xs text-slate-900 dark:text-slate-100 uppercase tracking-wide flex items-center gap-1.5">
-                <FileText className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-blue-400" />
+              <h3 className="font-heading font-extrabold text-xs text-[#0B1340] dark:text-slate-100 uppercase tracking-wide flex items-center gap-1.5">
+                <FileText className="w-3.5 h-3.5 text-[#0B1340] dark:text-[#6BE33A]" />
                 <span>Send Structured Booking Offer Card</span>
               </h3>
-              <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400">
+              <span className="text-[10px] font-bold text-[#2A7D0E] dark:text-[#6BE33A]">
                 95% to you · 5% Escrow fee
               </span>
             </div>
@@ -1174,7 +1174,7 @@ export const SkillChatModal: React.FC<SkillChatModalProps> = ({
                   required
                   value={offerPrice}
                   onChange={(e) => setOfferPrice(e.target.value)}
-                  className="w-full px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-700/70 text-xs font-bold text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                  className="w-full px-2.5 py-2 rounded-xl bg-white dark:bg-[#14205C] border border-[#C6D2EC] dark:border-[#24368A] text-xs font-bold text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#4CC417]"
                 />
               </div>
 
@@ -1187,7 +1187,7 @@ export const SkillChatModal: React.FC<SkillChatModalProps> = ({
                   required
                   value={offerDate}
                   onChange={(e) => setOfferDate(e.target.value)}
-                  className="w-full px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-700/70 text-xs font-semibold text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                  className="w-full px-2.5 py-2 rounded-xl bg-white dark:bg-[#14205C] border border-[#C6D2EC] dark:border-[#24368A] text-xs font-semibold text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#4CC417]"
                 />
               </div>
             </div>
@@ -1204,7 +1204,7 @@ export const SkillChatModal: React.FC<SkillChatModalProps> = ({
                 value={offerDesc}
                 onChange={(e) => setOfferDesc(e.target.value)}
                 placeholder="e.g., Full service session after Sunday service or home visit. Includes materials."
-                className="w-full px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-700/70 text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                className="w-full px-2.5 py-2 rounded-xl bg-white dark:bg-[#14205C] border border-[#C6D2EC] dark:border-[#24368A] text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#4CC417]"
               />
             </div>
 
@@ -1215,14 +1215,14 @@ export const SkillChatModal: React.FC<SkillChatModalProps> = ({
             <div className="flex items-center justify-between gap-2 pt-0.5">
               <span className="text-[11px] text-slate-600 dark:text-slate-300 font-medium tabular-nums">
                 Your 95% payout:{' '}
-                <strong className="text-emerald-700 dark:text-emerald-400">
+                <strong className="text-[#2A7D0E] dark:text-[#6BE33A]">
                   {formatNaira(offerPreviewSplit.sellerPayout95)}
                 </strong>
               </span>
               <button
                 type="submit"
                 disabled={isSendingOffer}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 disabled:opacity-60 text-white text-xs font-extrabold shadow-xs transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#4CC417] hover:bg-[#5CD624] disabled:opacity-60 text-[#0B1340] text-xs font-extrabold shadow-xs transition cursor-pointer"
               >
                 {isSendingOffer ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1236,15 +1236,15 @@ export const SkillChatModal: React.FC<SkillChatModalProps> = ({
         )}
 
         {/* Messages & Booking Offer Cards Thread */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#F8FAFC] dark:bg-slate-950/80">
+        <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#F8FAFC] dark:bg-[#060A24]">
           {isLoading && messages.length === 0 ? (
             <div className="py-12 flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 gap-2">
-              <Loader2 className="w-6 h-6 animate-spin text-[#1D4ED8] dark:text-blue-400" />
+              <Loader2 className="w-6 h-6 animate-spin text-[#0B1340] dark:text-[#6BE33A]" />
               <span className="text-xs font-medium">Loading private service chat...</span>
             </div>
           ) : isProvider && !canProviderSendOffer ? (
             <div className="py-10 px-4 text-center space-y-3">
-              <div className="w-12 h-12 mx-auto rounded-2xl bg-blue-50 dark:bg-blue-950/50 text-[#1D4ED8] dark:text-blue-400 flex items-center justify-center">
+              <div className="w-12 h-12 mx-auto rounded-2xl bg-[#EEF2FB] dark:bg-[#14205C] text-[#0B1340] dark:text-[#6BE33A] flex items-center justify-center">
                 <MessageCircle className="w-6 h-6" />
               </div>
               <h3 className="font-heading font-bold text-sm text-slate-900 dark:text-slate-100">
@@ -1256,7 +1256,7 @@ export const SkillChatModal: React.FC<SkillChatModalProps> = ({
             </div>
           ) : messages.length === 0 ? (
             <div className="py-10 px-4 text-center space-y-3">
-              <div className="w-12 h-12 mx-auto rounded-2xl bg-blue-50 dark:bg-blue-950/50 text-[#1D4ED8] dark:text-blue-400 flex items-center justify-center">
+              <div className="w-12 h-12 mx-auto rounded-2xl bg-[#EEF2FB] dark:bg-[#14205C] text-[#0B1340] dark:text-[#6BE33A] flex items-center justify-center">
                 <MessageCircle className="w-6 h-6" />
               </div>
               <div>
@@ -1273,7 +1273,7 @@ export const SkillChatModal: React.FC<SkillChatModalProps> = ({
                     key={q}
                     type="button"
                     onClick={() => void handleSendMessage(q)}
-                    className="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-blue-50 dark:hover:bg-blue-950/50 border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-500 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:text-[#1D4ED8] dark:hover:text-blue-400 transition cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl bg-white dark:bg-[#14205C] hover:bg-[#ECFBE5] dark:hover:bg-[#1D2B6F] border border-slate-200 dark:border-[#24368A] hover:border-[#4CC417] text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:text-[#0B1340] dark:hover:text-[#6BE33A] transition cursor-pointer"
                   >
                     {q}
                   </button>
@@ -1317,11 +1317,11 @@ export const SkillChatModal: React.FC<SkillChatModalProps> = ({
                     key={msg.id}
                     className={`flex flex-col ${isMine ? 'items-end' : 'items-start'}`}
                   >
-                    <div className="w-full max-w-[92%] sm:max-w-[86%] bg-white dark:bg-slate-900 rounded-2xl border-2 border-[#1D4ED8]/25 dark:border-blue-500/40 shadow-sm overflow-hidden">
+                    <div className="w-full max-w-[92%] sm:max-w-[86%] bg-white dark:bg-[#0B1340] rounded-2xl border-2 border-[#0B1340]/20 dark:border-[#4CC417]/50 shadow-sm overflow-hidden">
                       {/* Offer Card Header */}
-                      <div className="px-3.5 py-2.5 bg-gradient-to-r from-[#0F172A] to-[#1D4ED8] text-white flex items-center justify-between gap-2">
+                      <div className="px-3.5 py-2.5 bg-gradient-to-r from-[#0B1340] to-[#14205C] border-b border-[#4CC417]/40 text-white flex items-center justify-between gap-2">
                         <div className="flex items-center gap-1.5 min-w-0">
-                          <FileText className="w-4 h-4 text-amber-300 flex-shrink-0" />
+                          <FileText className="w-4 h-4 text-[#4CC417] flex-shrink-0" />
                           <span className="font-heading font-extrabold text-xs truncate">
                             Booking Offer Card
                           </span>
@@ -1329,9 +1329,9 @@ export const SkillChatModal: React.FC<SkillChatModalProps> = ({
                         <span
                           className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wide flex-shrink-0 ${
                             isAccepted
-                              ? 'bg-emerald-500 text-white'
+                              ? 'bg-[#4CC417] text-[#0B1340]'
                               : isPending
-                              ? 'bg-amber-400 text-slate-900'
+                              ? 'bg-white text-[#0B1340]'
                               : 'bg-slate-600 text-slate-200'
                           }`}
                         >
@@ -1347,13 +1347,13 @@ export const SkillChatModal: React.FC<SkillChatModalProps> = ({
                           <span className="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400">
                             Agreed Price
                           </span>
-                          <span className="font-heading font-black text-lg text-slate-900 dark:text-slate-100 tabular-nums">
+                          <span className="font-heading font-black text-lg text-[#0B1340] dark:text-[#6BE33A] tabular-nums">
                             {formatNaira(liveOffer.agreedPrice)}
                           </span>
                         </div>
 
-                        <div className="flex items-center gap-1.5 text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
-                          <Calendar className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-blue-400 flex-shrink-0" />
+                        <div className="flex items-center gap-1.5 text-slate-700 dark:text-slate-200 bg-[#EEF2FB]/70 dark:bg-[#14205C] px-2.5 py-1.5 rounded-xl border border-[#C6D2EC] dark:border-[#24368A]">
+                          <Calendar className="w-3.5 h-3.5 text-[#0B1340] dark:text-[#6BE33A] flex-shrink-0" />
                           <span className="font-semibold">{formattedScheduled}</span>
                         </div>
 
@@ -1361,9 +1361,9 @@ export const SkillChatModal: React.FC<SkillChatModalProps> = ({
                           {liveOffer.description}
                         </p>
 
-                        <div className="text-[10px] text-slate-500 dark:text-slate-400 flex items-center justify-between pt-1 border-t border-slate-100 dark:border-slate-800">
+                        <div className="text-[10px] text-slate-500 dark:text-slate-400 flex items-center justify-between pt-1 border-t border-slate-100 dark:border-[#1E2E7A]">
                           <span className="inline-flex items-center gap-1">
-                            <ShieldCheck className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
+                            <ShieldCheck className="w-3 h-3 text-[#2A7D0E] dark:text-[#6BE33A]" />
                             <span>
                               Escrow: {formatNaira(split.sellerPayout95)} (95%) provider /{' '}
                               {formatNaira(split.platformFee5)} (5%) fee
@@ -1378,7 +1378,7 @@ export const SkillChatModal: React.FC<SkillChatModalProps> = ({
                               type="button"
                               disabled={payingOfferId === liveOffer.id}
                               onClick={() => void handleAcceptAndPayOffer(liveOffer)}
-                              className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white font-extrabold text-xs shadow-sm transition cursor-pointer"
+                              className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#4CC417] hover:bg-[#5CD624] disabled:opacity-60 text-[#0B1340] font-extrabold text-xs shadow-sm transition cursor-pointer"
                             >
                               {payingOfferId === liveOffer.id ? (
                                 <>
@@ -1397,7 +1397,7 @@ export const SkillChatModal: React.FC<SkillChatModalProps> = ({
                               type="button"
                               disabled={updatingOfferId === liveOffer.id}
                               onClick={() => void handleUpdateOfferStatus(liveOffer, 'declined')}
-                              className="px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-red-50 dark:hover:bg-red-950/50 text-slate-700 dark:text-slate-200 hover:text-red-700 dark:hover:text-red-400 font-bold text-xs transition cursor-pointer"
+                              className="px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-[#14205C] hover:bg-red-50 dark:hover:bg-red-950/50 text-slate-700 dark:text-slate-200 hover:text-red-700 dark:hover:text-red-400 font-bold text-xs transition cursor-pointer"
                             >
                               Decline
                             </button>
@@ -1407,7 +1407,7 @@ export const SkillChatModal: React.FC<SkillChatModalProps> = ({
                         {/* Provider Pending Controls */}
                         {!isBuyerForOffer && isPending && (
                           <div className="pt-1 flex items-center justify-between gap-2 text-[11px]">
-                            <span className="text-amber-700 dark:text-amber-400 font-semibold">
+                            <span className="text-[#0B1340] dark:text-[#6BE33A] font-semibold">
                               Waiting for buyer payment into escrow...
                             </span>
                             <button
@@ -1424,9 +1424,9 @@ export const SkillChatModal: React.FC<SkillChatModalProps> = ({
 
                         {/* Accepted Confirmation State */}
                         {isAccepted && (
-                          <div className="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 flex items-center justify-between gap-2 text-[11px] text-emerald-900 dark:text-emerald-100">
+                          <div className="p-2.5 rounded-xl bg-[#ECFBE5] dark:bg-[#102B14]/70 border border-[#B9EAA5] dark:border-[#2A7D0E]/60 flex items-center justify-between gap-2 text-[11px] text-[#2A7D0E] dark:text-[#6BE33A]">
                             <span className="inline-flex items-center gap-1.5 font-bold">
-                              <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
+                              <CheckCircle2 className="w-4 h-4 text-[#2A7D0E] dark:text-[#6BE33A] flex-shrink-0" />
                               <span>
                                 Locked in Escrow. Confirm delivery in Orders when completed.
                               </span>
@@ -1438,7 +1438,7 @@ export const SkillChatModal: React.FC<SkillChatModalProps> = ({
                                   onClose();
                                   onOpenOrders();
                                 }}
-                                className="inline-flex items-center gap-1 font-extrabold text-[#1D4ED8] dark:text-blue-400 hover:underline flex-shrink-0 cursor-pointer"
+                                className="inline-flex items-center gap-1 font-extrabold text-[#0B1340] dark:text-white hover:underline flex-shrink-0 cursor-pointer"
                               >
                                 <span>Orders</span>
                                 <ExternalLink className="w-3 h-3" />
@@ -1463,8 +1463,8 @@ export const SkillChatModal: React.FC<SkillChatModalProps> = ({
                   <div
                     className={`max-w-[82%] px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm leading-relaxed whitespace-pre-wrap break-words shadow-2xs ${
                       isMine
-                        ? 'bg-[#1D4ED8] text-white rounded-br-sm'
-                        : 'bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-bl-sm'
+                        ? 'bg-[#0B1340] dark:bg-[#4CC417] text-white dark:text-[#0B1340] rounded-br-sm font-medium'
+                        : 'bg-white dark:bg-[#14205C] text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-[#24368A] rounded-bl-sm'
                     }`}
                   >
                     {msg.text}
@@ -1481,9 +1481,9 @@ export const SkillChatModal: React.FC<SkillChatModalProps> = ({
 
         {/* Success / Info notice */}
         {infoBanner && (
-          <div className="px-4 py-2.5 bg-emerald-50 dark:bg-emerald-950/50 border-t border-emerald-200 dark:border-emerald-800 text-xs font-semibold text-emerald-900 dark:text-emerald-100 flex items-center justify-between gap-2">
+          <div className="px-4 py-2.5 bg-[#ECFBE5] dark:bg-[#102B14]/70 border-t border-[#B9EAA5] dark:border-[#2A7D0E]/60 text-xs font-semibold text-[#2A7D0E] dark:text-[#6BE33A] flex items-center justify-between gap-2">
             <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-[#2A7D0E] dark:text-[#6BE33A] flex-shrink-0" />
               <span>{infoBanner}</span>
             </span>
             {onOpenOrders && (
@@ -1493,7 +1493,7 @@ export const SkillChatModal: React.FC<SkillChatModalProps> = ({
                   onClose();
                   onOpenOrders();
                 }}
-                className="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold flex-shrink-0 cursor-pointer"
+                className="px-2.5 py-1 rounded-lg bg-[#4CC417] text-[#0B1340] text-[11px] font-extrabold flex-shrink-0 cursor-pointer"
               >
                 Open Orders
               </button>
@@ -1515,7 +1515,7 @@ export const SkillChatModal: React.FC<SkillChatModalProps> = ({
                   onClose();
                   onOpenWallet();
                 }}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#1D4ED8] text-white text-[11px] font-bold flex-shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#0B1340] dark:bg-[#4CC417] text-white dark:text-[#0B1340] text-[11px] font-bold flex-shrink-0 cursor-pointer"
               >
                 <Wallet className="w-3 h-3" />
                 <span>Fund Wallet</span>
@@ -1530,7 +1530,7 @@ export const SkillChatModal: React.FC<SkillChatModalProps> = ({
             e.preventDefault();
             void handleSendMessage(draft);
           }}
-          className="p-3 sm:p-4 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2 flex-shrink-0"
+          className="p-3 sm:p-4 bg-white dark:bg-[#0B1340] border-t border-slate-200 dark:border-[#1E2E7A] flex items-center gap-2 flex-shrink-0"
         >
           <input
             ref={inputRef}
@@ -1546,13 +1546,13 @@ export const SkillChatModal: React.FC<SkillChatModalProps> = ({
                 : `Message ${listing.sellerName.split(' ')[0]} to book or negotiate...`
             }
             maxLength={1000}
-            className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-[#1D4ED8] dark:focus:border-blue-500 text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none transition disabled:opacity-60"
+            className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#14205C] focus:bg-white dark:focus:bg-[#14205C] border border-slate-200 dark:border-[#24368A] focus:border-[#4CC417] text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none transition disabled:opacity-60"
           />
           <button
             type="submit"
             disabled={!draft.trim() || isSending || (isProvider && !canProviderSendOffer)}
             aria-label="Send message"
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-white font-bold text-xs sm:text-sm transition cursor-pointer disabled:cursor-not-allowed flex-shrink-0"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#4CC417] hover:bg-[#5CD624] disabled:bg-slate-300 dark:disabled:bg-[#14205C] text-[#0B1340] disabled:text-slate-500 font-extrabold text-xs sm:text-sm transition cursor-pointer disabled:cursor-not-allowed flex-shrink-0"
           >
             {isSending ? (
               <Loader2 className="w-4 h-4 animate-spin" />

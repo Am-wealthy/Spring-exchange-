@@ -3,6 +3,21 @@ export type EffectiveTheme = 'light' | 'dark';
 
 export const THEME_STORAGE_KEY = 'gpc_theme_mode_v1';
 
+export const CHURCH_LOGO_PALETTE = {
+  navy: '#0B1340',
+  navyElevated: '#14205C',
+  navyDeep: '#060A24',
+  green: '#4CC417',
+  greenBright: '#6BE33A',
+  greenText: '#2A7D0E',
+  white: '#FFFFFF',
+  canvasLight: '#F4F6FB',
+} as const;
+
+export function getMetaThemeColor(effective: EffectiveTheme): string {
+  return effective === 'dark' ? CHURCH_LOGO_PALETTE.navyDeep : CHURCH_LOGO_PALETTE.navy;
+}
+
 export function parseThemePreference(raw: string | null | undefined): ThemePreference {
   if (raw === 'dark' || raw === 'light' || raw === 'system') {
     return raw;
@@ -70,7 +85,7 @@ export function applyThemeToDocument(preference: ThemePreference): EffectiveThem
 
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     if (themeMeta) {
-      themeMeta.setAttribute('content', effective === 'dark' ? '#0F172A' : '#1D4ED8');
+      themeMeta.setAttribute('content', getMetaThemeColor(effective));
     }
   }
   return effective;

@@ -84,17 +84,17 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
       onClick={handleBackdropClick}
     >
       <div
-        className="w-full md:max-w-md bg-white dark:bg-slate-900 rounded-t-3xl md:rounded-t-none md:rounded-l-3xl shadow-2xl border-t md:border-l border-slate-200 dark:border-slate-800 max-h-[88vh] md:max-h-full md:h-full flex flex-col overflow-hidden"
+        className="w-full md:max-w-md bg-white dark:bg-[#0B1340] rounded-t-3xl md:rounded-t-none md:rounded-l-3xl shadow-2xl border-t md:border-l border-slate-200 dark:border-[#1E2E7A] max-h-[88vh] md:max-h-full md:h-full flex flex-col overflow-hidden"
         onPointerDown={(e) => e.stopPropagation()}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Mobile Drag Handle */}
         <div className="md:hidden pt-2.5 pb-1 flex justify-center">
-          <div className="w-10 h-1.5 rounded-full bg-slate-300 dark:bg-slate-700" />
+          <div className="w-10 h-1.5 rounded-full bg-slate-300 dark:bg-[#1E2E7A]" />
         </div>
 
         {/* Header */}
-        <div className="px-5 py-4 bg-[#0F172A] text-white flex items-center justify-between gap-3">
+        <div className="px-5 py-4 bg-[#0B1340] border-b border-[#1D2B6F] text-white flex items-center justify-between gap-3">
           <div>
             <h2 className="font-heading font-extrabold text-base sm:text-lg leading-tight">
               Your Market Basket
@@ -127,22 +127,22 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
         </div>
 
         {/* Cart Items List */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#F8FAFC] dark:bg-slate-950">
+        <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#F4F6FB] dark:bg-[#060A24]">
           {items.length === 0 ? (
-            <div className="py-14 px-6 text-center bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
-              <div className="w-14 h-14 mx-auto rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-[#1D4ED8] dark:text-blue-400 flex items-center justify-center mb-3">
+            <div className="py-14 px-6 text-center bg-white dark:bg-[#0B1340] rounded-2xl border border-slate-200 dark:border-[#1E2E7A]">
+              <div className="w-14 h-14 mx-auto rounded-2xl bg-[#EEF2FB] dark:bg-[#14205C] text-[#0B1340] dark:text-[#6BE33A] flex items-center justify-center mb-3">
                 <PackageOpen className="w-7 h-7" />
               </div>
-              <h3 className="font-heading font-bold text-sm text-slate-900 dark:text-slate-100">
+              <h3 className="font-heading font-bold text-sm text-[#0B1340] dark:text-white">
                 Your Market Basket is Empty
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-xs mx-auto leading-relaxed">
+              <p className="text-xs text-slate-500 dark:text-slate-300 mt-1 max-w-xs mx-auto leading-relaxed">
                 Tap the bag icon on any food item, thrift piece, or Spring Market product to stash it here while you browse.
               </p>
               <button
                 type="button"
                 onClick={onClose}
-                className="mt-4 px-4 py-2 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white text-xs font-bold transition cursor-pointer"
+                className="mt-4 px-4 py-2 rounded-xl bg-[#0B1340] hover:bg-[#14205C] dark:bg-[#4CC417] dark:hover:bg-[#5CD624] text-white dark:text-[#0B1340] text-xs font-bold transition cursor-pointer"
               >
                 Browse Spring Market
               </button>
@@ -156,7 +156,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 <div
                   key={listing.id}
                   data-testid={`cart-item-${listing.id}`}
-                  className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3 flex flex-col gap-3 shadow-2xs"
+                  className="bg-white dark:bg-[#0B1340] rounded-2xl border border-slate-200 dark:border-[#1E2E7A] p-3 flex flex-col gap-3 shadow-2xs"
                 >
                   <div className="flex items-start gap-3">
                     <OptimizedImage
@@ -191,7 +191,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5 flex items-center gap-1 truncate">
                         <span className="font-semibold text-slate-800 dark:text-slate-200">{listing.sellerName}</span>
                         <span aria-hidden="true">·</span>
-                        <MapPin className="w-3 h-3 text-[#1D4ED8] dark:text-blue-400 flex-shrink-0" />
+                        <MapPin className="w-3 h-3 text-[#2A7D0E] dark:text-[#6BE33A] flex-shrink-0" />
                         <span className="truncate">{listing.locationDetails}</span>
                       </p>
                     </div>
@@ -231,10 +231,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       <button
                         type="button"
                         onClick={() => onCheckoutItem(listing, quantity)}
-                        className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-white text-xs font-bold transition cursor-pointer ${
+                        className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                           isSkill
-                            ? 'bg-[#1D4ED8] hover:bg-blue-800'
-                            : 'bg-emerald-600 hover:bg-emerald-700'
+                            ? 'bg-[#0B1340] hover:bg-[#14205C] text-white'
+                            : 'bg-[#4CC417] hover:bg-[#5CD624] text-[#0B1340]'
                         }`}
                       >
                         {isSkill ? (
@@ -254,14 +254,14 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
         {/* Sticky Footer Subtotal & Checkout */}
         {items.length > 0 && (
-          <div className="p-4 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 space-y-3">
+          <div className="p-4 bg-white dark:bg-[#0B1340] border-t border-slate-200 dark:border-[#1E2E7A] space-y-3">
             <div className="flex items-baseline justify-between">
-              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-semibold text-slate-500 dark:text-slate-300">
                 Basket Subtotal ({totalItems} {totalItems === 1 ? 'item' : 'items'})
               </span>
               <span
                 data-testid="cart-drawer-subtotal"
-                className="text-lg font-black text-slate-900 dark:text-slate-100 font-heading tabular-nums"
+                className="text-lg font-black text-[#0B1340] dark:text-[#6BE33A] font-heading tabular-nums"
               >
                 {formatNaira(subtotalNaira)}
               </span>
@@ -270,7 +270,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             <button
               type="button"
               onClick={() => onCheckoutItem(items[0].listing, items[0].quantity)}
-              className="w-full py-3 px-4 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md transition active:scale-[0.99] cursor-pointer"
+              className="w-full py-3 px-4 rounded-xl bg-[#4CC417] hover:bg-[#5CD624] text-[#0B1340] font-extrabold text-sm flex items-center justify-center gap-2 shadow-md transition active:scale-[0.99] cursor-pointer"
             >
               <span>
                 {items.length === 1

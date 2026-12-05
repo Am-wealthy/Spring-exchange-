@@ -48,22 +48,22 @@ export const PostChoiceModal: React.FC<PostChoiceModalProps> = ({
               onClose();
               onChoosePostItem();
             }}
-            className="w-full p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-[#1D4ED8] dark:hover:border-blue-500 bg-slate-50/50 dark:bg-slate-800/60 hover:bg-blue-50/40 dark:hover:bg-blue-950/40 transition flex items-center justify-between text-left group cursor-pointer"
+            className="w-full p-4 rounded-2xl border-2 border-slate-200 dark:border-[#1E2E7A] hover:border-[#0B1340] dark:hover:border-[#4CC417] bg-slate-50/50 dark:bg-[#14205C]/70 hover:bg-[#EEF2FB]/70 dark:hover:bg-[#14205C] transition flex items-center justify-between text-left group cursor-pointer"
           >
             <div className="flex items-center gap-3.5">
-              <div className="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-950/60 text-[#1D4ED8] dark:text-blue-400 flex items-center justify-center group-hover:scale-105 transition flex-shrink-0">
+              <div className="w-12 h-12 rounded-xl bg-[#EEF2FB] dark:bg-[#0B1340] text-[#0B1340] dark:text-[#6BE33A] flex items-center justify-center group-hover:scale-105 transition flex-shrink-0">
                 <ShoppingBag className="w-6 h-6" />
               </div>
               <div>
-                <span className="font-bold text-sm text-slate-900 dark:text-slate-100 block group-hover:text-[#1D4ED8] dark:group-hover:text-blue-400 transition">
+                <span className="font-bold text-sm text-[#0B1340] dark:text-white block group-hover:text-[#2A7D0E] dark:group-hover:text-[#6BE33A] transition">
                   Sell a Product or Service
                 </span>
-                <span className="text-xs text-slate-500 dark:text-slate-400 block leading-tight">
+                <span className="text-xs text-slate-500 dark:text-slate-300 block leading-tight">
                   Post goods to order or services to book
                 </span>
               </div>
             </div>
-            <ChevronRight className="w-5 h-5 text-slate-400 dark:text-slate-500 group-hover:text-[#1D4ED8] dark:group-hover:text-blue-400 transition flex-shrink-0" />
+            <ChevronRight className="w-5 h-5 text-slate-400 dark:text-slate-400 group-hover:text-[#0B1340] dark:group-hover:text-[#4CC417] transition flex-shrink-0" />
           </button>
 
           {/* Option 2: Post as Flash Drop */}
@@ -72,22 +72,22 @@ export const PostChoiceModal: React.FC<PostChoiceModalProps> = ({
               onClose();
               onChoosePostFlashDrop();
             }}
-            className="w-full p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-[#DC2626] dark:hover:border-red-500 bg-slate-50/50 dark:bg-slate-800/60 hover:bg-red-50/40 dark:hover:bg-red-950/40 transition flex items-center justify-between text-left group cursor-pointer"
+            className="w-full p-4 rounded-2xl border-2 border-slate-200 dark:border-[#1E2E7A] hover:border-[#4CC417] bg-slate-50/50 dark:bg-[#14205C]/70 hover:bg-[#ECFBE5]/70 dark:hover:bg-[#14205C] transition flex items-center justify-between text-left group cursor-pointer"
           >
             <div className="flex items-center gap-3.5">
-              <div className="w-12 h-12 rounded-xl bg-red-100 dark:bg-red-950/60 text-[#DC2626] dark:text-red-400 flex items-center justify-center group-hover:scale-105 transition flex-shrink-0">
+              <div className="w-12 h-12 rounded-xl bg-[#ECFBE5] dark:bg-[#0B1340] text-[#2A7D0E] dark:text-[#4CC417] flex items-center justify-center group-hover:scale-105 transition flex-shrink-0">
                 <Flame className="w-6 h-6" />
               </div>
               <div>
-                <span className="font-bold text-sm text-slate-900 dark:text-slate-100 block group-hover:text-[#DC2626] dark:group-hover:text-red-400 transition">
+                <span className="font-bold text-sm text-[#0B1340] dark:text-white block group-hover:text-[#2A7D0E] dark:group-hover:text-[#6BE33A] transition">
                   Post as Flash Drop
                 </span>
-                <span className="text-xs text-slate-500 dark:text-slate-400 block leading-tight">
+                <span className="text-xs text-slate-500 dark:text-slate-300 block leading-tight">
                   Urgent timed deal in the live Wordspring flash banner
                 </span>
               </div>
             </div>
-            <ChevronRight className="w-5 h-5 text-slate-400 dark:text-slate-500 group-hover:text-[#DC2626] dark:group-hover:text-red-400 transition flex-shrink-0" />
+            <ChevronRight className="w-5 h-5 text-slate-400 dark:text-slate-400 group-hover:text-[#2A7D0E] dark:group-hover:text-[#4CC417] transition flex-shrink-0" />
           </button>
 
           {/* Option 3: Post Church Video */}
@@ -96,22 +96,22 @@ export const PostChoiceModal: React.FC<PostChoiceModalProps> = ({
               onClose();
               onChoosePostVideo();
             }}
-            className="w-full p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-slate-900 dark:hover:border-slate-400 bg-slate-50/50 dark:bg-slate-800/60 hover:bg-slate-100/70 dark:hover:bg-slate-800 transition flex items-center justify-between text-left group cursor-pointer"
+            className="w-full p-4 rounded-2xl border-2 border-slate-200 dark:border-[#1E2E7A] hover:border-[#0B1340] dark:hover:border-[#4CC417] bg-slate-50/50 dark:bg-[#14205C]/70 hover:bg-[#EEF2FB]/60 dark:hover:bg-[#14205C] transition flex items-center justify-between text-left group cursor-pointer"
           >
             <div className="flex items-center gap-3.5">
-              <div className="w-12 h-12 rounded-xl bg-slate-900 dark:bg-slate-700 text-white flex items-center justify-center group-hover:scale-105 transition flex-shrink-0">
+              <div className="w-12 h-12 rounded-xl bg-[#0B1340] dark:bg-[#4CC417] text-[#4CC417] dark:text-[#0B1340] flex items-center justify-center group-hover:scale-105 transition flex-shrink-0">
                 <Video className="w-6 h-6" />
               </div>
               <div>
-                <span className="font-bold text-sm text-slate-900 dark:text-slate-100 block transition">
+                <span className="font-bold text-sm text-[#0B1340] dark:text-white block transition">
                   Post Video of the Day
                 </span>
-                <span className="text-xs text-slate-500 dark:text-slate-400 block leading-tight">
+                <span className="text-xs text-slate-500 dark:text-slate-300 block leading-tight">
                   Share fellowship, worship, ministry highlights &amp; community moments
                 </span>
               </div>
             </div>
-            <ChevronRight className="w-5 h-5 text-slate-400 dark:text-slate-500 group-hover:text-slate-900 dark:group-hover:text-slate-200 transition flex-shrink-0" />
+            <ChevronRight className="w-5 h-5 text-slate-400 dark:text-slate-400 group-hover:text-[#0B1340] dark:group-hover:text-[#4CC417] transition flex-shrink-0" />
           </button>
         </div>
       </div>

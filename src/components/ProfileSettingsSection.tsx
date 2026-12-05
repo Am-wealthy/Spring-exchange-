@@ -196,13 +196,13 @@ export const ProfileSettingsSection: React.FC<ProfileSettingsSectionProps> = ({
       {/* 1. Appearance (Light / Dark Mode) */}
       <section
         aria-labelledby="settings-appearance-heading"
-        className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xs p-5 space-y-4"
+        className="bg-white dark:bg-[#0B1340] rounded-3xl border border-slate-200 dark:border-[#1E2E7A] shadow-2xs p-5 space-y-4"
       >
         <div className="flex items-center justify-between gap-4">
           <div className="min-w-0">
             <h2
               id="settings-appearance-heading"
-              className="font-heading font-extrabold text-base text-slate-900 dark:text-slate-100"
+              className="font-heading font-extrabold text-base text-[#0B1340] dark:text-slate-100"
             >
               Appearance &amp; Theme
             </h2>
@@ -217,15 +217,15 @@ export const ProfileSettingsSection: React.FC<ProfileSettingsSectionProps> = ({
             aria-checked={isDark}
             aria-label="Toggle Dark Mode"
             onClick={handleToggleDarkSwitch}
-            className={`relative inline-flex h-8 w-14 flex-shrink-0 items-center rounded-full border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
+            className={`relative inline-flex h-8 w-14 flex-shrink-0 items-center rounded-full border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4CC417] ${
               isDark
-                ? 'bg-[#1D4ED8] border-blue-500'
-                : 'bg-slate-200 dark:bg-slate-700 border-slate-300 dark:border-slate-600'
+                ? 'bg-[#4CC417] border-[#4CC417]'
+                : 'bg-slate-200 border-slate-300'
             }`}
           >
             <span
               className={`inline-flex h-6 w-6 transform items-center justify-center rounded-full bg-white shadow-sm transition-transform ${
-                isDark ? 'translate-x-7 text-[#1D4ED8]' : 'translate-x-1 text-amber-500'
+                isDark ? 'translate-x-7 text-[#0B1340]' : 'translate-x-1 text-[#0B1340]'
               }`}
             >
               {isDark ? <Moon className="w-3.5 h-3.5" /> : <Sun className="w-3.5 h-3.5" />}
@@ -236,7 +236,7 @@ export const ProfileSettingsSection: React.FC<ProfileSettingsSectionProps> = ({
         <div
           role="group"
           aria-label="Theme mode selection"
-          className="grid grid-cols-3 gap-2 p-1 rounded-2xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700"
+          className="grid grid-cols-3 gap-2 p-1 rounded-2xl bg-slate-100 dark:bg-[#080E30] border border-slate-200 dark:border-[#1E2E7A]"
         >
           {(
             [
@@ -254,7 +254,7 @@ export const ProfileSettingsSection: React.FC<ProfileSettingsSectionProps> = ({
                 onClick={() => onChangeThemePreference(id)}
                 className={`min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap ${
                   active
-                    ? 'bg-white dark:bg-slate-900 text-[#1D4ED8] dark:text-blue-400 shadow-xs border border-slate-200/80 dark:border-slate-700'
+                    ? 'bg-white dark:bg-[#14205C] text-[#0B1340] dark:text-[#6BE33A] shadow-xs border border-slate-200/80 dark:border-[#24368A]'
                     : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -269,12 +269,12 @@ export const ProfileSettingsSection: React.FC<ProfileSettingsSectionProps> = ({
       {/* 2. Campus Account & Student Details */}
       <section
         aria-labelledby="settings-account-heading"
-        className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xs p-5 space-y-4"
+        className="bg-white dark:bg-[#0B1340] rounded-3xl border border-slate-200 dark:border-[#1E2E7A] shadow-2xs p-5 space-y-4"
       >
         <div>
           <h2
             id="settings-account-heading"
-            className="font-heading font-extrabold text-base text-slate-900 dark:text-slate-100"
+            className="font-heading font-extrabold text-base text-[#0B1340] dark:text-slate-100"
           >
             Account &amp; Wordspring Profile
           </h2>
@@ -288,22 +288,22 @@ export const ProfileSettingsSection: React.FC<ProfileSettingsSectionProps> = ({
         {isSignedIn ? (
           <div className="space-y-3">
             {/* Live Availability Toggle */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-2.5 border-b border-slate-100 dark:border-slate-800">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-2.5 border-b border-slate-100 dark:border-[#1E2E7A]">
               <div>
-                <p className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100">
+                <p className="text-xs sm:text-sm font-bold text-[#0B1340] dark:text-slate-100">
                   Live Availability Status
                 </p>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
                   Let buyers know when you are free for church pickup, home delivery, or services.
                 </p>
               </div>
-              <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700 self-start sm:self-auto">
+              <div className="inline-flex rounded-xl bg-slate-100 dark:bg-[#080E30] p-1 border border-slate-200 dark:border-[#1E2E7A] self-start sm:self-auto">
                 <button
                   type="button"
                   onClick={() => onUpdateAvailability('Free Now')}
                   className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer whitespace-nowrap ${
                     isFree
-                      ? 'bg-emerald-600 text-white shadow-xs'
+                      ? 'bg-[#4CC417] text-[#0B1340] shadow-xs font-extrabold'
                       : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
@@ -329,7 +329,7 @@ export const ProfileSettingsSection: React.FC<ProfileSettingsSectionProps> = ({
                 <button
                   type="button"
                   onClick={onOpenEditProfile}
-                  className="min-h-[44px] px-4 py-2 rounded-xl bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-[#1D4ED8] dark:text-blue-300 border border-blue-200 dark:border-blue-800 text-xs font-bold inline-flex items-center gap-2 transition cursor-pointer"
+                  className="min-h-[44px] px-4 py-2 rounded-xl bg-[#EEF2FB] dark:bg-[#14205C] hover:bg-[#DCE4F7] dark:hover:bg-[#1D2B6F] text-[#0B1340] dark:text-[#6BE33A] border border-[#C6D2EC] dark:border-[#24368A] text-xs font-bold inline-flex items-center gap-2 transition cursor-pointer"
                 >
                   <Edit3 className="w-4 h-4" />
                   <span>Edit Member Details</span>
@@ -340,7 +340,7 @@ export const ProfileSettingsSection: React.FC<ProfileSettingsSectionProps> = ({
                 <button
                   type="button"
                   onClick={onSignInGoogle}
-                  className="min-h-[44px] px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-bold inline-flex items-center gap-2 transition cursor-pointer"
+                  className="min-h-[44px] px-4 py-2 rounded-xl bg-slate-100 dark:bg-[#14205C] hover:bg-slate-200 dark:hover:bg-[#1D2B6F] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#24368A] text-xs font-bold inline-flex items-center gap-2 transition cursor-pointer"
                 >
                   <UserCog className="w-4 h-4" />
                   <span>Switch Account</span>
@@ -353,7 +353,7 @@ export const ProfileSettingsSection: React.FC<ProfileSettingsSectionProps> = ({
             <button
               type="button"
               onClick={onSignInGoogle}
-              className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 shadow-xs transition cursor-pointer"
+              className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#0B1340] hover:bg-[#14205C] dark:bg-[#4CC417] dark:hover:bg-[#5CD624] text-white dark:text-[#0B1340] text-xs sm:text-sm font-bold inline-flex items-center gap-2 shadow-xs transition cursor-pointer"
             >
               <Mail className="w-4 h-4" />
               <span>Sign In to Member Account</span>
@@ -365,12 +365,12 @@ export const ProfileSettingsSection: React.FC<ProfileSettingsSectionProps> = ({
       {/* 3. Notifications, Sound & Offline Storage */}
       <section
         aria-labelledby="settings-preferences-heading"
-        className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xs p-5 space-y-4"
+        className="bg-white dark:bg-[#0B1340] rounded-3xl border border-slate-200 dark:border-[#1E2E7A] shadow-2xs p-5 space-y-4"
       >
         <div>
           <h2
             id="settings-preferences-heading"
-            className="font-heading font-extrabold text-base text-slate-900 dark:text-slate-100"
+            className="font-heading font-extrabold text-base text-[#0B1340] dark:text-slate-100"
           >
             Alerts, Sound &amp; Storage
           </h2>
@@ -379,22 +379,22 @@ export const ProfileSettingsSection: React.FC<ProfileSettingsSectionProps> = ({
           </p>
         </div>
 
-        <div className="divide-y divide-slate-100 dark:divide-slate-800">
+        <div className="divide-y divide-slate-100 dark:divide-[#1E2E7A]">
           {/* Market Speakers */}
           <div className="py-3 flex items-center justify-between gap-4">
             <div className="flex items-start gap-3 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-[#1D4ED8] dark:text-blue-400 flex items-center justify-center flex-shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-[#EEF2FB] dark:bg-[#14205C] text-[#0B1340] dark:text-[#6BE33A] flex items-center justify-center flex-shrink-0">
                 {soundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
               </div>
               <div className="min-w-0">
-                <p className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100">
+                <p className="text-xs sm:text-sm font-bold text-[#0B1340] dark:text-slate-100">
                   Market Speakers &amp; Sound
                 </p>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
                   {soundEnabled ? 'Welcome chime and speaker audio enabled.' : 'Sound is currently muted.'}
                 </p>
                 {soundFeedback && (
-                  <p className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mt-1">
+                  <p className="text-[11px] font-semibold text-[#2A7D0E] dark:text-[#6BE33A] mt-1">
                     {soundFeedback}
                   </p>
                 )}
@@ -409,8 +409,8 @@ export const ProfileSettingsSection: React.FC<ProfileSettingsSectionProps> = ({
               onClick={() => void handleToggleSound()}
               className={`relative inline-flex h-7 w-12 flex-shrink-0 items-center rounded-full border transition-colors cursor-pointer ${
                 soundEnabled
-                  ? 'bg-emerald-600 border-emerald-500'
-                  : 'bg-slate-200 dark:bg-slate-700 border-slate-300 dark:border-slate-600'
+                  ? 'bg-[#4CC417] border-[#4CC417]'
+                  : 'bg-slate-200 dark:bg-[#14205C] border-slate-300 dark:border-[#24368A]'
               }`}
             >
               <span
@@ -424,11 +424,11 @@ export const ProfileSettingsSection: React.FC<ProfileSettingsSectionProps> = ({
           {/* Push Notifications */}
           <div className="py-3 flex items-center justify-between gap-4">
             <div className="flex items-start gap-3 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center flex-shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-[#ECFBE5] dark:bg-[#102B14]/70 text-[#2A7D0E] dark:text-[#6BE33A] flex items-center justify-center flex-shrink-0">
                 <BellRing className="w-4 h-4" />
               </div>
               <div className="min-w-0">
-                <p className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100">
+                <p className="text-xs sm:text-sm font-bold text-[#0B1340] dark:text-slate-100">
                   Device Push Notifications
                 </p>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -441,7 +441,7 @@ export const ProfileSettingsSection: React.FC<ProfileSettingsSectionProps> = ({
                     : 'Receive instant updates even when closed.'}
                 </p>
                 {pushFeedback && (
-                  <p className="text-[11px] font-semibold text-[#1D4ED8] dark:text-blue-400 mt-1">
+                  <p className="text-[11px] font-semibold text-[#0B1340] dark:text-[#6BE33A] mt-1">
                     {pushFeedback}
                   </p>
                 )}
@@ -459,10 +459,10 @@ export const ProfileSettingsSection: React.FC<ProfileSettingsSectionProps> = ({
               onClick={() => void handleEnablePush()}
               className={`min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex-shrink-0 whitespace-nowrap ${
                 pushStatus === 'enabled'
-                  ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 cursor-default'
+                  ? 'bg-[#ECFBE5] dark:bg-[#102B14]/70 text-[#2A7D0E] dark:text-[#6BE33A] border border-[#B9EAA5] dark:border-[#2A7D0E]/60 cursor-default'
                   : pushStatus === 'denied' || pushStatus === 'unsupported'
-                  ? 'bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 border border-slate-200 dark:border-slate-700 cursor-not-allowed'
-                  : 'bg-[#1D4ED8] hover:bg-blue-800 text-white cursor-pointer'
+                  ? 'bg-slate-100 dark:bg-[#14205C] text-slate-400 dark:text-slate-500 border border-slate-200 dark:border-[#24368A] cursor-not-allowed'
+                  : 'bg-[#0B1340] hover:bg-[#14205C] dark:bg-[#4CC417] dark:hover:bg-[#5CD624] text-white dark:text-[#0B1340] cursor-pointer'
               }`}
             >
               {pushStatus === 'enabling'
@@ -480,18 +480,18 @@ export const ProfileSettingsSection: React.FC<ProfileSettingsSectionProps> = ({
           {/* Offline Cache Reset */}
           <div className="pt-3 flex items-center justify-between gap-4">
             <div className="flex items-start gap-3 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center flex-shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#14205C] text-[#0B1340] dark:text-slate-300 flex items-center justify-center flex-shrink-0">
                 <Database className="w-4 h-4" />
               </div>
               <div className="min-w-0">
-                <p className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100">
+                <p className="text-xs sm:text-sm font-bold text-[#0B1340] dark:text-slate-100">
                   Offline Feed Cache
                 </p>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
                   Refresh locally stored Market, News, and Video feeds.
                 </p>
                 {cacheFeedback && (
-                  <p className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mt-1 inline-flex items-center gap-1">
+                  <p className="text-[11px] font-semibold text-[#2A7D0E] dark:text-[#6BE33A] mt-1 inline-flex items-center gap-1">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>{cacheFeedback}</span>
                   </p>
@@ -503,7 +503,7 @@ export const ProfileSettingsSection: React.FC<ProfileSettingsSectionProps> = ({
               type="button"
               disabled={isClearingCache}
               onClick={() => void handleClearCache()}
-              className="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-bold transition cursor-pointer flex-shrink-0 whitespace-nowrap disabled:opacity-60"
+              className="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-[#14205C] hover:bg-slate-200 dark:hover:bg-[#1D2B6F] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#24368A] text-xs font-bold transition cursor-pointer flex-shrink-0 whitespace-nowrap disabled:opacity-60"
             >
               {isClearingCache ? 'Clearing...' : 'Clear Cache'}
             </button>
@@ -515,12 +515,12 @@ export const ProfileSettingsSection: React.FC<ProfileSettingsSectionProps> = ({
       {isSignedIn && (
         <section
           aria-labelledby="settings-security-heading"
-          className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xs p-5 space-y-4"
+          className="bg-white dark:bg-[#0B1340] rounded-3xl border border-slate-200 dark:border-[#1E2E7A] shadow-2xs p-5 space-y-4"
         >
           <div>
             <h2
               id="settings-security-heading"
-              className="font-heading font-extrabold text-base text-slate-900 dark:text-slate-100"
+              className="font-heading font-extrabold text-base text-[#0B1340] dark:text-slate-100"
             >
               Session &amp; Danger Zone
             </h2>
@@ -535,7 +535,7 @@ export const ProfileSettingsSection: React.FC<ProfileSettingsSectionProps> = ({
                 type="button"
                 disabled={isSigningOut || isDeletingAccount}
                 onClick={() => void handleSignOutClick()}
-                className="min-h-[44px] px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition cursor-pointer disabled:opacity-60"
+                className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#0B1340] dark:bg-[#14205C] hover:bg-[#14205C] dark:hover:bg-[#1D2B6F] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition cursor-pointer disabled:opacity-60"
               >
                 {isSigningOut ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -594,12 +594,12 @@ export const ProfileSettingsSection: React.FC<ProfileSettingsSectionProps> = ({
                   onChange={(e) => setDeleteConfirmInput(e.target.value)}
                   placeholder="Type DELETE"
                   autoComplete="off"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-950 border border-red-300 dark:border-red-800 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#DC2626]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#060A24] border border-red-300 dark:border-red-800 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#DC2626]"
                 />
               </div>
 
               {deleteError && (
-                <div className="flex items-start gap-2 p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-red-300 dark:border-red-800 text-xs font-semibold text-[#DC2626] dark:text-red-400">
+                <div className="flex items-start gap-2 p-2.5 rounded-xl bg-white dark:bg-[#0B1340] border border-red-300 dark:border-red-800 text-xs font-semibold text-[#DC2626] dark:text-red-400">
                   <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
                   <span>{deleteError}</span>
                 </div>
@@ -629,7 +629,7 @@ export const ProfileSettingsSection: React.FC<ProfileSettingsSectionProps> = ({
                     setDeleteConfirmInput('');
                     setDeleteError(null);
                   }}
-                  className="min-h-[44px] px-4 py-2 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-bold transition cursor-pointer"
+                  className="min-h-[44px] px-4 py-2 rounded-xl bg-white dark:bg-[#14205C] hover:bg-slate-100 dark:hover:bg-[#1D2B6F] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-[#24368A] text-xs font-bold transition cursor-pointer"
                 >
                   Cancel
                 </button>

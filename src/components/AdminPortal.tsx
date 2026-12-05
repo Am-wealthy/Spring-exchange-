@@ -475,7 +475,7 @@ export const AdminPortal: React.FC = () => {
 
   if (authStatus === 'loading') {
     return (
-      <div className="min-h-screen bg-slate-950 text-white flex items-center justify-center p-6">
+      <div className="min-h-screen bg-[#060A24] text-white flex items-center justify-center p-6">
         <div className="text-sm font-semibold text-slate-300">Verifying Market Admin Session...</div>
       </div>
     );
@@ -483,21 +483,21 @@ export const AdminPortal: React.FC = () => {
 
   if (authStatus === 'unauthenticated' || authStatus === 'forbidden') {
     return (
-      <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4">
-        <div className="max-w-md w-full bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-5 shadow-2xl">
+      <div className="min-h-screen bg-[#060A24] text-slate-100 flex items-center justify-center p-4">
+        <div className="max-w-md w-full bg-[#0B1340] border border-[#1E2E7A] rounded-3xl p-6 space-y-5 shadow-2xl">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+            <div className="w-11 h-11 rounded-2xl bg-[#14205C] border border-[#4CC417]/40 flex items-center justify-center text-[#4CC417]">
               {authStatus === 'forbidden' ? (
                 <ShieldAlert className="w-6 h-6 text-red-400" />
               ) : (
-                <ShieldCheck className="w-6 h-6 text-amber-400" />
+                <ShieldCheck className="w-6 h-6 text-[#4CC417]" />
               )}
             </div>
             <div>
               <h1 className="font-heading font-extrabold text-lg text-white">
                 Market Admin Owner Console
               </h1>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-300">
                 Restricted route (/bobo) • Spring Market Owner RLS
               </p>
             </div>
@@ -528,7 +528,7 @@ export const AdminPortal: React.FC = () => {
                   value={loginEmail}
                   onChange={(e) => setLoginEmail(e.target.value)}
                   placeholder="Market Admin Email"
-                  className="w-full px-3.5 py-2.5 text-sm bg-slate-950 border border-slate-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#060A24] border border-[#24368A] rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-[#4CC417]"
                 />
                 <input
                   type="password"
@@ -536,32 +536,32 @@ export const AdminPortal: React.FC = () => {
                   value={loginPassword}
                   onChange={(e) => setLoginPassword(e.target.value)}
                   placeholder="Market Admin Password"
-                  className="w-full px-3.5 py-2.5 text-sm bg-slate-950 border border-slate-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#060A24] border border-[#24368A] rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-[#4CC417]"
                 />
                 <button
                   type="submit"
                   disabled={isLoggingIn}
-                  className="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold cursor-pointer disabled:opacity-60"
+                  className="w-full py-2.5 rounded-xl bg-[#4CC417] hover:bg-[#5CD624] text-[#0B1340] text-xs font-extrabold cursor-pointer disabled:opacity-60"
                 >
                   {isLoggingIn ? 'Authenticating...' : 'Sign In as Market Admin'}
                 </button>
               </form>
 
               <div className="relative flex items-center justify-center">
-                <span className="h-px bg-slate-800 flex-1" />
-                <span className="px-3 text-[10px] uppercase font-bold text-slate-500 bg-slate-900 whitespace-nowrap">
+                <span className="h-px bg-[#1E2E7A] flex-1" />
+                <span className="px-3 text-[10px] uppercase font-bold text-slate-400 bg-[#0B1340] whitespace-nowrap">
                   Or Owner Google Sign-In
                 </span>
-                <span className="h-px bg-slate-800 flex-1" />
+                <span className="h-px bg-[#1E2E7A] flex-1" />
               </div>
 
               <button
                 type="button"
                 disabled={isLoggingIn}
                 onClick={handleGoogleSuperSignIn}
-                className="w-full py-3 px-4 rounded-2xl bg-[#1D4ED8] hover:bg-blue-700 text-white font-bold text-sm flex items-center justify-center gap-2 transition cursor-pointer disabled:opacity-60"
+                className="w-full py-3 px-4 rounded-2xl bg-[#14205C] hover:bg-[#1D2B6F] border border-[#24368A] text-white font-bold text-sm flex items-center justify-center gap-2 transition cursor-pointer disabled:opacity-60"
               >
-                <Mail className="w-4 h-4" />
+                <Mail className="w-4 h-4 text-[#4CC417]" />
                 <span>Sign In with Owner Gmail</span>
               </button>
             </div>
@@ -569,17 +569,17 @@ export const AdminPortal: React.FC = () => {
 
           {errorMsg && <p className="text-xs text-red-400 font-semibold">{errorMsg}</p>}
 
-          <div className="flex items-center justify-between pt-1 border-t border-slate-800 text-xs">
+          <div className="flex items-center justify-between pt-1 border-t border-[#1E2E7A] text-xs">
             <a
               href="/"
-              className="inline-flex items-center gap-1.5 font-semibold text-slate-400 hover:text-white"
+              className="inline-flex items-center gap-1.5 font-semibold text-slate-300 hover:text-white"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Spring Market</span>
             </a>
             <a
               href="/school-admin"
-              className="font-semibold text-blue-400 hover:text-blue-300"
+              className="font-semibold text-[#6BE33A] hover:text-white"
             >
               Church Admin Portal →
             </a>
@@ -592,19 +592,19 @@ export const AdminPortal: React.FC = () => {
   const schoolAdmins = usersList.filter((u) => u.role === 'school_admin');
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#060A24] text-[#0B1340] dark:text-white">
       {/* Market Admin Header */}
-      <header className="bg-slate-950 text-white border-b border-slate-800 sticky top-0 z-30">
+      <header className="bg-[#0B1340] text-white border-b-2 border-[#4CC417] sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3 flex-wrap">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center">
+            <div className="w-9 h-9 rounded-xl bg-[#4CC417] text-[#0B1340] flex items-center justify-center">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
               <h1 className="font-heading font-extrabold text-base text-white">
                 Market Admin Owner Console (/bobo)
               </h1>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-white/80">
                 Owner: {currentUser?.email} • 5% Sales Commission &amp; Member Ad Revenue
               </p>
             </div>
@@ -613,7 +613,7 @@ export const AdminPortal: React.FC = () => {
           <div className="flex items-center gap-2">
             <a
               href="/school-admin"
-              className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap"
+              className="px-3 py-1.5 rounded-xl bg-[#14205C] hover:bg-[#1D2B6F] border border-[#24368A] text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap"
             >
               <span>Church Admin</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -621,7 +621,7 @@ export const AdminPortal: React.FC = () => {
             <button
               type="button"
               onClick={() => void loadSuperOverview()}
-              className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+              className="px-3 py-1.5 rounded-xl bg-[#14205C] hover:bg-[#1D2B6F] border border-[#24368A] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>Refresh</span>
@@ -640,7 +640,7 @@ export const AdminPortal: React.FC = () => {
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
         {actionMsg && (
-          <div className="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-xs font-bold text-emerald-800 dark:text-emerald-200">
+          <div className="p-3 rounded-2xl bg-[#ECFBE5] dark:bg-[#102B14]/70 border border-[#B9EAA5] dark:border-[#2A7D0E]/60 text-xs font-bold text-[#2A7D0E] dark:text-[#6BE33A]">
             {actionMsg}
           </div>
         )}
@@ -653,51 +653,51 @@ export const AdminPortal: React.FC = () => {
         {/* Revenue & Platform Metrics */}
         {metrics && (
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-            <div className="p-3.5 bg-slate-900 text-white rounded-2xl border border-slate-800">
-              <span className="text-[10px] font-bold text-amber-300 uppercase flex items-center gap-1">
+            <div className="p-3.5 bg-[#0B1340] text-white rounded-2xl border border-[#1E2E7A]">
+              <span className="text-[10px] font-bold text-[#6BE33A] uppercase flex items-center gap-1">
                 <Wallet className="w-3 h-3" /> Platform Wallet
               </span>
               <span className="block font-heading font-black text-xl mt-1 tabular-nums">
                 ₦{metrics.supaWalletBalanceNaira.toLocaleString()}
               </span>
             </div>
-            <div className="p-3.5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
-              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase">
+            <div className="p-3.5 bg-white dark:bg-[#0B1340] rounded-2xl border border-slate-200 dark:border-[#1E2E7A]">
+              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-300 uppercase">
                 5% Sales Commission
               </span>
-              <span className="block font-heading font-black text-xl text-emerald-700 dark:text-emerald-400 mt-1 tabular-nums">
+              <span className="block font-heading font-black text-xl text-[#2A7D0E] dark:text-[#6BE33A] mt-1 tabular-nums">
                 ₦{metrics.commissionRevenueNaira.toLocaleString()}
               </span>
             </div>
-            <div className="p-3.5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
-              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase">
+            <div className="p-3.5 bg-white dark:bg-[#0B1340] rounded-2xl border border-slate-200 dark:border-[#1E2E7A]">
+              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-300 uppercase">
                 Ads Revenue
               </span>
-              <span className="block font-heading font-black text-xl text-[#1D4ED8] dark:text-blue-400 mt-1 tabular-nums">
+              <span className="block font-heading font-black text-xl text-[#0B1340] dark:text-[#6BE33A] mt-1 tabular-nums">
                 ₦{metrics.adRevenueNaira.toLocaleString()}
               </span>
             </div>
-            <div className="p-3.5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
-              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase">
+            <div className="p-3.5 bg-white dark:bg-[#0B1340] rounded-2xl border border-slate-200 dark:border-[#1E2E7A]">
+              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-300 uppercase">
                 Total Owner Revenue
               </span>
-              <span className="block font-heading font-black text-xl text-slate-900 dark:text-slate-100 mt-1 tabular-nums">
+              <span className="block font-heading font-black text-xl text-[#0B1340] dark:text-white mt-1 tabular-nums">
                 ₦{metrics.totalPlatformRevenueNaira.toLocaleString()}
               </span>
             </div>
-            <div className="p-3.5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
-              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase">
+            <div className="p-3.5 bg-white dark:bg-[#0B1340] rounded-2xl border border-slate-200 dark:border-[#1E2E7A]">
+              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-300 uppercase">
                 Active Ads ({metrics.activeAdsCount})
               </span>
-              <span className="block font-heading font-black text-xl text-amber-700 dark:text-amber-400 mt-1 tabular-nums">
+              <span className="block font-heading font-black text-xl text-[#0B1340] dark:text-[#6BE33A] mt-1 tabular-nums">
                 {metrics.ordersCount} Orders
               </span>
             </div>
-            <div className="p-3.5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
-              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase">
+            <div className="p-3.5 bg-white dark:bg-[#0B1340] rounded-2xl border border-slate-200 dark:border-[#1E2E7A]">
+              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-300 uppercase">
                 Escrow / Member Pool
               </span>
-              <span className="block font-heading font-black text-sm text-slate-800 dark:text-slate-200 mt-1 tabular-nums">
+              <span className="block font-heading font-black text-sm text-[#0B1340] dark:text-slate-200 mt-1 tabular-nums">
                 ₦{metrics.totalEscrowNaira.toLocaleString()} / ₦
                 {metrics.totalCampusWalletPoolNaira.toLocaleString()}
               </span>
@@ -722,8 +722,8 @@ export const AdminPortal: React.FC = () => {
                 onClick={() => setActiveTab(tab.id as SuperTab)}
                 className={`px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap ${
                   active
-                    ? 'bg-slate-950 dark:bg-[#1D4ED8] text-white shadow-xs'
-                    : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                    ? 'bg-[#0B1340] dark:bg-[#4CC417] text-white dark:text-[#0B1340] shadow-xs'
+                    : 'bg-white dark:bg-[#0B1340] border border-slate-200 dark:border-[#1E2E7A] text-[#0B1340] dark:text-slate-200 hover:bg-[#EEF2FB] dark:hover:bg-[#14205C]'
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -737,9 +737,9 @@ export const AdminPortal: React.FC = () => {
         {activeTab === 'revenue' && (
           <div className="space-y-4">
             {metrics && (
-              <div className="bg-slate-900 text-white rounded-2xl border border-slate-800 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="bg-[#0B1340] text-white rounded-2xl border border-[#1E2E7A] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#6BE33A]">
                     Platform Revenue Wallet (Spring Market Ledger Locked)
                   </span>
                   <div className="flex items-baseline gap-3 flex-wrap">
@@ -752,29 +752,29 @@ export const AdminPortal: React.FC = () => {
                     </span>
                   </div>
                 </div>
-                <div className="text-xs text-slate-300 bg-slate-800/80 border border-slate-700 rounded-xl px-3.5 py-2.5 max-w-sm">
+                <div className="text-xs text-slate-200 bg-[#14205C] border border-[#24368A] rounded-xl px-3.5 py-2.5 max-w-sm">
                   Balances are credited atomically by <code>SECURITY DEFINER</code> escrow &amp; ad
                   RPCs and protected against client tampering.
                 </div>
               </div>
             )}
 
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
-              <div className="px-4 py-3 bg-slate-50 dark:bg-slate-950/60 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
-                <h2 className="font-heading font-extrabold text-sm text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
-                  <BadgeDollarSign className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+            <div className="bg-white dark:bg-[#0B1340] rounded-2xl border border-slate-200 dark:border-[#1E2E7A] overflow-hidden">
+              <div className="px-4 py-3 bg-[#EEF2FB]/60 dark:bg-[#080E30] border-b border-slate-200 dark:border-[#1E2E7A] flex items-center justify-between gap-2">
+                <h2 className="font-heading font-extrabold text-sm text-[#0B1340] dark:text-white flex items-center gap-1.5">
+                  <BadgeDollarSign className="w-4 h-4 text-[#2A7D0E] dark:text-[#6BE33A]" />
                   <span>Platform Revenue Ledger (5% Sales Fee + 100% Member Ads)</span>
                 </h2>
-                <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums">
+                <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-300 tabular-nums">
                   {revenueLedger.length} entries
                 </span>
               </div>
               {revenueLedger.length === 0 ? (
-                <div className="p-8 text-center text-xs text-slate-500 dark:text-slate-400">
+                <div className="p-8 text-center text-xs text-slate-500 dark:text-slate-300">
                   No commission or advertisement revenue recorded yet. Completed orders credit 5% automatically.
                 </div>
               ) : (
-                <div className="divide-y divide-slate-100 dark:divide-slate-800">
+                <div className="divide-y divide-slate-100 dark:divide-[#1E2E7A]">
                   {revenueLedger.map((entry) => (
                     <div
                       key={entry.id}
@@ -782,7 +782,7 @@ export const AdminPortal: React.FC = () => {
                     >
                       <div className="space-y-0.5 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="font-mono font-bold text-slate-900 dark:text-slate-100">
+                          <span className="font-mono font-bold text-[#0B1340] dark:text-white">
                             {entry.reference}
                           </span>
                           <span
@@ -790,22 +790,22 @@ export const AdminPortal: React.FC = () => {
                               entry.isOutflow
                                 ? 'bg-red-50 dark:bg-red-950/60 text-red-700 dark:text-red-300'
                                 : entry.sourceType === 'platform_commission'
-                                ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
-                                : 'bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300'
+                                ? 'bg-[#ECFBE5] dark:bg-[#102B14]/70 text-[#2A7D0E] dark:text-[#6BE33A]'
+                                : 'bg-[#EEF2FB] dark:bg-[#14205C] text-[#0B1340] dark:text-[#6BE33A]'
                             }`}
                           >
                             {entry.sourceType.replace('_', ' ')}
                           </span>
                         </div>
-                        <p className="text-slate-700 dark:text-slate-300 font-medium">{entry.description}</p>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                        <p className="text-slate-700 dark:text-slate-200 font-medium">{entry.description}</p>
+                        <p className="text-[11px] text-slate-500 dark:text-slate-300">
                           Account: {entry.payerName} {entry.payerEmail ? `(${entry.payerEmail})` : ''}{' '}
                           • {new Date(entry.createdAt).toLocaleString()}
                         </p>
                       </div>
                       <span
                         className={`font-heading font-black text-sm tabular-nums flex-shrink-0 ${
-                          entry.isOutflow ? 'text-red-700 dark:text-red-400' : 'text-emerald-700 dark:text-emerald-400'
+                          entry.isOutflow ? 'text-red-700 dark:text-red-400' : 'text-[#2A7D0E] dark:text-[#6BE33A]'
                         }`}
                       >
                         {entry.isOutflow ? '-' : '+'}₦{entry.amountNaira.toLocaleString()}
@@ -820,23 +820,23 @@ export const AdminPortal: React.FC = () => {
 
         {/* Tab 2: Member Ads Approval */}
         {activeTab === 'ads' && (
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
-            <div className="px-4 py-3 bg-slate-50 dark:bg-slate-950/60 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 flex-wrap">
-              <h2 className="font-heading font-extrabold text-sm text-slate-900 dark:text-slate-100">
+          <div className="bg-white dark:bg-[#0B1340] rounded-2xl border border-slate-200 dark:border-[#1E2E7A] overflow-hidden">
+            <div className="px-4 py-3 bg-[#EEF2FB]/60 dark:bg-[#080E30] border-b border-slate-200 dark:border-[#1E2E7A] flex items-center justify-between gap-2 flex-wrap">
+              <h2 className="font-heading font-extrabold text-sm text-[#0B1340] dark:text-white">
                 Member Paid Advertisements (₦1,000 / Day)
               </h2>
               {metrics?.pendingAdsCount ? (
-                <span className="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-[11px] font-bold">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#EEF2FB] dark:bg-[#14205C] text-[#0B1340] dark:text-[#6BE33A] text-[11px] font-bold">
                   {metrics.pendingAdsCount} Pending Approval
                 </span>
               ) : null}
             </div>
             {advertisements.length === 0 ? (
-              <div className="p-8 text-center text-xs text-slate-500 dark:text-slate-400">
+              <div className="p-8 text-center text-xs text-slate-500 dark:text-slate-300">
                 No member advertisements submitted yet.
               </div>
             ) : (
-              <div className="divide-y divide-slate-100 dark:divide-slate-800">
+              <div className="divide-y divide-slate-100 dark:divide-[#1E2E7A]">
                 {[...advertisements]
                   .sort(
                     (a, b) =>
@@ -849,12 +849,12 @@ export const AdminPortal: React.FC = () => {
                       <div
                         key={ad.id}
                         className={`p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-xs ${
-                          isPending ? 'bg-amber-50/40 dark:bg-amber-950/20' : ''
+                          isPending ? 'bg-[#EEF2FB]/40 dark:bg-[#14205C]/30' : ''
                         }`}
                       >
                         <div className="flex items-start gap-3 min-w-0 flex-1">
                           {ad.mediaUrl && (
-                            <div className="w-20 h-16 rounded-xl overflow-hidden bg-slate-900 border border-slate-200 dark:border-slate-700 flex-shrink-0">
+                            <div className="w-20 h-16 rounded-xl overflow-hidden bg-[#060A24] border border-slate-200 dark:border-[#24368A] flex-shrink-0">
                               {ad.mediaType === 'video' ? (
                                 <video
                                   src={optimizeCloudinaryVideoUrl(ad.mediaUrl)}
@@ -876,30 +876,30 @@ export const AdminPortal: React.FC = () => {
                           )}
                           <div className="space-y-1 min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">
-                              <span className="font-bold text-sm text-slate-900 dark:text-slate-100">{ad.title}</span>
+                              <span className="font-bold text-sm text-[#0B1340] dark:text-white">{ad.title}</span>
                               <span
                                 className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
                                   ad.status === 'approved'
-                                    ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
+                                    ? 'bg-[#ECFBE5] dark:bg-[#102B14]/70 text-[#2A7D0E] dark:text-[#6BE33A]'
                                     : isPending
-                                    ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300'
+                                    ? 'bg-[#EEF2FB] dark:bg-[#14205C] text-[#0B1340] dark:text-[#6BE33A]'
                                     : ad.status === 'rejected'
                                     ? 'bg-red-50 dark:bg-red-950/60 text-red-700 dark:text-red-300'
-                                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                                    : 'bg-slate-100 dark:bg-[#14205C] text-slate-600 dark:text-slate-300'
                                 }`}
                               >
                                 {isPending ? 'Pending Approval' : ad.status}
                               </span>
                             </div>
                             <p className="text-slate-600 dark:text-slate-300">{ad.description}</p>
-                            <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                              Paid <strong className="text-emerald-700 dark:text-emerald-400">₦{ad.amountNaira.toLocaleString()}</strong>{' '}
+                            <p className="text-[11px] text-slate-500 dark:text-slate-300">
+                              Paid <strong className="text-[#2A7D0E] dark:text-[#6BE33A]">₦{ad.amountNaira.toLocaleString()}</strong>{' '}
                               ({ad.durationDays}d) by {ad.advertiserName} ({ad.advertiserEmail})
                             </p>
                             {ad.targetProductOrLink && (
-                              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                              <p className="text-[11px] text-slate-500 dark:text-slate-300">
                                 Target:{' '}
-                                <span className="font-semibold text-slate-700 dark:text-slate-200">
+                                <span className="font-semibold text-[#0B1340] dark:text-slate-200">
                                   {ad.targetProductOrLink}
                                 </span>
                               </p>
@@ -924,13 +924,13 @@ export const AdminPortal: React.FC = () => {
                                 }))
                               }
                               placeholder="Optional rejection reason..."
-                              className="px-2.5 py-1.5 text-xs bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl w-full sm:w-44"
+                              className="px-2.5 py-1.5 text-xs bg-white dark:bg-[#14205C] border border-slate-300 dark:border-[#24368A] text-[#0B1340] dark:text-white rounded-xl w-full sm:w-44"
                             />
                             <div className="flex items-center gap-2 flex-wrap">
                               <button
                                 type="button"
                                 onClick={() => void handleReviewAd(ad.id, 'approved')}
-                                className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                                className="px-3 py-1.5 rounded-xl bg-[#4CC417] hover:bg-[#5CD624] text-[#0B1340] font-extrabold inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
                               >
                                 <CheckCircle2 className="w-3.5 h-3.5" />
                                 <span>Approve Ad</span>
@@ -959,13 +959,13 @@ export const AdminPortal: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
             <form
               onSubmit={handleAssignSchoolAdmin}
-              className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3 h-fit"
+              className="bg-white dark:bg-[#0B1340] rounded-2xl border border-slate-200 dark:border-[#1E2E7A] p-5 space-y-3 h-fit"
             >
-              <h2 className="font-heading font-extrabold text-sm text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
-                <UserPlus className="w-4 h-4 text-[#1D4ED8] dark:text-blue-400" />
+              <h2 className="font-heading font-extrabold text-sm text-[#0B1340] dark:text-white flex items-center gap-1.5">
+                <UserPlus className="w-4 h-4 text-[#2A7D0E] dark:text-[#6BE33A]" />
                 <span>Assign Church Admin</span>
               </h2>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+              <p className="text-[11px] text-slate-500 dark:text-slate-300 leading-relaxed">
                 Enter the email of an existing Spring Market account to promote them to{' '}
                 <code>school_admin</code>. They can then publish Wordspring News and resolve disputes at{' '}
                 <code>/school-admin</code>.
@@ -976,37 +976,37 @@ export const AdminPortal: React.FC = () => {
                 value={newSchoolAdminEmail}
                 onChange={(e) => setNewSchoolAdminEmail(e.target.value)}
                 placeholder="Existing Account Email"
-                className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl"
+                className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-[#14205C] border border-slate-300 dark:border-[#24368A] text-[#0B1340] dark:text-white rounded-xl"
               />
               <button
                 type="submit"
                 disabled={isAssigningSchoolAdmin}
-                className="w-full py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white text-xs font-bold cursor-pointer disabled:opacity-60"
+                className="w-full py-2.5 rounded-xl bg-[#4CC417] hover:bg-[#5CD624] text-[#0B1340] text-xs font-extrabold cursor-pointer disabled:opacity-60"
               >
                 {isAssigningSchoolAdmin ? 'Promoting...' : 'Assign Church Admin Role'}
               </button>
             </form>
 
-            <div className="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
-              <div className="px-4 py-3 bg-slate-50 dark:bg-slate-950/60 border-b border-slate-200 dark:border-slate-800">
-                <h3 className="font-heading font-extrabold text-sm text-slate-900 dark:text-slate-100">
+            <div className="lg:col-span-2 bg-white dark:bg-[#0B1340] rounded-2xl border border-slate-200 dark:border-[#1E2E7A] overflow-hidden">
+              <div className="px-4 py-3 bg-[#EEF2FB]/60 dark:bg-[#080E30] border-b border-slate-200 dark:border-[#1E2E7A]">
+                <h3 className="font-heading font-extrabold text-sm text-[#0B1340] dark:text-white">
                   Active Church Administrators ({schoolAdmins.length})
                 </h3>
               </div>
               {schoolAdmins.length === 0 ? (
-                <div className="p-6 text-xs text-slate-500 dark:text-slate-400 text-center">
+                <div className="p-6 text-xs text-slate-500 dark:text-slate-300 text-center">
                   No Church Admins assigned yet. Use the form on the left to promote an existing account.
                 </div>
               ) : (
-                <div className="divide-y divide-slate-100 dark:divide-slate-800">
+                <div className="divide-y divide-slate-100 dark:divide-[#1E2E7A]">
                   {schoolAdmins.map((admin) => (
                     <div
                       key={admin.id}
                       className="p-4 flex items-center justify-between gap-3 text-xs"
                     >
                       <div>
-                        <p className="font-bold text-slate-900 dark:text-slate-100">{admin.fullName}</p>
-                        <p className="text-slate-500 dark:text-slate-400">
+                        <p className="font-bold text-[#0B1340] dark:text-white">{admin.fullName}</p>
+                        <p className="text-slate-500 dark:text-slate-300">
                           {admin.email} • <span className="uppercase font-semibold">Church Admin</span>
                         </p>
                       </div>
@@ -1030,14 +1030,14 @@ export const AdminPortal: React.FC = () => {
 
         {/* Tab 4: All Users */}
         {activeTab === 'users' && (
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
-            <div className="divide-y divide-slate-100 dark:divide-slate-800">
+          <div className="bg-white dark:bg-[#0B1340] rounded-2xl border border-slate-200 dark:border-[#1E2E7A] overflow-hidden">
+            <div className="divide-y divide-slate-100 dark:divide-[#1E2E7A]">
               {usersList.map((u) => (
                 <div key={u.id} className="p-4 flex items-center justify-between gap-3 text-xs">
                   <div className="min-w-0">
-                    <p className="font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2 flex-wrap">
+                    <p className="font-bold text-[#0B1340] dark:text-white flex items-center gap-2 flex-wrap">
                       <span>{u.fullName}</span>
-                      <span className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 uppercase text-[10px]">
+                      <span className="px-2 py-0.5 rounded-full bg-[#EEF2FB] dark:bg-[#14205C] text-[#0B1340] dark:text-[#6BE33A] uppercase text-[10px]">
                         {u.role === 'super_admin'
                           ? 'Market Admin'
                           : u.role === 'school_admin'
@@ -1050,7 +1050,7 @@ export const AdminPortal: React.FC = () => {
                         </span>
                       )}
                     </p>
-                    <p className="text-slate-500 dark:text-slate-400 truncate">
+                    <p className="text-slate-500 dark:text-slate-300 truncate">
                       {u.email} • Wallet: ₦{u.walletBalanceNaira.toLocaleString()}
                     </p>
                   </div>
@@ -1061,7 +1061,7 @@ export const AdminPortal: React.FC = () => {
                       className={`px-3 py-1.5 rounded-xl font-bold inline-flex items-center gap-1 cursor-pointer whitespace-nowrap ${
                         !u.isBanned
                           ? 'bg-red-50 dark:bg-red-950/60 text-red-700 dark:text-red-300 hover:bg-red-100 dark:hover:bg-red-900/70'
-                          : 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/70'
+                          : 'bg-[#ECFBE5] dark:bg-[#102B14]/70 text-[#2A7D0E] dark:text-[#6BE33A] hover:bg-[#DCF7CE] dark:hover:bg-[#15391B]'
                       }`}
                     >
                       {!u.isBanned ? (

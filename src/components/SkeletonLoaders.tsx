@@ -7,13 +7,13 @@ export const MarketFeedSkeleton: React.FC = () => (
       {Array.from({ length: 8 }).map((_, idx) => (
         <div
           key={idx}
-          className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xs"
+          className="bg-white dark:bg-[#0B1340] rounded-2xl border border-slate-200 dark:border-[#1E2E7A] overflow-hidden shadow-2xs"
         >
-          <div className="aspect-square bg-slate-200 dark:bg-slate-800 animate-pulse" />
+          <div className="aspect-square bg-slate-200 dark:bg-[#14205C] animate-pulse" />
           <div className="p-3 space-y-2">
-            <div className="h-3.5 w-3/4 rounded bg-slate-200 dark:bg-slate-800 animate-pulse" />
-            <div className="h-3 w-1/2 rounded bg-slate-100 dark:bg-slate-800/70 animate-pulse" />
-            <div className="h-4 w-1/3 rounded bg-blue-100 dark:bg-blue-950/60 animate-pulse" />
+            <div className="h-3.5 w-3/4 rounded bg-slate-200 dark:bg-[#14205C] animate-pulse" />
+            <div className="h-3 w-1/2 rounded bg-slate-100 dark:bg-[#14205C]/70 animate-pulse" />
+            <div className="h-4 w-1/3 rounded bg-[#ECFBE5] dark:bg-[#14205C] animate-pulse" />
           </div>
         </div>
       ))}

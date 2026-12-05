@@ -282,17 +282,15 @@ export const OrderCheckoutModal: React.FC<OrderCheckoutModalProps> = ({
       aria-modal="true"
       aria-label={isSkill ? 'Book Service with Squad' : 'Checkout with Squad'}
     >
-      <div className="relative bg-white dark:bg-slate-900 rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-100 dark:border-slate-800 max-h-[92vh] flex flex-col">
+      <div className="relative bg-white dark:bg-[#0B1340] rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-100 dark:border-[#1E2E7A] max-h-[92vh] flex flex-col">
         {/* Header */}
         <div
-          className={`text-white px-5 py-4 flex items-center justify-between flex-shrink-0 ${
-            confirmation
-              ? isPaid
-                ? 'bg-emerald-600'
-                : 'bg-[#1D4ED8]'
+          className={`text-white px-5 py-4 flex items-center justify-between flex-shrink-0 border-b-2 ${
+            confirmation && isPaid
+              ? 'bg-gradient-to-r from-[#0B1340] via-[#14205C] to-[#1D2B6F] border-[#4CC417]'
               : isFlashDrop
-              ? 'bg-[#DC2626]'
-              : 'bg-[#1D4ED8]'
+              ? 'bg-gradient-to-r from-[#0B1340] via-[#14205C] to-[#1D2B6F] border-[#4CC417]'
+              : 'bg-gradient-to-r from-[#0B1340] via-[#14205C] to-[#1D2B6F] border-[#4CC417]'
           }`}
         >
           <div className="flex items-center gap-2.5">
@@ -351,14 +349,14 @@ export const OrderCheckoutModal: React.FC<OrderCheckoutModalProps> = ({
             <div
               className={`p-4 rounded-2xl border space-y-2.5 ${
                 isPaid
-                  ? 'bg-emerald-50 dark:bg-emerald-950/35 border-emerald-200 dark:border-emerald-800'
-                  : 'bg-blue-50 dark:bg-blue-950/35 border-blue-200 dark:border-blue-800'
+                  ? 'bg-[#ECFBE5] dark:bg-[#102B14]/70 border-[#B9EAA5] dark:border-[#2A7D0E]/60'
+                  : 'bg-[#EEF2FB] dark:bg-[#14205C] border-[#C6D2EC] dark:border-[#24368A]'
               }`}
             >
               <div className="flex items-center justify-between gap-2">
                 <span
                   className={`text-xs font-extrabold uppercase tracking-wider ${
-                    isPaid ? 'text-emerald-800 dark:text-emerald-300' : 'text-[#1D4ED8] dark:text-blue-400'
+                    isPaid ? 'text-[#2A7D0E] dark:text-[#6BE33A]' : 'text-[#0B1340] dark:text-[#6BE33A]'
                   }`}
                 >
                   #{confirmation.orderNumber}
@@ -366,8 +364,8 @@ export const OrderCheckoutModal: React.FC<OrderCheckoutModalProps> = ({
                 <span
                   className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
                     isPaid
-                      ? 'bg-emerald-600 text-white'
-                      : 'bg-amber-400 text-slate-900'
+                      ? 'bg-[#4CC417] text-[#0B1340]'
+                      : 'bg-[#0B1340] dark:bg-[#4CC417] text-white dark:text-[#0B1340]'
                   }`}
                 >
                   {isPaid ? (
@@ -388,7 +386,7 @@ export const OrderCheckoutModal: React.FC<OrderCheckoutModalProps> = ({
                 </div>
                 <span
                   className={`font-heading font-black text-xl flex-shrink-0 tabular-nums ${
-                    isPaid ? 'text-emerald-700 dark:text-emerald-400' : 'text-[#1D4ED8] dark:text-blue-400'
+                    isPaid ? 'text-[#2A7D0E] dark:text-[#6BE33A]' : 'text-[#0B1340] dark:text-[#6BE33A]'
                   }`}
                 >
                   {formatNaira(confirmation.totalAmountNaira)}
@@ -423,14 +421,14 @@ export const OrderCheckoutModal: React.FC<OrderCheckoutModalProps> = ({
               <div
                 className={`p-3 rounded-xl border text-xs font-semibold flex items-start gap-2 ${
                   isPaid
-                    ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200'
-                    : 'bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200'
+                    ? 'bg-[#ECFBE5] dark:bg-[#102B14]/70 border-[#B9EAA5] dark:border-[#2A7D0E]/60 text-[#2A7D0E] dark:text-[#6BE33A]'
+                    : 'bg-[#EEF2FB] dark:bg-[#14205C] border-[#C6D2EC] dark:border-[#24368A] text-[#0B1340] dark:text-slate-100'
                 }`}
               >
                 {isPaid ? (
-                  <CheckCircle2 className="w-4 h-4 flex-shrink-0 mt-0.5 text-emerald-600 dark:text-emerald-400" />
+                  <CheckCircle2 className="w-4 h-4 flex-shrink-0 mt-0.5 text-[#2A7D0E] dark:text-[#6BE33A]" />
                 ) : (
-                  <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
+                  <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5 text-[#0B1340] dark:text-[#6BE33A]" />
                 )}
                 <span>{verifyNotice}</span>
               </div>
@@ -442,7 +440,7 @@ export const OrderCheckoutModal: React.FC<OrderCheckoutModalProps> = ({
                   href={confirmation.checkoutUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2"
+                  className="w-full py-3.5 px-5 rounded-xl bg-[#4CC417] hover:bg-[#5CD624] text-[#0B1340] font-extrabold text-sm shadow-md transition flex items-center justify-center gap-2"
                 >
                   <CreditCard className="w-4 h-4" />
                   <span>Pay Now on Squad ({formatNaira(confirmation.totalAmountNaira)})</span>
@@ -454,7 +452,7 @@ export const OrderCheckoutModal: React.FC<OrderCheckoutModalProps> = ({
                     type="button"
                     disabled={isVerifyingSquad}
                     onClick={handleVerifyPaymentClick}
-                    className="w-full py-3 px-5 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:opacity-60 text-white font-bold text-xs sm:text-sm shadow-xs transition flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-3 px-5 rounded-xl bg-[#EEF2FB] dark:bg-[#14205C] hover:bg-[#DDE6F7] dark:hover:bg-[#1D2B6F] border border-[#C6D2EC] dark:border-[#24368A] disabled:opacity-60 text-[#0B1340] dark:text-white font-bold text-xs sm:text-sm shadow-xs transition flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <RefreshCw
                       className={`w-4 h-4 ${isVerifyingSquad ? 'animate-spin' : ''}`}
@@ -475,7 +473,7 @@ export const OrderCheckoutModal: React.FC<OrderCheckoutModalProps> = ({
                 onClose();
                 onOpenOrdersTab();
               }}
-              className="w-full py-3 px-5 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white font-bold text-sm shadow-xs transition flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3 px-5 rounded-xl bg-[#0B1340] hover:bg-[#14205C] dark:bg-[#4CC417] dark:hover:bg-[#5CD624] text-white dark:text-[#0B1340] font-extrabold text-sm shadow-xs transition flex items-center justify-center gap-2 cursor-pointer"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>Track Order in My Orders</span>
@@ -485,12 +483,12 @@ export const OrderCheckoutModal: React.FC<OrderCheckoutModalProps> = ({
           /* Step 1: Checkout Form with Real Squad Payment Selection */
           <form onSubmit={handleSubmit} className="overflow-y-auto p-5 space-y-4 flex-1">
             {/* Item Preview Card */}
-            <div className="p-3 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-center gap-3">
+            <div className="p-3 rounded-2xl bg-[#EEF2FB]/70 dark:bg-[#080E30] border border-[#C6D2EC] dark:border-[#1E2E7A] flex items-center gap-3">
               <OptimizedImage
                 src={imageUrl}
                 alt={title}
                 cloudinaryWidth={320}
-                wrapperClassName="relative w-16 h-16 rounded-xl overflow-hidden flex-shrink-0 border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800"
+                wrapperClassName="relative w-16 h-16 rounded-xl overflow-hidden flex-shrink-0 border border-slate-200 dark:border-[#24368A] bg-slate-100 dark:bg-[#14205C]"
                 className="w-full h-full object-cover"
               />
               <div className="min-w-0 flex-1">
@@ -501,7 +499,7 @@ export const OrderCheckoutModal: React.FC<OrderCheckoutModalProps> = ({
                   Seller: <strong className="text-slate-800 dark:text-slate-200">{sellerName}</strong> • {sellerLocation}
                 </p>
                 <div className="flex items-center gap-2 mt-1">
-                  <span className="font-heading font-black text-base text-[#1D4ED8] dark:text-blue-400">
+                  <span className="font-heading font-black text-base text-[#0B1340] dark:text-[#6BE33A]">
                     {formatNaira(unitPrice)}
                   </span>
                   {originalPrice && originalPrice > unitPrice && (
@@ -529,12 +527,12 @@ export const OrderCheckoutModal: React.FC<OrderCheckoutModalProps> = ({
                   onClick={() => setPaymentMethod('squad')}
                   className={`p-3 rounded-2xl border text-left transition flex items-center justify-between gap-3 cursor-pointer ${
                     effectivePaymentMethod === 'squad'
-                      ? 'bg-blue-50/80 dark:bg-blue-950/40 border-[#1D4ED8] ring-1 ring-[#1D4ED8]'
-                      : 'bg-white dark:bg-slate-800/40 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600'
+                      ? 'bg-[#EEF2FB] dark:bg-[#14205C] border-[#0B1340] dark:border-[#4CC417] ring-1 ring-[#0B1340] dark:ring-[#4CC417]'
+                      : 'bg-white dark:bg-[#080E30] border-slate-200 dark:border-[#1E2E7A] hover:border-[#0B1340]/40 dark:hover:border-[#4CC417]/50'
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-9 h-9 rounded-xl bg-[#1D4ED8] text-white flex items-center justify-center flex-shrink-0">
+                    <div className="w-9 h-9 rounded-xl bg-[#0B1340] dark:bg-[#4CC417] text-white dark:text-[#0B1340] flex items-center justify-center flex-shrink-0">
                       <CreditCard className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
@@ -546,7 +544,7 @@ export const OrderCheckoutModal: React.FC<OrderCheckoutModalProps> = ({
                       </span>
                     </div>
                   </div>
-                  <span className="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-[10px] font-bold flex-shrink-0">
+                  <span className="px-2 py-0.5 rounded-full bg-[#ECFBE5] dark:bg-[#102B14]/70 border border-[#B9EAA5] dark:border-[#2A7D0E]/60 text-[#2A7D0E] dark:text-[#6BE33A] text-[10px] font-bold flex-shrink-0">
                     Active
                   </span>
                 </button>
@@ -555,8 +553,8 @@ export const OrderCheckoutModal: React.FC<OrderCheckoutModalProps> = ({
                   <div
                     className={`p-3 rounded-2xl border flex items-center justify-between gap-3 ${
                       effectivePaymentMethod === 'wallet'
-                        ? 'bg-emerald-50/80 dark:bg-emerald-950/35 border-emerald-600 ring-1 ring-emerald-600'
-                        : 'bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700'
+                        ? 'bg-[#ECFBE5] dark:bg-[#102B14]/70 border-[#4CC417] ring-1 ring-[#4CC417]'
+                        : 'bg-[#EEF2FB]/50 dark:bg-[#080E30] border-slate-200 dark:border-[#1E2E7A]'
                     }`}
                   >
                     <button
@@ -565,7 +563,7 @@ export const OrderCheckoutModal: React.FC<OrderCheckoutModalProps> = ({
                       onClick={() => walletOptionAvailable && setPaymentMethod('wallet')}
                       className="flex items-center gap-2.5 min-w-0 flex-1 text-left cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
                     >
-                      <div className="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center flex-shrink-0">
+                      <div className="w-9 h-9 rounded-xl bg-[#ECFBE5] dark:bg-[#102B14]/70 border border-[#B9EAA5] dark:border-[#2A7D0E]/60 text-[#2A7D0E] dark:text-[#6BE33A] flex items-center justify-center flex-shrink-0">
                         <Wallet className="w-4 h-4" />
                       </div>
                       <div className="min-w-0">
@@ -586,7 +584,7 @@ export const OrderCheckoutModal: React.FC<OrderCheckoutModalProps> = ({
                           onClose();
                           onOpenWallet();
                         }}
-                        className="px-2.5 py-1 rounded-lg bg-[#1D4ED8] hover:bg-blue-800 text-white text-[11px] font-bold flex-shrink-0 cursor-pointer"
+                        className="px-2.5 py-1 rounded-lg bg-[#4CC417] hover:bg-[#5CD624] text-[#0B1340] text-[11px] font-extrabold flex-shrink-0 cursor-pointer"
                       >
                         Top Up
                       </button>
@@ -598,13 +596,13 @@ export const OrderCheckoutModal: React.FC<OrderCheckoutModalProps> = ({
 
             {/* Skill Date & Time Slot OR Product Quantity */}
             {isSkill ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-[#EEF2FB]/60 dark:bg-[#080E30] border border-[#C6D2EC] dark:border-[#1E2E7A]">
                 <div>
                   <label
                     htmlFor="skill-booking-date"
                     className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1 flex items-center gap-1"
                   >
-                    <Calendar className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-blue-400" />
+                    <Calendar className="w-3.5 h-3.5 text-[#0B1340] dark:text-[#6BE33A]" />
                     <span>Booking Date *</span>
                   </label>
                   <input
@@ -614,7 +612,7 @@ export const OrderCheckoutModal: React.FC<OrderCheckoutModalProps> = ({
                     min={getTodayIsoDate()}
                     value={bookingDate}
                     onChange={(e) => setBookingDate(e.target.value)}
-                    className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl font-semibold focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                    className="w-full px-3 py-2 text-xs bg-white dark:bg-[#14205C] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-[#24368A] rounded-xl font-semibold focus:outline-none focus:ring-2 focus:ring-[#4CC417]"
                   />
                 </div>
 
@@ -623,14 +621,14 @@ export const OrderCheckoutModal: React.FC<OrderCheckoutModalProps> = ({
                     htmlFor="skill-time-slot"
                     className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1 flex items-center gap-1"
                   >
-                    <Clock className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-blue-400" />
+                    <Clock className="w-3.5 h-3.5 text-[#0B1340] dark:text-[#6BE33A]" />
                     <span>Time Slot *</span>
                   </label>
                   <select
                     id="skill-time-slot"
                     value={timeSlot}
                     onChange={(e) => setTimeSlot(e.target.value)}
-                    className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl font-semibold focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                    className="w-full px-3 py-2 text-xs bg-white dark:bg-[#14205C] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-[#24368A] rounded-xl font-semibold focus:outline-none focus:ring-2 focus:ring-[#4CC417]"
                   >
                     {SKILL_TIME_SLOTS.map((slot) => (
                       <option key={slot} value={slot}>
@@ -641,11 +639,11 @@ export const OrderCheckoutModal: React.FC<OrderCheckoutModalProps> = ({
                 </div>
               </div>
             ) : (
-              <div className="flex items-center justify-between p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <div className="flex items-center justify-between p-3 rounded-2xl bg-[#EEF2FB]/60 dark:bg-[#080E30] border border-[#C6D2EC] dark:border-[#1E2E7A]">
                 <div>
                   <span className="block text-xs font-bold text-slate-800 dark:text-slate-100">Quantity</span>
                   <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                    Total Due: <strong className="text-slate-900 dark:text-slate-100">{formatNaira(totalAmount)}</strong>
+                    Total Due: <strong className="text-[#0B1340] dark:text-white">{formatNaira(totalAmount)}</strong>
                   </span>
                 </div>
 
@@ -653,7 +651,7 @@ export const OrderCheckoutModal: React.FC<OrderCheckoutModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                    className="w-8 h-8 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                    className="w-8 h-8 rounded-lg bg-white dark:bg-[#14205C] border border-slate-300 dark:border-[#24368A] flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#1D2B6F] cursor-pointer"
                     aria-label="Decrease quantity"
                   >
                     <Minus className="w-3.5 h-3.5" />
@@ -664,7 +662,7 @@ export const OrderCheckoutModal: React.FC<OrderCheckoutModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.min(10, q + 1))}
-                    className="w-8 h-8 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                    className="w-8 h-8 rounded-lg bg-white dark:bg-[#14205C] border border-slate-300 dark:border-[#24368A] flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#1D2B6F] cursor-pointer"
                     aria-label="Increase quantity"
                   >
                     <Plus className="w-3.5 h-3.5" />
@@ -695,7 +693,7 @@ export const OrderCheckoutModal: React.FC<OrderCheckoutModalProps> = ({
                 value={deliveryLocation}
                 onChange={(e) => setDeliveryLocation(e.target.value)}
                 placeholder="Explain clearly where the seller should meet or deliver to you (e.g., Wordspring Sanctuary Reception Desk or Home Cell Estate Gate)"
-                className="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                className="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-[#14205C] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-[#24368A] rounded-xl focus:bg-white dark:focus:bg-[#14205C] focus:outline-none focus:ring-2 focus:ring-[#4CC417]"
               />
               <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
                 Include pickup desk, street/estate, house number, and nearest landmark. Sent directly to{' '}
@@ -721,12 +719,12 @@ export const OrderCheckoutModal: React.FC<OrderCheckoutModalProps> = ({
                     ? 'e.g. Medium knotless braids, meet after Sunday service'
                     : 'e.g. Please pack warmly for after service pickup'
                 }
-                className="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                className="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-[#14205C] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-[#24368A] rounded-xl focus:bg-white dark:focus:bg-[#14205C] focus:outline-none focus:ring-2 focus:ring-[#4CC417]"
               />
             </div>
 
             {/* Buyer Summary */}
-            <div className="p-3 rounded-xl bg-blue-50/70 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900/60 text-[11px] text-slate-700 dark:text-slate-300 space-y-0.5">
+            <div className="p-3 rounded-xl bg-[#EEF2FB] dark:bg-[#14205C] border border-[#C6D2EC] dark:border-[#24368A] text-[11px] text-[#0B1340] dark:text-slate-200 space-y-0.5">
               <div>
                 <strong>Ordering as:</strong> {profile.name} ({profile.gender} • {getLevelDisplayLabel(profile.level)}{' '}
                 {profile.department})
@@ -740,11 +738,7 @@ export const OrderCheckoutModal: React.FC<OrderCheckoutModalProps> = ({
             <button
               type="submit"
               disabled={isSubmitting}
-              className={`w-full py-3.5 px-5 rounded-xl text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 ${
-                isFlashDrop
-                  ? 'bg-[#DC2626] hover:bg-red-700'
-                  : 'bg-[#1D4ED8] hover:bg-blue-800'
-              }`}
+              className="w-full py-3.5 px-5 rounded-xl bg-[#4CC417] hover:bg-[#5CD624] text-[#0B1340] font-extrabold text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
             >
               {isSubmitting ? (
                 <>

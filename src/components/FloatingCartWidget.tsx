@@ -263,7 +263,7 @@ export const FloatingCartWidget: React.FC<FloatingCartWidgetProps> = ({
             ? `Open market basket (${totalItems} items, ${formatNaira(subtotalNaira)}). Drag to move.`
             : 'Open empty market basket. Drag to move.'
         }
-        className={`group relative w-full flex flex-col items-center cursor-grab active:cursor-grabbing focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2 rounded-2xl transition-transform duration-200 ${
+        className={`group relative w-full flex flex-col items-center cursor-grab active:cursor-grabbing focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4CC417] focus-visible:ring-offset-2 rounded-2xl transition-transform duration-200 ${
           isDragging
             ? 'scale-105 -rotate-2'
             : isPopping
@@ -281,14 +281,14 @@ export const FloatingCartWidget: React.FC<FloatingCartWidgetProps> = ({
             <path
               d="M18 28 C18 6, 70 6, 70 28"
               fill="none"
-              stroke="#0F172A"
+              stroke="#0B1340"
               strokeWidth="7"
               strokeLinecap="round"
             />
             <path
               d="M18 28 C18 6, 70 6, 70 28"
               fill="none"
-              stroke="#3B82F6"
+              stroke="#4CC417"
               strokeWidth="3"
               strokeDasharray="5 5"
               strokeLinecap="round"
@@ -318,10 +318,10 @@ export const FloatingCartWidget: React.FC<FloatingCartWidgetProps> = ({
         </div>
 
         {/* Compact Sculpted Courier Satchel Body */}
-        <div className="relative w-[72px] rounded-b-2xl rounded-t-xl bg-[#0F172A] text-white shadow-[0_10px_22px_-6px_rgba(15,23,42,0.48)] border border-slate-700/80 overflow-visible">
+        <div className="relative w-[72px] rounded-b-2xl rounded-t-xl bg-[#080E30] text-white shadow-[0_10px_22px_-6px_rgba(11,19,64,0.52)] border border-[#1E2E7A] overflow-visible">
           {/* Angled Stitched Courier Flap */}
-          <div className="relative bg-gradient-to-br from-[#1D4ED8] to-[#1E40AF] rounded-t-xl rounded-b-[14px] px-1.5 pt-0.5 pb-1.5 border-b-2 border-amber-400/90 shadow-xs">
-            <div className="flex items-center justify-center text-blue-100/80">
+          <div className="relative bg-gradient-to-br from-[#0B1340] to-[#17266E] rounded-t-xl rounded-b-[14px] px-1.5 pt-0.5 pb-1.5 border-b-2 border-[#4CC417] shadow-xs">
+            <div className="flex items-center justify-center text-slate-200/80">
               <GripHorizontal className="w-3 h-2.5 opacity-80" aria-hidden="true" />
             </div>
 
@@ -333,28 +333,28 @@ export const FloatingCartWidget: React.FC<FloatingCartWidgetProps> = ({
                 data-testid="floating-cart-count"
                 className={`min-w-[16px] h-4 px-1 rounded-full text-[9px] font-black tabular-nums flex items-center justify-center shadow-xs ${
                   totalItems > 0
-                    ? 'bg-amber-400 text-slate-950'
-                    : 'bg-slate-900/60 text-blue-100'
+                    ? 'bg-[#4CC417] text-[#0B1340]'
+                    : 'bg-[#060A24] text-white/90'
                 }`}
               >
                 {totalItems}
               </span>
             </div>
 
-            {/* Brass/Amber Satchel Clasp Tongue */}
+            {/* Logo Green Satchel Clasp Tongue */}
             <div
-              className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3.5 h-2.5 rounded-b bg-amber-400 border border-amber-600/50 shadow-xs flex items-center justify-center"
+              className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3.5 h-2.5 rounded-b bg-[#4CC417] border border-[#2A7D0E] shadow-xs flex items-center justify-center"
               aria-hidden="true"
             >
-              <span className="w-1 h-1 rounded-full bg-slate-900" />
+              <span className="w-1 h-1 rounded-full bg-[#0B1340]" />
             </div>
           </div>
 
           {/* Lower Satchel Pocket & Price Tag */}
-          <div className="px-1.5 pt-2 pb-1.5 flex items-center justify-center bg-[#0F172A] rounded-b-2xl">
+          <div className="px-1.5 pt-2 pb-1.5 flex items-center justify-center bg-[#080E30] rounded-b-2xl">
             <span
               data-testid="floating-cart-subtotal"
-              className="text-[10px] font-extrabold text-emerald-400 tabular-nums truncate"
+              className="text-[10px] font-extrabold text-[#6BE33A] tabular-nums truncate"
             >
               {totalItems > 0 ? formatNaira(subtotalNaira) : 'Empty'}
             </span>

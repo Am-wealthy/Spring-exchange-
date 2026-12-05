@@ -284,7 +284,7 @@ export const ProfileAdsSection: React.FC<ProfileAdsSectionProps> = ({
   const renderStatusBadge = (status: CampusAd['status']) => {
     if (status === 'approved' || status === 'active') {
       return (
-        <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">
+        <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#ECFBE5] dark:bg-[#102B14]/70 text-[#2A7D0E] dark:text-[#6BE33A]">
           Approved &amp; Live
         </span>
       );
@@ -298,13 +298,13 @@ export const ProfileAdsSection: React.FC<ProfileAdsSectionProps> = ({
     }
     if (status === 'expired') {
       return (
-        <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+        <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-slate-100 dark:bg-[#14205C] text-slate-600 dark:text-slate-400">
           Expired
         </span>
       );
     }
     return (
-      <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300">
+      <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#EEF2FB] dark:bg-[#14205C] text-[#0B1340] dark:text-slate-200">
         Pending Approval
       </span>
     );
@@ -313,19 +313,19 @@ export const ProfileAdsSection: React.FC<ProfileAdsSectionProps> = ({
   return (
     <section
       aria-label="Advertise and Pay Market Admin"
-      className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xs overflow-hidden"
+      className="bg-white dark:bg-[#0B1340] rounded-3xl border border-slate-200 dark:border-[#1E2E7A] shadow-2xs overflow-hidden"
     >
       {/* Header */}
-      <div className="px-5 py-4 bg-slate-900 text-white flex items-center justify-between gap-3">
+      <div className="px-5 py-4 bg-gradient-to-r from-[#0B1340] via-[#14205C] to-[#1D2B6F] border-b border-[#4CC417]/40 text-white flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-amber-400/20 flex items-center justify-center">
-            <Megaphone className="w-5 h-5 text-amber-300" />
+          <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">
+            <Megaphone className="w-5 h-5 text-[#6BE33A]" />
           </div>
           <div>
             <h2 className="font-heading font-extrabold text-base text-white">
               Advertise &amp; Pay Market Admin
             </h2>
-            <p className="text-[11px] text-slate-300">
+            <p className="text-[11px] text-white/80">
               ₦1,000/day • Approved by Market Admin — rejected ads refund 100% automatically to your wallet
             </p>
           </div>
@@ -340,15 +340,15 @@ export const ProfileAdsSection: React.FC<ProfileAdsSectionProps> = ({
             onClick={() => handleSelectPackage('media_ad')}
             className={`p-3.5 rounded-2xl border text-left transition cursor-pointer ${
               adType === 'media_ad'
-                ? 'bg-amber-50 dark:bg-amber-950/35 border-amber-500 ring-2 ring-amber-100 dark:ring-amber-900/40'
-                : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600'
+                ? 'bg-[#ECFBE5] dark:bg-[#102B14]/70 border-[#4CC417] ring-2 ring-[#4CC417]/25'
+                : 'bg-slate-50 dark:bg-[#080E30] border-slate-200 dark:border-[#1E2E7A] hover:border-slate-300 dark:hover:border-[#24368A]'
             }`}
           >
             <div className="flex items-center justify-between gap-1 mb-1">
-              <ImageIcon className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-              <span className="text-xs font-black text-amber-700 dark:text-amber-300 tabular-nums">₦1,000/day</span>
+              <ImageIcon className="w-4 h-4 text-[#2A7D0E] dark:text-[#6BE33A]" />
+              <span className="text-xs font-black text-[#2A7D0E] dark:text-[#6BE33A] tabular-nums">₦1,000/day</span>
             </div>
-            <p className="font-bold text-xs text-slate-900 dark:text-slate-100">Spring Market Video / Image Ad</p>
+            <p className="font-bold text-xs text-[#0B1340] dark:text-slate-100">Spring Market Video / Image Ad</p>
             <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
               Upload promo flyer or video from your device for Market Admin approval
             </p>
@@ -359,15 +359,15 @@ export const ProfileAdsSection: React.FC<ProfileAdsSectionProps> = ({
             onClick={() => handleSelectPackage('first_list')}
             className={`p-3.5 rounded-2xl border text-left transition cursor-pointer ${
               adType === 'first_list'
-                ? 'bg-blue-50 dark:bg-blue-950/40 border-[#1D4ED8] ring-2 ring-blue-100 dark:ring-blue-900/40'
-                : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600'
+                ? 'bg-[#EEF2FB] dark:bg-[#14205C] border-[#0B1340] dark:border-[#4CC417] ring-2 ring-[#0B1340]/15 dark:ring-[#4CC417]/25'
+                : 'bg-slate-50 dark:bg-[#080E30] border-slate-200 dark:border-[#1E2E7A] hover:border-slate-300 dark:hover:border-[#24368A]'
             }`}
           >
             <div className="flex items-center justify-between gap-1 mb-1">
-              <TrendingUp className="w-4 h-4 text-[#1D4ED8] dark:text-blue-400" />
-              <span className="text-xs font-black text-[#1D4ED8] dark:text-blue-400 tabular-nums">₦1,000/day</span>
+              <TrendingUp className="w-4 h-4 text-[#0B1340] dark:text-[#6BE33A]" />
+              <span className="text-xs font-black text-[#0B1340] dark:text-[#6BE33A] tabular-nums">₦1,000/day</span>
             </div>
-            <p className="font-bold text-xs text-slate-900 dark:text-slate-100">First-List Product Boost</p>
+            <p className="font-bold text-xs text-[#0B1340] dark:text-slate-100">First-List Product Boost</p>
             <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
               Promote your product at the top of Spring Market once approved
             </p>
@@ -375,7 +375,7 @@ export const ProfileAdsSection: React.FC<ProfileAdsSectionProps> = ({
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="space-y-3.5 bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200 dark:border-slate-700">
+        <form onSubmit={handleSubmit} className="space-y-3.5 bg-slate-50 dark:bg-[#080E30] p-4 rounded-2xl border border-slate-200 dark:border-[#1E2E7A]">
           {adType === 'first_list' && (
             <div>
               <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
@@ -385,7 +385,7 @@ export const ProfileAdsSection: React.FC<ProfileAdsSectionProps> = ({
                 <select
                   value={selectedListingId}
                   onChange={(e) => setSelectedListingId(e.target.value)}
-                  className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl font-semibold"
+                  className="w-full px-3 py-2 text-xs bg-white dark:bg-[#14205C] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-[#24368A] rounded-xl font-semibold"
                 >
                   {myListings.map((l) => (
                     <option key={l.id} value={l.id}>
@@ -394,7 +394,7 @@ export const ProfileAdsSection: React.FC<ProfileAdsSectionProps> = ({
                   ))}
                 </select>
               ) : (
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700">
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 bg-white dark:bg-[#14205C] px-3 py-2 rounded-xl border border-slate-200 dark:border-[#24368A]">
                   Post a product first or enter a custom promotion title &amp; target link below.
                 </p>
               )}
@@ -415,7 +415,7 @@ export const ProfileAdsSection: React.FC<ProfileAdsSectionProps> = ({
                     ? 'e.g. Pin Fresh Puff-Puff Pack to Top of Spring Market'
                     : 'e.g. Wordspring Catering & Bespoke Tailoring Promo'
                 }
-                className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                className="w-full px-3 py-2 text-xs bg-white dark:bg-[#14205C] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-[#24368A] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#4CC417]"
               />
             </div>
 
@@ -426,7 +426,7 @@ export const ProfileAdsSection: React.FC<ProfileAdsSectionProps> = ({
               <select
                 value={durationDays}
                 onChange={(e) => setDurationDays(Number(e.target.value))}
-                className="w-full px-3 py-2 text-xs font-bold bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl tabular-nums focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                className="w-full px-3 py-2 text-xs font-bold bg-white dark:bg-[#14205C] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-[#24368A] rounded-xl tabular-nums focus:outline-none focus:ring-2 focus:ring-[#4CC417]"
               >
                 {DURATION_OPTIONS.map((days) => (
                   <option key={days} value={days}>
@@ -447,7 +447,7 @@ export const ProfileAdsSection: React.FC<ProfileAdsSectionProps> = ({
               value={targetProductOrLink}
               onChange={(e) => setTargetProductOrLink(e.target.value)}
               placeholder="e.g. Wordspring Welcome Desk or product link"
-              className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+              className="w-full px-3 py-2 text-xs bg-white dark:bg-[#14205C] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-[#24368A] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#4CC417]"
             />
           </div>
 
@@ -462,7 +462,7 @@ export const ProfileAdsSection: React.FC<ProfileAdsSectionProps> = ({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Describe what you are advertising..."
-              className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+              className="w-full px-3 py-2 text-xs bg-white dark:bg-[#14205C] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-[#24368A] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#4CC417]"
             />
           </div>
 
@@ -476,7 +476,7 @@ export const ProfileAdsSection: React.FC<ProfileAdsSectionProps> = ({
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 disabled={isUploadingMedia}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-blue-50 dark:hover:bg-blue-950/50 text-[#1D4ED8] dark:text-blue-400 border border-blue-200 dark:border-blue-800 text-xs font-bold cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-[#0B1340] hover:bg-[#EEF2FB] dark:hover:bg-[#14205C] text-[#0B1340] dark:text-[#6BE33A] border border-[#C6D2EC] dark:border-[#24368A] text-xs font-bold cursor-pointer"
               >
                 <Upload className="w-3.5 h-3.5" />
                 <span>{isUploadingMedia ? 'Uploading...' : 'Upload Image / Video'}</span>
@@ -497,13 +497,13 @@ export const ProfileAdsSection: React.FC<ProfileAdsSectionProps> = ({
                 value={mediaUrl}
                 onChange={(e) => setMediaUrl(e.target.value)}
                 placeholder="Upload above or paste Spring Market Storage / Cloudinary URL"
-                className="sm:col-span-2 px-3 py-2 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl"
+                className="sm:col-span-2 px-3 py-2 text-xs bg-white dark:bg-[#14205C] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-[#24368A] rounded-xl"
               />
               <select
                 aria-label="Advertisement media type"
                 value={mediaType}
                 onChange={(e) => setMediaType(e.target.value === 'video' ? 'video' : 'image')}
-                className="px-3 py-2 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl font-semibold"
+                className="px-3 py-2 text-xs bg-white dark:bg-[#14205C] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-[#24368A] rounded-xl font-semibold"
               >
                 <option value="image">Image / Flyer</option>
                 <option value="video">Promo Video</option>
@@ -511,7 +511,7 @@ export const ProfileAdsSection: React.FC<ProfileAdsSectionProps> = ({
             </div>
 
             {mediaUrl && (
-              <div className="relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-900 max-w-xs">
+              <div className="relative rounded-xl overflow-hidden border border-slate-200 dark:border-[#24368A] bg-[#0B1340] max-w-xs">
                 {mediaType === 'video' ? (
                   <video
                     src={optimizeCloudinaryVideoUrl(mediaUrl)}
@@ -549,7 +549,7 @@ export const ProfileAdsSection: React.FC<ProfileAdsSectionProps> = ({
           )}
 
           {successMsg && (
-            <div className="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs text-emerald-800 dark:text-emerald-200 font-semibold flex items-center gap-1.5">
+            <div className="p-2.5 rounded-xl bg-[#ECFBE5] dark:bg-[#102B14]/70 border border-[#B9EAA5] dark:border-[#2A7D0E]/60 text-xs text-[#2A7D0E] dark:text-[#6BE33A] font-semibold flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
               <span>{successMsg}</span>
             </div>
@@ -562,7 +562,7 @@ export const ProfileAdsSection: React.FC<ProfileAdsSectionProps> = ({
             <button
               type="submit"
               disabled={isSubmitting || isUploadingMedia}
-              className="px-5 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white font-bold text-xs shadow-sm transition cursor-pointer disabled:opacity-60 inline-flex items-center gap-1.5"
+              className="px-5 py-2.5 rounded-xl bg-[#4CC417] hover:bg-[#5CD624] text-[#0B1340] font-extrabold text-xs shadow-sm transition cursor-pointer disabled:opacity-60 inline-flex items-center gap-1.5"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>
@@ -577,14 +577,14 @@ export const ProfileAdsSection: React.FC<ProfileAdsSectionProps> = ({
         {/* My Promotions & Approval Status */}
         {myAds.length > 0 && (
           <div className="space-y-2">
-            <h3 className="text-xs font-extrabold text-slate-800 dark:text-slate-200 uppercase tracking-wider">
+            <h3 className="text-xs font-extrabold text-[#0B1340] dark:text-slate-200 uppercase tracking-wider">
               My Promotions &amp; Admin Payments ({myAds.length})
             </h3>
-            <div className="divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
+            <div className="divide-y divide-slate-100 dark:divide-[#1E2E7A] border border-slate-200 dark:border-[#1E2E7A] rounded-2xl overflow-hidden">
               {myAds.map((ad) => (
                 <div
                   key={ad.id}
-                  className="px-3.5 py-2.5 bg-white dark:bg-slate-900 flex items-center justify-between gap-3 text-xs"
+                  className="px-3.5 py-2.5 bg-white dark:bg-[#0B1340] flex items-center justify-between gap-3 text-xs"
                 >
                   <div className="min-w-0">
                     <p className="font-bold text-slate-900 dark:text-slate-100 truncate">{ad.title}</p>
@@ -599,7 +599,7 @@ export const ProfileAdsSection: React.FC<ProfileAdsSectionProps> = ({
                     )}
                   </div>
                   <div className="text-right flex-shrink-0 space-y-0.5">
-                    <span className="font-extrabold text-slate-900 dark:text-slate-100 tabular-nums block">
+                    <span className="font-extrabold text-[#0B1340] dark:text-slate-100 tabular-nums block">
                       ₦{ad.amountNaira.toLocaleString('en-NG')}
                     </span>
                     {renderStatusBadge(ad.status)}

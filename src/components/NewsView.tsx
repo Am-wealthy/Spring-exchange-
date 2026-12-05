@@ -73,11 +73,11 @@ function getBadgeTone(badge: PortalNewsArticle['badge']): string {
     case 'BREAKING':
       return 'text-red-700 bg-red-50';
     case 'APPLY NOW':
-      return 'text-emerald-800 bg-emerald-50';
+      return 'text-[#2A7D0E] bg-[#ECFBE5]';
     case 'OUTREACH':
-      return 'text-amber-800 bg-amber-50';
+      return 'text-[#0B1340] bg-[#ECFBE5]';
     case 'CHURCH':
-      return 'text-[#1D4ED8] bg-blue-50';
+      return 'text-[#0B1340] bg-[#EEF2FB]';
     default:
       return 'text-slate-700 bg-slate-100';
   }
@@ -86,14 +86,14 @@ function getBadgeTone(badge: PortalNewsArticle['badge']): string {
 function getGozypolyCategoryTone(category: string): string {
   switch (category.trim().toLowerCase()) {
     case 'academics':
-      return 'bg-blue-50 text-[#1D4ED8] border-blue-200';
+      return 'bg-[#EEF2FB] text-[#0B1340] border-[#C6D2EC]';
     case 'hostel notice':
-      return 'bg-amber-50 text-amber-800 border-amber-200';
+      return 'bg-[#ECFBE5] text-[#2A7D0E] border-[#B9EAA5]';
     case 'sug / campus event':
-      return 'bg-purple-50 text-purple-800 border-purple-200';
+      return 'bg-[#EEF2FB] text-[#14205C] border-[#B7C6EA]';
     case 'announcement':
     default:
-      return 'bg-emerald-50 text-emerald-800 border-emerald-200';
+      return 'bg-[#ECFBE5] text-[#2A7D0E] border-[#B9EAA5]';
   }
 }
 
@@ -120,9 +120,9 @@ const NewsThumbnail: React.FC<{
             : Newspaper;
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-slate-800 via-slate-900 to-blue-950 text-slate-300 ${className}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#0B1340] via-[#101C59] to-[#080E30] text-slate-200 ${className}`}
       >
-        <FallbackIcon className="w-8 h-8 text-blue-300/80" />
+        <FallbackIcon className="w-8 h-8 text-[#6BE33A]" />
       </div>
     );
   }
@@ -265,14 +265,14 @@ export const NewsView: React.FC<NewsViewProps> = ({
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-20 sm:pb-8 w-full flex-1 space-y-5">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-[#1E2E7A]">
         <div>
-          <h1 className="font-heading font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-slate-100 tracking-tight">
+          <h1 className="font-heading font-extrabold text-xl sm:text-2xl text-[#0B1340] dark:text-white tracking-tight">
             {activeDivision === 'gozypoly'
               ? 'Wordspring Official News'
               : 'Christian & Church News'}
           </h1>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
             {activeDivision === 'gozypoly'
               ? 'Verified Wordspring Church bulletins published strictly by Church Admin'
               : 'Curated Christian church news, revivals, missions, sermons & fellowship updates'}
@@ -285,7 +285,7 @@ export const NewsView: React.FC<NewsViewProps> = ({
               type="button"
               onClick={handleRefreshActive}
               disabled={isRefreshingActive}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 font-semibold text-xs transition cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-[#0B1340] hover:bg-[#EEF2FB] dark:hover:bg-[#14205C] text-[#0B1340] dark:text-slate-100 border border-slate-300 dark:border-[#24347D] font-semibold text-xs transition cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-60"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isRefreshingActive ? 'animate-spin' : ''}`} />
               <span>{isRefreshingActive ? 'Refreshing...' : 'Refresh Feed'}</span>
@@ -294,23 +294,23 @@ export const NewsView: React.FC<NewsViewProps> = ({
           <button
             type="button"
             onClick={onOpenProfileAds}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 dark:hover:bg-amber-950 text-amber-900 dark:text-amber-300 border border-amber-200 dark:border-amber-800 font-semibold text-xs transition cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#ECFBE5] dark:bg-[#102916] hover:bg-[#DCF7CF] dark:hover:bg-[#16381E] text-[#2A7D0E] dark:text-[#6BE33A] border border-[#B9EAA5] dark:border-[#2E6B1E] font-semibold text-xs transition cursor-pointer whitespace-nowrap shrink-0"
           >
-            <Megaphone className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" />
+            <Megaphone className="w-3.5 h-3.5 text-[#2A7D0E] dark:text-[#4CC417]" />
             <span>Advertise Here</span>
           </button>
           <button
             type="button"
             onClick={onBackToMarket}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white font-semibold text-xs shadow-xs transition cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0B1340] hover:bg-[#14205C] text-white font-semibold text-xs shadow-xs transition cursor-pointer whitespace-nowrap shrink-0"
           >
             <span>Spring Market</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-3.5 h-3.5 text-[#4CC417]" />
           </button>
         </div>
       </div>
 
-      {/* Primary Two-Division News Switcher: 01 Educational News first, 02 Gozypoly News second */}
+      {/* Primary Two-Division News Switcher: 01 Wordspring News first, 02 Christian & Church News second */}
       <div
         role="tablist"
         aria-label="News sections"
@@ -334,10 +334,8 @@ export const NewsView: React.FC<NewsViewProps> = ({
               onClick={() => setActiveDivision(division.id)}
               className={`text-left p-3.5 sm:p-4 rounded-2xl border transition cursor-pointer flex items-start justify-between gap-3 ${
                 isSelected
-                  ? isGozypoly
-                    ? 'bg-emerald-950 text-white border-emerald-900 shadow-sm'
-                    : 'bg-slate-900 dark:bg-blue-950 text-white border-slate-900 dark:border-blue-700 shadow-sm'
-                  : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-50/70 dark:hover:bg-slate-800/70'
+                  ? 'bg-[#0B1340] text-white border-[#4CC417] shadow-sm'
+                  : 'bg-white dark:bg-[#0B1340]/70 text-[#0B1340] dark:text-slate-100 border-slate-200 dark:border-[#1E2E7A] hover:border-[#0B1340]/40 dark:hover:border-[#4CC417]/50 hover:bg-[#EEF2FB]/60 dark:hover:bg-[#14205C]'
               }`}
             >
               <div className="min-w-0 space-y-1">
@@ -345,10 +343,8 @@ export const NewsView: React.FC<NewsViewProps> = ({
                   <span
                     className={`inline-flex items-center justify-center px-2 py-0.5 rounded-md text-[11px] font-extrabold tracking-wider tabular-nums ${
                       isSelected
-                        ? isGozypoly
-                          ? 'bg-emerald-500/20 text-emerald-200'
-                          : 'bg-blue-500/25 text-blue-200'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+                        ? 'bg-[#4CC417] text-[#0B1340]'
+                        : 'bg-[#EEF2FB] dark:bg-[#14205C] text-[#0B1340] dark:text-[#6BE33A]'
                     }`}
                   >
                     {division.orderLabel}
@@ -360,8 +356,8 @@ export const NewsView: React.FC<NewsViewProps> = ({
                     <span
                       className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wide ${
                         isSelected
-                          ? 'bg-emerald-500/20 text-emerald-200'
-                          : 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300'
+                          ? 'bg-[#14205C] text-[#6BE33A] border border-[#4CC417]/30'
+                          : 'bg-[#ECFBE5] dark:bg-[#102916] text-[#2A7D0E] dark:text-[#6BE33A]'
                       }`}
                     >
                       <ShieldCheck className="w-3 h-3" />
@@ -371,7 +367,7 @@ export const NewsView: React.FC<NewsViewProps> = ({
                 </div>
                 <p
                   className={`text-xs leading-snug ${
-                    isSelected ? 'text-slate-300' : 'text-slate-500 dark:text-slate-400'
+                    isSelected ? 'text-slate-200' : 'text-slate-500 dark:text-slate-300'
                   }`}
                 >
                   {division.description}
@@ -381,8 +377,8 @@ export const NewsView: React.FC<NewsViewProps> = ({
               <span
                 className={`px-2.5 py-1 rounded-xl text-xs font-extrabold tabular-nums shrink-0 ${
                   isSelected
-                    ? 'bg-white/15 text-white'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200'
+                    ? 'bg-[#14205C] text-[#6BE33A]'
+                    : 'bg-[#EEF2FB] dark:bg-[#14205C] text-[#0B1340] dark:text-slate-200'
                 }`}
               >
                 {count}
@@ -392,7 +388,7 @@ export const NewsView: React.FC<NewsViewProps> = ({
         })}
       </div>
 
-      {/* SECTION 01: EDUCATIONAL NEWS */}
+      {/* SECTION 02: CHRISTIAN & CHURCH NEWS */}
       {activeDivision === 'educational' ? (
         <div
           id="news-panel-educational"
@@ -402,7 +398,7 @@ export const NewsView: React.FC<NewsViewProps> = ({
           className="space-y-5"
         >
           {/* Horizontal 5-Tab Bar */}
-          <div className="flex items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800">
+          <div className="flex items-center justify-between gap-4 border-b border-slate-200 dark:border-[#1E2E7A]">
             <div
               role="tablist"
               aria-label="Christian and church news categories"
@@ -422,8 +418,8 @@ export const NewsView: React.FC<NewsViewProps> = ({
                     }}
                     className={`min-h-[40px] px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
                       isActive
-                        ? 'bg-slate-900 dark:bg-[#1D4ED8] text-white shadow-xs'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white'
+                        ? 'bg-[#0B1340] dark:bg-[#4CC417] text-white dark:text-[#0B1340] shadow-xs'
+                        : 'bg-[#EEF2FB] dark:bg-[#14205C] text-[#0B1340] dark:text-slate-200 hover:bg-[#E1E9F8] dark:hover:bg-[#1B2B78]'
                     }`}
                   >
                     {tab} ({tabCounts[tab]})
@@ -478,7 +474,7 @@ export const NewsView: React.FC<NewsViewProps> = ({
                     <button
                       type="button"
                       onClick={() => setActiveFeedTab('For You')}
-                      className="px-4 py-2 rounded-xl bg-slate-900 dark:bg-[#1D4ED8] text-white text-xs font-bold cursor-pointer"
+                      className="px-4 py-2 rounded-xl bg-[#0B1340] dark:bg-[#4CC417] text-white dark:text-[#0B1340] text-xs font-bold cursor-pointer"
                     >
                       View For You Feed
                     </button>
@@ -487,7 +483,7 @@ export const NewsView: React.FC<NewsViewProps> = ({
                     <button
                       type="button"
                       onClick={onRefreshPortalNews}
-                      className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold cursor-pointer"
+                      className="px-4 py-2 rounded-xl bg-[#EEF2FB] dark:bg-[#14205C] hover:bg-[#E1E9F8] dark:hover:bg-[#1B2B78] text-[#0B1340] dark:text-slate-100 text-xs font-bold cursor-pointer"
                     >
                       Refresh Wires
                     </button>
@@ -500,7 +496,7 @@ export const NewsView: React.FC<NewsViewProps> = ({
                 {bannerArticles.map((article) => (
                   <article
                     key={article.id}
-                    className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xs transition hover:border-slate-300 dark:hover:border-slate-700"
+                    className="bg-white dark:bg-[#0B1340] rounded-3xl border border-slate-200 dark:border-[#1E2E7A] overflow-hidden shadow-2xs transition hover:border-[#0B1340]/40 dark:hover:border-[#4CC417]/60"
                   >
                     {article.imageUrl ? (
                       <button
@@ -508,7 +504,7 @@ export const NewsView: React.FC<NewsViewProps> = ({
                         onClick={() => openArticle(article)}
                         className="block w-full text-left cursor-pointer group"
                       >
-                        <div className="relative aspect-16/9 max-h-80 w-full bg-slate-900 overflow-hidden">
+                        <div className="relative aspect-16/9 max-h-80 w-full bg-[#080E30] overflow-hidden">
                           <NewsThumbnail
                             imageUrl={article.imageUrl}
                             alt={article.headline}
@@ -524,17 +520,17 @@ export const NewsView: React.FC<NewsViewProps> = ({
                                   article.badge === 'BREAKING'
                                     ? 'bg-red-600 text-white'
                                     : article.badge === 'APPLY NOW'
-                                      ? 'bg-emerald-600 text-white'
+                                      ? 'bg-[#4CC417] text-[#0B1340]'
                                       : article.badge === 'OUTREACH'
-                                        ? 'bg-amber-400 text-slate-950'
-                                        : 'bg-white/20 text-white backdrop-blur-xs'
+                                        ? 'bg-[#4CC417] text-[#0B1340]'
+                                        : 'bg-[#0B1340]/80 text-[#6BE33A] border border-[#4CC417]/30 backdrop-blur-xs'
                                 }`}
                               >
                                 {article.badge}
                               </span>
                               <span className="text-slate-200 font-medium">{article.tab}</span>
                               {readIds.has(article.id) && (
-                                <span className="px-1.5 py-0.5 rounded bg-white/15 text-[10px] font-bold text-emerald-200">
+                                <span className="px-1.5 py-0.5 rounded bg-white/15 text-[10px] font-bold text-[#6BE33A]">
                                   Read
                                 </span>
                               )}
@@ -550,7 +546,7 @@ export const NewsView: React.FC<NewsViewProps> = ({
                       <button
                         type="button"
                         onClick={() => openArticle(article)}
-                        className="block w-full text-left cursor-pointer group px-5 pt-5 sm:px-6 sm:pt-6 pb-2 bg-gradient-to-br from-slate-50 via-white to-blue-50/40 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950/30"
+                        className="block w-full text-left cursor-pointer group px-5 pt-5 sm:px-6 sm:pt-6 pb-2 bg-gradient-to-br from-[#F4F6FB] via-white to-[#ECFBE5]/50 dark:from-[#0B1340] dark:via-[#0B1340] dark:to-[#14205C]"
                       >
                         <div className="flex items-center gap-2 text-xs font-bold tracking-wide mb-2">
                           <span
@@ -562,13 +558,13 @@ export const NewsView: React.FC<NewsViewProps> = ({
                           </span>
                           <span className="text-slate-600 dark:text-slate-300 font-semibold">{article.tab}</span>
                           {readIds.has(article.id) && (
-                            <span className="px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+                            <span className="px-1.5 py-0.5 rounded bg-[#ECFBE5] dark:bg-[#102916] text-[10px] font-bold text-[#2A7D0E] dark:text-[#6BE33A]">
                               Read
                             </span>
                           )}
                         </div>
 
-                        <h2 className="font-heading font-extrabold text-lg sm:text-xl leading-snug text-slate-900 dark:text-slate-100 group-hover:text-[#1D4ED8] dark:group-hover:text-blue-400 transition-colors text-balance">
+                        <h2 className="font-heading font-extrabold text-lg sm:text-xl leading-snug text-[#0B1340] dark:text-white group-hover:text-[#2A7D0E] dark:group-hover:text-[#6BE33A] transition-colors text-balance">
                           {article.headline}
                         </h2>
                       </button>
@@ -581,7 +577,7 @@ export const NewsView: React.FC<NewsViewProps> = ({
 
                       <div className="flex items-center justify-between gap-3 pt-1 flex-wrap">
                         <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                          <span className="font-semibold text-slate-700 dark:text-slate-200">{article.sourceName}</span>
+                          <span className="font-semibold text-[#0B1340] dark:text-slate-200">{article.sourceName}</span>
                           <span aria-hidden="true">·</span>
                           <span className="tabular-nums">{formatRelativeDate(article.publishedAt)}</span>
                           <span aria-hidden="true">·</span>
@@ -593,12 +589,12 @@ export const NewsView: React.FC<NewsViewProps> = ({
                           onClick={() => openArticle(article)}
                           className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer whitespace-nowrap shrink-0 ${
                             article.action_text === 'Apply Now'
-                              ? 'bg-emerald-700 hover:bg-emerald-800 text-white'
-                              : 'bg-[#1D4ED8] hover:bg-blue-800 text-white'
+                              ? 'bg-[#4CC417] hover:bg-[#41AA13] text-[#0B1340] font-extrabold'
+                              : 'bg-[#0B1340] hover:bg-[#14205C] text-white'
                           }`}
                         >
                           <span>{article.action_text}</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
+                          <ArrowRight className={`w-3.5 h-3.5 ${article.action_text === 'Apply Now' ? 'text-[#0B1340]' : 'text-[#4CC417]'}`} />
                         </button>
                       </div>
                     </div>
@@ -608,11 +604,11 @@ export const NewsView: React.FC<NewsViewProps> = ({
                 {/* Compact Daily Updates (Paginated in chunks of 12) */}
                 {compactArticles.length > 0 && (
                   <div className="space-y-4">
-                    <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800 overflow-hidden">
+                    <div className="bg-white dark:bg-[#0B1340] rounded-3xl border border-slate-200 dark:border-[#1E2E7A] divide-y divide-slate-100 dark:divide-[#1E2E7A] overflow-hidden">
                       {compactArticles.slice(0, compactVisibleCount).map((article) => (
                         <article
                           key={article.id}
-                          className="p-4 sm:p-5 hover:bg-slate-50/80 dark:hover:bg-slate-800/60 transition"
+                          className="p-4 sm:p-5 hover:bg-[#F4F6FB] dark:hover:bg-[#14205C] transition"
                         >
                           <div className="flex items-start justify-between gap-4">
                             <div className="min-w-0 flex-1 space-y-2">
@@ -624,13 +620,13 @@ export const NewsView: React.FC<NewsViewProps> = ({
                                 >
                                   {article.badge}
                                 </span>
-                                <span className="font-medium text-slate-700 dark:text-slate-300">{article.tab}</span>
+                                <span className="font-medium text-[#0B1340] dark:text-slate-200">{article.tab}</span>
                                 <span aria-hidden="true">·</span>
                                 <span>{article.sourceName}</span>
                                 <span aria-hidden="true">·</span>
                                 <span className="tabular-nums">{article.read_time}</span>
                                 {readIds.has(article.id) && (
-                                  <span className="px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+                                  <span className="px-1.5 py-0.5 rounded bg-[#ECFBE5] dark:bg-[#102916] text-[10px] font-bold text-[#2A7D0E] dark:text-[#6BE33A]">
                                     Read
                                   </span>
                                 )}
@@ -641,7 +637,7 @@ export const NewsView: React.FC<NewsViewProps> = ({
                                 onClick={() => openArticle(article)}
                                 className="text-left block w-full cursor-pointer group"
                               >
-                                <h3 className="font-heading font-bold text-sm sm:text-base text-slate-900 dark:text-slate-100 group-hover:text-[#1D4ED8] dark:group-hover:text-blue-400 transition-colors leading-snug">
+                                <h3 className="font-heading font-bold text-sm sm:text-base text-[#0B1340] dark:text-white group-hover:text-[#2A7D0E] dark:group-hover:text-[#6BE33A] transition-colors leading-snug">
                                   {article.headline}
                                 </h3>
                               </button>
@@ -659,8 +655,8 @@ export const NewsView: React.FC<NewsViewProps> = ({
                                   onClick={() => openArticle(article)}
                                   className={`inline-flex items-center gap-1 text-xs font-bold cursor-pointer whitespace-nowrap ${
                                     article.action_text === 'Apply Now'
-                                      ? 'text-emerald-700 dark:text-emerald-400 hover:text-emerald-800'
-                                      : 'text-[#1D4ED8] dark:text-blue-400 hover:text-blue-800'
+                                      ? 'text-[#2A7D0E] dark:text-[#6BE33A] hover:underline'
+                                      : 'text-[#0B1340] dark:text-[#6BE33A] hover:text-[#2A7D0E]'
                                   }`}
                                 >
                                   <span>{article.action_text}</span>
@@ -673,7 +669,7 @@ export const NewsView: React.FC<NewsViewProps> = ({
                               type="button"
                               onClick={() => openArticle(article)}
                               aria-label={`Open ${article.headline}`}
-                              className="w-24 h-20 sm:w-32 sm:h-24 rounded-2xl overflow-hidden bg-slate-900 shrink-0 cursor-pointer border border-slate-200 dark:border-slate-700"
+                              className="w-24 h-20 sm:w-32 sm:h-24 rounded-2xl overflow-hidden bg-[#0B1340] shrink-0 cursor-pointer border border-slate-200 dark:border-[#1E2E7A]"
                             >
                               <NewsThumbnail
                                 imageUrl={article.imageUrl}
@@ -716,28 +712,28 @@ export const NewsView: React.FC<NewsViewProps> = ({
           className="space-y-5"
         >
           {/* Official Church Admin Notice Banner */}
-          <div className="rounded-2xl bg-emerald-50 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/70 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="rounded-2xl bg-[#EEF2FB] dark:bg-[#0B1340] border border-[#C6D2EC] dark:border-[#1E2E7A] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-start gap-3">
-              <div className="w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#0B1340] dark:bg-[#14205C] text-[#4CC417] flex items-center justify-center shrink-0 border border-[#4CC417]/30">
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="font-heading font-extrabold text-sm text-emerald-950 dark:text-emerald-200">
+                <h2 className="font-heading font-extrabold text-sm text-[#0B1340] dark:text-white">
                   Official Wordspring News (Church Admin Only)
                 </h2>
-                <p className="text-xs text-emerald-800 dark:text-emerald-300 mt-0.5">
+                <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
                   Every bulletin in this section is uploaded directly by verified Wordspring Church Administration accounts. Member posts and external ads do not appear here.
                 </p>
               </div>
             </div>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 text-[11px] font-extrabold text-emerald-800 dark:text-emerald-300 whitespace-nowrap shrink-0">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-[#14205C] border border-[#B9EAA5] dark:border-[#4CC417]/40 text-[11px] font-extrabold text-[#2A7D0E] dark:text-[#6BE33A] whitespace-nowrap shrink-0">
               <GraduationCap className="w-3.5 h-3.5" />
               <span>Wordspring Verified</span>
             </span>
           </div>
 
           {/* Wordspring News Category Filter Tabs */}
-          <div className="border-b border-slate-200 dark:border-slate-800">
+          <div className="border-b border-slate-200 dark:border-[#1E2E7A]">
             <div
               role="tablist"
               aria-label="Wordspring news categories"
@@ -755,8 +751,8 @@ export const NewsView: React.FC<NewsViewProps> = ({
                     onClick={() => setActiveGozypolyCategory(category)}
                     className={`min-h-[40px] px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
                       isActive
-                        ? 'bg-emerald-900 text-white shadow-xs'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white'
+                        ? 'bg-[#0B1340] dark:bg-[#4CC417] text-white dark:text-[#0B1340] shadow-xs'
+                        : 'bg-[#EEF2FB] dark:bg-[#14205C] text-[#0B1340] dark:text-slate-200 hover:bg-[#E1E9F8] dark:hover:bg-[#1B2B78]'
                     }`}
                   >
                     {getNewsCategoryDisplayLabel(category)} ({count})
@@ -783,18 +779,18 @@ export const NewsView: React.FC<NewsViewProps> = ({
 
           {isGozypolyLoading && gozypolyNews.length === 0 ? (
             <div className="space-y-4">
-              <div className="h-36 rounded-3xl bg-slate-200/80 dark:bg-slate-800 animate-pulse" />
-              <div className="h-32 rounded-2xl bg-slate-200/70 dark:bg-slate-800/80 animate-pulse" />
+              <div className="h-36 rounded-3xl bg-slate-200/80 dark:bg-[#14205C]/70 animate-pulse" />
+              <div className="h-32 rounded-2xl bg-slate-200/70 dark:bg-[#14205C]/50 animate-pulse" />
             </div>
           ) : visibleGozypolyNews.length === 0 ? (
-            <div className="p-8 text-center rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
-              <GraduationCap className="w-10 h-10 text-emerald-700 dark:text-emerald-400 mx-auto" />
-              <h2 className="font-heading font-bold text-base text-slate-900 dark:text-slate-100">
+            <div className="p-8 text-center rounded-3xl bg-white dark:bg-[#0B1340] border border-slate-200 dark:border-[#1E2E7A] space-y-3">
+              <GraduationCap className="w-10 h-10 text-[#2A7D0E] dark:text-[#4CC417] mx-auto" />
+              <h2 className="font-heading font-bold text-base text-[#0B1340] dark:text-white">
                 {activeGozypolyCategory === 'All'
                   ? 'No Wordspring Church Admin news published yet'
                   : `No ${getNewsCategoryDisplayLabel(activeGozypolyCategory)} bulletins yet`}
               </h2>
-              <p className="text-xs text-slate-600 dark:text-slate-400 max-w-md mx-auto">
+              <p className="text-xs text-slate-600 dark:text-slate-300 max-w-md mx-auto">
                 Official church announcements, sermon schedules, cell directives, and upcoming programs uploaded by Church Admin will appear here immediately.
               </p>
               <div className="flex items-center justify-center gap-2 pt-1">
@@ -802,7 +798,7 @@ export const NewsView: React.FC<NewsViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setActiveGozypolyCategory('All')}
-                    className="px-4 py-2 rounded-xl bg-emerald-900 text-white text-xs font-bold cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-[#0B1340] dark:bg-[#4CC417] text-white dark:text-[#0B1340] text-xs font-bold cursor-pointer"
                   >
                     View All Bulletins
                   </button>
@@ -811,7 +807,7 @@ export const NewsView: React.FC<NewsViewProps> = ({
                   <button
                     type="button"
                     onClick={onRefreshGozypolyNews}
-                    className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-[#EEF2FB] dark:bg-[#14205C] hover:bg-[#E1E9F8] dark:hover:bg-[#1B2B78] text-[#0B1340] dark:text-slate-100 text-xs font-bold cursor-pointer"
                   >
                     Check Again
                   </button>
@@ -831,18 +827,18 @@ export const NewsView: React.FC<NewsViewProps> = ({
                 return (
                   <article
                     key={item.id}
-                    className={`bg-white dark:bg-slate-900 rounded-3xl border overflow-hidden shadow-2xs transition ${
+                    className={`bg-white dark:bg-[#0B1340] rounded-3xl border overflow-hidden shadow-2xs transition ${
                       item.isPinned
-                        ? 'border-amber-300 dark:border-amber-600/70 ring-1 ring-amber-200/70 dark:ring-amber-700/30'
-                        : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
+                        ? 'border-[#4CC417] ring-1 ring-[#4CC417]/35'
+                        : 'border-slate-200 dark:border-[#1E2E7A] hover:border-[#0B1340]/40 dark:hover:border-[#4CC417]/50'
                     }`}
                   >
                     <div className="p-5 sm:p-6 space-y-3">
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <div className="flex items-center gap-2 flex-wrap">
                           {item.isPinned && (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 text-[10px] font-extrabold uppercase tracking-wider">
-                              <Pin className="w-3 h-3" />
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#0B1340] text-[#6BE33A] text-[10px] font-extrabold uppercase tracking-wider">
+                              <Pin className="w-3 h-3 text-[#4CC417]" />
                               <span>Pinned Notice</span>
                             </span>
                           )}
@@ -853,12 +849,12 @@ export const NewsView: React.FC<NewsViewProps> = ({
                           >
                             {getNewsCategoryDisplayLabel(item.category)}
                           </span>
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-[10px] font-bold">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#ECFBE5] dark:bg-[#102916] text-[#2A7D0E] dark:text-[#6BE33A] text-[10px] font-bold">
                             <ShieldCheck className="w-3 h-3" />
                             <span>Church Admin</span>
                           </span>
                           {readIds.has(String(item.id)) && (
-                            <span className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-600 dark:text-slate-300">
+                            <span className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-[#14205C] text-[10px] font-bold text-slate-600 dark:text-slate-300">
                               Read
                             </span>
                           )}
@@ -874,7 +870,7 @@ export const NewsView: React.FC<NewsViewProps> = ({
                         onClick={() => openBulletin(item)}
                         className="text-left block w-full cursor-pointer group"
                       >
-                        <h3 className="font-heading font-extrabold text-base sm:text-lg text-slate-900 dark:text-slate-100 group-hover:text-emerald-800 dark:group-hover:text-emerald-400 transition-colors leading-snug">
+                        <h3 className="font-heading font-extrabold text-base sm:text-lg text-[#0B1340] dark:text-white group-hover:text-[#2A7D0E] dark:group-hover:text-[#6BE33A] transition-colors leading-snug">
                           {item.title}
                         </h3>
                       </button>
@@ -884,9 +880,9 @@ export const NewsView: React.FC<NewsViewProps> = ({
                       </p>
 
                       {optimizedVideo && (
-                        <div className="rounded-2xl overflow-hidden bg-slate-950 border border-slate-200 dark:border-slate-700">
-                          <div className="px-3 py-1.5 bg-slate-900 text-slate-200 text-[11px] font-semibold flex items-center gap-1.5">
-                            <Video className="w-3.5 h-3.5 text-emerald-400" />
+                        <div className="rounded-2xl overflow-hidden bg-[#060A24] border border-slate-200 dark:border-[#1E2E7A]">
+                          <div className="px-3 py-1.5 bg-[#0B1340] text-slate-200 text-[11px] font-semibold flex items-center gap-1.5">
+                            <Video className="w-3.5 h-3.5 text-[#4CC417]" />
                             <span>Official Church Video Attachment</span>
                           </div>
                           <video
@@ -903,7 +899,7 @@ export const NewsView: React.FC<NewsViewProps> = ({
                       <div className="flex items-center justify-between gap-3 pt-1 flex-wrap">
                         <span className="text-xs text-slate-500 dark:text-slate-400">
                           Uploaded by{' '}
-                          <strong className="text-slate-700 dark:text-slate-200">
+                          <strong className="text-[#0B1340] dark:text-slate-200">
                             {item.authorName || 'Church Administration'}
                           </strong>
                         </span>
@@ -911,10 +907,10 @@ export const NewsView: React.FC<NewsViewProps> = ({
                         <button
                           type="button"
                           onClick={() => openBulletin(item)}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold transition cursor-pointer whitespace-nowrap shrink-0"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0B1340] hover:bg-[#14205C] text-white text-xs font-bold transition cursor-pointer whitespace-nowrap shrink-0"
                         >
                           <span>Read Full Bulletin</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
+                          <ArrowRight className="w-3.5 h-3.5 text-[#4CC417]" />
                         </button>
                       </div>
                     </div>
@@ -949,10 +945,10 @@ export const NewsView: React.FC<NewsViewProps> = ({
           onClick={() => setSelectedArticle(null)}
         >
           <div
-            className="bg-white dark:bg-slate-900 w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 max-h-[90vh] flex flex-col"
+            className="bg-white dark:bg-[#0B1340] w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-[#1E2E7A] max-h-[90vh] flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+            <div className="px-5 py-4 border-b border-slate-200 dark:border-[#1E2E7A] flex items-center justify-between gap-3">
               <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 min-w-0">
                 <span
                   className={`px-2 py-0.5 rounded font-extrabold text-[10px] uppercase tracking-wider shrink-0 ${getBadgeTone(
@@ -969,7 +965,7 @@ export const NewsView: React.FC<NewsViewProps> = ({
                 type="button"
                 aria-label="Close article reader"
                 onClick={() => setSelectedArticle(null)}
-                className="min-w-[40px] min-h-[40px] rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 cursor-pointer"
+                className="min-w-[40px] min-h-[40px] rounded-xl hover:bg-slate-100 dark:hover:bg-[#14205C] flex items-center justify-center text-slate-600 dark:text-slate-300 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -977,7 +973,7 @@ export const NewsView: React.FC<NewsViewProps> = ({
 
             <div className="p-5 sm:p-6 overflow-y-auto space-y-4">
               {selectedArticle.imageUrl && (
-                <div className="aspect-16/9 rounded-2xl overflow-hidden bg-slate-900 border border-slate-200 dark:border-slate-700">
+                <div className="aspect-16/9 rounded-2xl overflow-hidden bg-[#060A24] border border-slate-200 dark:border-[#24368A]">
                   <NewsThumbnail
                     imageUrl={selectedArticle.imageUrl}
                     alt={selectedArticle.headline}
@@ -1008,11 +1004,11 @@ export const NewsView: React.FC<NewsViewProps> = ({
               <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">{selectedArticle.summary}</p>
             </div>
 
-            <div className="px-5 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 flex items-center justify-between gap-3">
+            <div className="px-5 py-4 border-t border-slate-200 dark:border-[#1E2E7A] bg-[#F4F6FB] dark:bg-[#080E30] flex items-center justify-between gap-3">
               <button
                 type="button"
                 onClick={() => setSelectedArticle(null)}
-                className="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-white dark:bg-[#14205C] border border-slate-300 dark:border-[#24368A] text-slate-700 dark:text-slate-200 text-xs font-bold hover:bg-slate-100 dark:hover:bg-[#1D2B6F] cursor-pointer"
               >
                 Close
               </button>
@@ -1020,10 +1016,10 @@ export const NewsView: React.FC<NewsViewProps> = ({
                 href={selectedArticle.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white transition ${
+                className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition ${
                   selectedArticle.action_text === 'Apply Now'
-                    ? 'bg-emerald-700 hover:bg-emerald-800'
-                    : 'bg-[#1D4ED8] hover:bg-blue-800'
+                    ? 'bg-[#4CC417] hover:bg-[#41AA13] text-[#0B1340] font-extrabold'
+                    : 'bg-[#0B1340] hover:bg-[#14205C] text-white'
                 }`}
               >
                 <span>
@@ -1048,13 +1044,13 @@ export const NewsView: React.FC<NewsViewProps> = ({
           onClick={() => setSelectedBulletin(null)}
         >
           <div
-            className="bg-white dark:bg-slate-900 w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 max-h-[90vh] flex flex-col"
+            className="bg-white dark:bg-[#0B1340] w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-[#1E2E7A] max-h-[90vh] flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+            <div className="px-5 py-4 border-b border-slate-200 dark:border-[#1E2E7A] flex items-center justify-between gap-3">
               <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 min-w-0 flex-wrap">
                 {selectedBulletin.isPinned && (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 font-extrabold text-[10px] uppercase tracking-wider shrink-0">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#ECFBE5] dark:bg-[#102B14]/70 text-[#2A7D0E] dark:text-[#6BE33A] font-extrabold text-[10px] uppercase tracking-wider shrink-0">
                     <Pin className="w-3 h-3" />
                     <span>Pinned</span>
                   </span>
@@ -1066,7 +1062,7 @@ export const NewsView: React.FC<NewsViewProps> = ({
                 >
                   {getNewsCategoryDisplayLabel(selectedBulletin.category)}
                 </span>
-                <span className="inline-flex items-center gap-1 text-emerald-800 dark:text-emerald-300 font-bold">
+                <span className="inline-flex items-center gap-1 text-[#2A7D0E] dark:text-[#6BE33A] font-bold">
                   <ShieldCheck className="w-3.5 h-3.5" />
                   <span>Church Admin</span>
                 </span>
@@ -1075,7 +1071,7 @@ export const NewsView: React.FC<NewsViewProps> = ({
                 type="button"
                 aria-label="Close bulletin reader"
                 onClick={() => setSelectedBulletin(null)}
-                className="min-w-[40px] min-h-[40px] rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 cursor-pointer"
+                className="min-w-[40px] min-h-[40px] rounded-xl hover:bg-slate-100 dark:hover:bg-[#14205C] flex items-center justify-center text-slate-600 dark:text-slate-300 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1084,7 +1080,7 @@ export const NewsView: React.FC<NewsViewProps> = ({
             <div className="p-5 sm:p-6 overflow-y-auto space-y-4">
               <h2
                 id="gozypoly-bulletin-title"
-                className="font-heading font-extrabold text-lg sm:text-xl text-slate-900 dark:text-slate-100 leading-snug"
+                className="font-heading font-extrabold text-lg sm:text-xl text-[#0B1340] dark:text-white leading-snug"
               >
                 {selectedBulletin.title}
               </h2>
@@ -1103,7 +1099,7 @@ export const NewsView: React.FC<NewsViewProps> = ({
               </div>
 
               {selectedBulletin.mediaUrl && (
-                <div className="rounded-2xl overflow-hidden bg-slate-950 border border-slate-200 dark:border-slate-700">
+                <div className="rounded-2xl overflow-hidden bg-[#060A24] border border-slate-200 dark:border-[#24368A]">
                   <video
                     src={optimizeCloudinaryVideoUrl(selectedBulletin.mediaUrl)}
                     poster={getCloudinaryVideoPosterUrl(selectedBulletin.mediaUrl)}
@@ -1120,11 +1116,11 @@ export const NewsView: React.FC<NewsViewProps> = ({
               </p>
             </div>
 
-            <div className="px-5 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 flex items-center justify-end">
+            <div className="px-5 py-4 border-t border-slate-200 dark:border-[#1E2E7A] bg-[#F4F6FB] dark:bg-[#080E30] flex items-center justify-end">
               <button
                 type="button"
                 onClick={() => setSelectedBulletin(null)}
-                className="px-5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold cursor-pointer"
+                className="px-5 py-2.5 rounded-xl bg-[#0B1340] hover:bg-[#14205C] text-white text-xs font-bold cursor-pointer"
               >
                 Done Reading
               </button>

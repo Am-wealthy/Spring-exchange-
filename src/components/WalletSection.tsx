@@ -24,6 +24,11 @@ import {
 } from '../lib/supabase';
 import { getFirebaseIdToken } from '../lib/firebase';
 import { NIGERIAN_BANKS, type NigerianBankOption } from '../utils/nigerianBanks';
+import {
+  type BackendAuthSuccessPayload,
+  isSupabaseFallbackError,
+  validateAuthFormInputs,
+} from '../utils/authValidation';
 import { StudentProfile } from '../types';
 
 interface WalletLedgerItem {
@@ -40,6 +45,7 @@ interface WalletLedgerItem {
 interface WalletSectionProps {
   profile: StudentProfile;
   onSignInGoogle?: () => void;
+  onBackendAuthenticated?: (payload: BackendAuthSuccessPayload) => Promise<void> | void;
   refreshTrigger?: number;
   onBalanceSynced?: (balanceNaira: number) => void;
 }
@@ -80,6 +86,7 @@ function formatCategoryLabel(category: string): string {
 export const WalletSection: React.FC<WalletSectionProps> = ({
   profile,
   onSignInGoogle,
+  onBackendAuthenticated,
   refreshTrigger = 0,
   onBalanceSynced,
 }) => {
@@ -110,6 +117,7 @@ export const WalletSection: React.FC<WalletSectionProps> = ({
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
   const [emailInput, setEmailInput] = useState(profile.email || '');
   const [passwordInput, setPasswordInput] = useState('');
+  const [confirmPasswordInput, setConfirmPasswordInput] = useState('');
   const [fullNameInput, setFullNameInput] = useState(profile.name || '');
   const [authError, setAuthError] = useState<string | null>(null);
   const [authNotice, setAuthNotice] = useState<string | null>(null);
@@ -239,26 +247,101 @@ export const WalletSection: React.FC<WalletSectionProps> = ({
     e.preventDefault();
     setAuthError(null);
     setAuthNotice(null);
+
+    const validation = validateAuthFormInputs({
+      mode: authMode === 'register' ? 'signup' : 'signin',
+      email: emailInput,
+      password: passwordInput,
+      confirmPassword: confirmPasswordInput,
+      fullName: fullNameInput || emailInput.split('@')[0],
+    });
+    if (!validation.valid) {
+      setAuthError(validation.error || 'Please check your credentials.');
+      return;
+    }
+
     setIsSubmittingAuth(true);
     try {
       if (authMode === 'register') {
-        const res = await signUpWithSupabasePassword(
-          emailInput,
-          passwordInput,
-          fullNameInput || emailInput.split('@')[0]
-        );
-        if (!res.session) {
-          setAuthNotice(
-            'Account created! Check your email inbox to confirm your address before signing in.'
+        try {
+          const res = await signUpWithSupabasePassword(
+            validation.trimmedEmail,
+            passwordInput,
+            validation.trimmedFullName
           );
-          setAuthMode('login');
-          setPasswordInput('');
-          return;
+          if (!res.session) {
+            setAuthNotice(
+              'Account created! Check your email inbox to confirm your address before signing in.'
+            );
+            setAuthMode('login');
+            setPasswordInput('');
+            setConfirmPasswordInput('');
+            return;
+          }
+        } catch (sbErr: unknown) {
+          if (!isSupabaseFallbackError(sbErr, 'signup')) {
+            throw sbErr;
+          }
+          const backendRes = await fetch('/api/auth/register', {
+            method: 'POST',
+            credentials: 'include',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Requested-With': 'XMLHttpRequest',
+            },
+            body: JSON.stringify({
+              email: validation.trimmedEmail,
+              password: passwordInput,
+              fullName: validation.trimmedFullName,
+            }),
+          });
+          const backendData = (await backendRes.json().catch(() => null)) as
+            | (BackendAuthSuccessPayload & { success?: boolean; error?: string })
+            | null;
+          if (!backendRes.ok || !backendData?.success || !backendData?.user) {
+            throw new Error(backendData?.error || 'Could not create account.');
+          }
+          await onBackendAuthenticated?.({
+            user: backendData.user,
+            accessToken: backendData.accessToken || '',
+            isNewRegistration: true,
+            claimedPreviewAdmin: backendData.claimedPreviewAdmin,
+          });
         }
       } else {
-        await signInWithSupabasePassword(emailInput, passwordInput);
+        try {
+          await signInWithSupabasePassword(validation.trimmedEmail, passwordInput);
+        } catch (sbErr: unknown) {
+          if (!isSupabaseFallbackError(sbErr, 'signin')) {
+            throw sbErr;
+          }
+          const backendRes = await fetch('/api/auth/login', {
+            method: 'POST',
+            credentials: 'include',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Requested-With': 'XMLHttpRequest',
+            },
+            body: JSON.stringify({
+              email: validation.trimmedEmail,
+              password: passwordInput,
+            }),
+          });
+          const backendData = (await backendRes.json().catch(() => null)) as
+            | (BackendAuthSuccessPayload & { success?: boolean; error?: string })
+            | null;
+          if (!backendRes.ok || !backendData?.success || !backendData?.user) {
+            throw new Error(backendData?.error || 'Invalid email or password.');
+          }
+          await onBackendAuthenticated?.({
+            user: backendData.user,
+            accessToken: backendData.accessToken || '',
+            isNewRegistration: false,
+          });
+        }
       }
       setPasswordInput('');
+      setConfirmPasswordInput('');
       setAuthNeeded(false);
       await loadWallet();
     } catch (err: any) {
@@ -464,17 +547,17 @@ export const WalletSection: React.FC<WalletSectionProps> = ({
   };
 
   return (
-    <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xs overflow-hidden">
-      <div className="px-5 py-4 bg-gradient-to-r from-slate-900 to-blue-950 text-white flex items-center justify-between gap-3">
+    <div className="bg-white dark:bg-[#0B1340] rounded-3xl border border-slate-200 dark:border-[#1E2E7A] shadow-2xs overflow-hidden">
+      <div className="px-5 py-4 bg-gradient-to-r from-[#0B1340] via-[#14205C] to-[#1D2B6F] border-b border-[#4CC417]/40 text-white flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">
-            <Wallet className="w-5 h-5 text-emerald-300" />
+            <Wallet className="w-5 h-5 text-[#6BE33A]" />
           </div>
           <div>
             <h2 className="font-heading font-extrabold text-base text-white">
               Spring Market Naira Wallet
             </h2>
-            <p className="text-[11px] text-blue-200">
+            <p className="text-[11px] text-white/80">
               Add funds via Squad GTCO • Protected by Supabase RLS &amp; escrow ledger
             </p>
           </div>
@@ -497,9 +580,9 @@ export const WalletSection: React.FC<WalletSectionProps> = ({
           <div className="py-6 text-center text-xs text-slate-500 dark:text-slate-400">Loading your wallet...</div>
         ) : authNeeded ? (
           <div className="space-y-4">
-            <div className="p-4 rounded-2xl bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="p-4 rounded-2xl bg-[#EEF2FB] dark:bg-[#14205C] border border-[#C6D2EC] dark:border-[#24368A] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="text-xs text-slate-700 dark:text-slate-300">
-                <strong className="text-slate-900 dark:text-slate-100 block font-extrabold mb-0.5">
+                <strong className="text-[#0B1340] dark:text-white block font-extrabold mb-0.5">
                   Sign in to access &amp; fund your Spring Market Wallet
                 </strong>
                 <span>
@@ -510,7 +593,7 @@ export const WalletSection: React.FC<WalletSectionProps> = ({
                 <button
                   type="button"
                   onClick={onSignInGoogle}
-                  className="px-4 py-2 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white font-bold text-xs inline-flex items-center gap-1.5 flex-shrink-0 cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#4CC417] hover:bg-[#5CD624] text-[#0B1340] font-extrabold text-xs inline-flex items-center gap-1.5 flex-shrink-0 cursor-pointer transition"
                 >
                   <Mail className="w-3.5 h-3.5" />
                   <span>Continue with Gmail</span>
@@ -520,20 +603,21 @@ export const WalletSection: React.FC<WalletSectionProps> = ({
 
             <form
               onSubmit={handleBackendAuth}
-              className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3"
+              className="p-4 rounded-2xl bg-slate-50 dark:bg-[#080E30] border border-slate-200 dark:border-[#1E2E7A] space-y-3"
             >
               <div className="flex items-center justify-between">
-                <span className="text-xs font-extrabold text-slate-800 dark:text-slate-100">
+                <span className="text-xs font-extrabold text-[#0B1340] dark:text-slate-100">
                   {authMode === 'login' ? 'Sign In with Email & Password' : 'Create Member Account'}
                 </span>
                 <button
                   type="button"
                   onClick={() => {
                     setAuthMode(authMode === 'login' ? 'register' : 'login');
+                    setConfirmPasswordInput('');
                     setAuthError(null);
                     setAuthNotice(null);
                   }}
-                  className="text-[11px] font-bold text-[#1D4ED8] dark:text-blue-400 hover:underline cursor-pointer"
+                  className="text-[11px] font-bold text-[#2A7D0E] dark:text-[#6BE33A] hover:underline cursor-pointer"
                 >
                   {authMode === 'login' ? 'Need an account? Register' : 'Already registered? Sign In'}
                 </button>
@@ -547,7 +631,8 @@ export const WalletSection: React.FC<WalletSectionProps> = ({
                     value={fullNameInput}
                     onChange={(e) => setFullNameInput(e.target.value)}
                     placeholder="Full Name"
-                    className="px-3 py-2 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                    aria-label="Full Name"
+                    className="px-3 py-2 text-xs bg-white dark:bg-[#14205C] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-[#24368A] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#4CC417]"
                   />
                 )}
                 <input
@@ -556,7 +641,8 @@ export const WalletSection: React.FC<WalletSectionProps> = ({
                   value={emailInput}
                   onChange={(e) => setEmailInput(e.target.value)}
                   placeholder="member@gmail.com"
-                  className="px-3 py-2 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                  aria-label="Member Email"
+                  className="px-3 py-2 text-xs bg-white dark:bg-[#14205C] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-[#24368A] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#4CC417]"
                 />
                 <input
                   type="password"
@@ -565,12 +651,25 @@ export const WalletSection: React.FC<WalletSectionProps> = ({
                   value={passwordInput}
                   onChange={(e) => setPasswordInput(e.target.value)}
                   placeholder="Password (min 6 chars)"
-                  className="px-3 py-2 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                  aria-label="Password"
+                  className="px-3 py-2 text-xs bg-white dark:bg-[#14205C] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-[#24368A] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#4CC417]"
                 />
+                {authMode === 'register' && (
+                  <input
+                    type="password"
+                    required
+                    minLength={6}
+                    value={confirmPasswordInput}
+                    onChange={(e) => setConfirmPasswordInput(e.target.value)}
+                    placeholder="Confirm password"
+                    aria-label="Confirm Password"
+                    className="px-3 py-2 text-xs bg-white dark:bg-[#14205C] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-[#24368A] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#4CC417]"
+                  />
+                )}
               </div>
 
               {authNotice && (
-                <p className="text-xs text-emerald-700 dark:text-emerald-400 font-semibold flex items-center gap-1">
+                <p className="text-xs text-[#2A7D0E] dark:text-[#6BE33A] font-semibold flex items-center gap-1">
                   <CheckCircle2 className="w-3.5 h-3.5 flex-shrink-0" />
                   <span>{authNotice}</span>
                 </p>
@@ -586,7 +685,7 @@ export const WalletSection: React.FC<WalletSectionProps> = ({
               <button
                 type="submit"
                 disabled={isSubmittingAuth}
-                className="px-4 py-2 rounded-xl bg-slate-900 dark:bg-[#1D4ED8] hover:bg-slate-800 dark:hover:bg-blue-700 text-white text-xs font-bold transition cursor-pointer disabled:opacity-60"
+                className="px-4 py-2 rounded-xl bg-[#0B1340] hover:bg-[#14205C] dark:bg-[#4CC417] dark:hover:bg-[#5CD624] text-white dark:text-[#0B1340] text-xs font-bold transition cursor-pointer disabled:opacity-60"
               >
                 {isSubmittingAuth
                   ? 'Authenticating...'
@@ -600,24 +699,24 @@ export const WalletSection: React.FC<WalletSectionProps> = ({
           <>
             {/* Balance Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/70">
-                <span className="text-[11px] font-bold text-emerald-800 dark:text-emerald-300 uppercase tracking-wider block">
+              <div className="p-4 rounded-2xl bg-[#ECFBE5] dark:bg-[#102B14]/70 border border-[#B9EAA5] dark:border-[#2A7D0E]/60">
+                <span className="text-[11px] font-bold text-[#2A7D0E] dark:text-[#6BE33A] uppercase tracking-wider block">
                   Available Balance
                 </span>
-                <span className="font-heading font-black text-2xl sm:text-3xl text-slate-900 dark:text-white block mt-1 tabular-nums">
+                <span className="font-heading font-black text-2xl sm:text-3xl text-[#0B1340] dark:text-white block mt-1 tabular-nums">
                   ₦{balanceNaira.toLocaleString('en-NG')}
                 </span>
-                <span className="text-[11px] text-emerald-700 dark:text-emerald-400 mt-0.5 block">
+                <span className="text-[11px] text-[#2A7D0E] dark:text-[#6BE33A] mt-0.5 block">
                   Ready for products, Flash Drops, services &amp; ads
                 </span>
               </div>
 
-              <div className="p-4 rounded-2xl bg-blue-50/70 dark:bg-blue-950/35 border border-blue-200 dark:border-blue-800/70">
-                <span className="text-[11px] font-bold text-[#1D4ED8] dark:text-blue-400 uppercase tracking-wider flex items-center gap-1">
+              <div className="p-4 rounded-2xl bg-[#EEF2FB] dark:bg-[#14205C] border border-[#C6D2EC] dark:border-[#24368A]">
+                <span className="text-[11px] font-bold text-[#0B1340] dark:text-[#6BE33A] uppercase tracking-wider flex items-center gap-1">
                   <Lock className="w-3 h-3" />
                   <span>Held in Escrow</span>
                 </span>
-                <span className="font-heading font-black text-2xl sm:text-3xl text-slate-900 dark:text-white block mt-1 tabular-nums">
+                <span className="font-heading font-black text-2xl sm:text-3xl text-[#0B1340] dark:text-white block mt-1 tabular-nums">
                   ₦{escrowBalanceNaira.toLocaleString('en-NG')}
                 </span>
                 <span className="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5 block">
@@ -629,12 +728,12 @@ export const WalletSection: React.FC<WalletSectionProps> = ({
             {/* Add Money Form */}
             <form
               onSubmit={handleFundWallet}
-              className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3"
+              className="p-4 rounded-2xl bg-slate-50 dark:bg-[#080E30] border border-slate-200 dark:border-[#1E2E7A] space-y-3"
             >
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <label
                   htmlFor="wallet-fund-amount"
-                  className="text-xs font-extrabold text-slate-800 dark:text-slate-100 uppercase tracking-wider"
+                  className="text-xs font-extrabold text-[#0B1340] dark:text-slate-100 uppercase tracking-wider"
                 >
                   Add Money to Wallet (₦)
                 </label>
@@ -646,8 +745,8 @@ export const WalletSection: React.FC<WalletSectionProps> = ({
                       onClick={() => setAmountInput(String(amt))}
                       className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
                         Number(amountInput) === amt
-                          ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]'
-                          : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700 hover:border-blue-400'
+                          ? 'bg-[#0B1340] dark:bg-[#4CC417] text-white dark:text-[#0B1340] border-[#0B1340] dark:border-[#4CC417]'
+                          : 'bg-white dark:bg-[#14205C] text-slate-700 dark:text-slate-200 border-slate-300 dark:border-[#24368A] hover:border-[#4CC417]'
                       }`}
                     >
                       +₦{amt.toLocaleString()}
@@ -670,13 +769,13 @@ export const WalletSection: React.FC<WalletSectionProps> = ({
                     value={amountInput}
                     onChange={(e) => setAmountInput(e.target.value)}
                     placeholder="Enter amount (min 100)"
-                    className="w-full pl-8 pr-3.5 py-2.5 text-sm font-bold bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                    className="w-full pl-8 pr-3.5 py-2.5 text-sm font-bold bg-white dark:bg-[#14205C] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-[#24368A] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#4CC417]"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={isFunding}
-                  className="px-5 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 shadow-sm transition cursor-pointer disabled:opacity-60"
+                  className="px-5 py-2.5 rounded-xl bg-[#4CC417] hover:bg-[#5CD624] text-[#0B1340] font-extrabold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 shadow-sm transition cursor-pointer disabled:opacity-60"
                 >
                   <PlusCircle className="w-4 h-4" />
                   <span>{isFunding ? 'Initializing Squad...' : 'Add Money via Squad'}</span>
@@ -691,22 +790,22 @@ export const WalletSection: React.FC<WalletSectionProps> = ({
               )}
 
               {checkoutData && (
-                <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 space-y-2">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-900 dark:text-emerald-200">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
+                <div className="p-3 rounded-xl bg-[#ECFBE5] dark:bg-[#102B14]/70 border border-[#B9EAA5] dark:border-[#2A7D0E]/60 space-y-2">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-[#0B1340] dark:text-[#6BE33A]">
+                    <CheckCircle2 className="w-4 h-4 text-[#2A7D0E] dark:text-[#6BE33A] flex-shrink-0" />
                     <span>
                       Squad Checkout Ready for ₦{checkoutData.amountNaira.toLocaleString()} (Ref:{' '}
                       {checkoutData.transactionRef})
                     </span>
                   </div>
-                  <p className="text-[11px] text-emerald-800 dark:text-emerald-300">
+                  <p className="text-[11px] text-[#2A7D0E] dark:text-slate-200">
                     Your wallet is credited automatically once Squad confirms payment via webhook.
                   </p>
                   <a
                     href={checkoutData.checkoutUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#4CC417] hover:bg-[#5CD624] text-[#0B1340] text-xs font-extrabold transition"
                   >
                     <span>Complete Payment on Squad</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -718,12 +817,12 @@ export const WalletSection: React.FC<WalletSectionProps> = ({
             {/* Vendor Withdraw to Nigerian Bank Account */}
             <form
               onSubmit={handleBankWithdraw}
-              className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3"
+              className="p-4 rounded-2xl bg-slate-50 dark:bg-[#080E30] border border-slate-200 dark:border-[#1E2E7A] space-y-3"
             >
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <div className="flex items-center gap-2">
-                  <Landmark className="w-4 h-4 text-[#1D4ED8] dark:text-blue-400" />
-                  <h3 className="text-xs font-extrabold text-slate-800 dark:text-slate-100 uppercase tracking-wider">
+                  <Landmark className="w-4 h-4 text-[#0B1340] dark:text-[#6BE33A]" />
+                  <h3 className="text-xs font-extrabold text-[#0B1340] dark:text-slate-100 uppercase tracking-wider">
                     Withdraw Earnings to Bank (₦)
                   </h3>
                 </div>
@@ -747,7 +846,7 @@ export const WalletSection: React.FC<WalletSectionProps> = ({
                       setWithdrawBankCode(e.target.value);
                       setVerifiedAccountName('');
                     }}
-                    className="w-full px-3 py-2 text-xs font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                    className="w-full px-3 py-2 text-xs font-semibold bg-white dark:bg-[#14205C] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-[#24368A] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#4CC417]"
                   >
                     {bankOptions.map((bank) => (
                       <option key={bank.code} value={bank.code}>
@@ -776,13 +875,13 @@ export const WalletSection: React.FC<WalletSectionProps> = ({
                         setVerifiedAccountName('');
                       }}
                       placeholder="0123456789"
-                      className="flex-1 min-w-0 px-3 py-2 text-xs font-mono font-bold bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                      className="flex-1 min-w-0 px-3 py-2 text-xs font-mono font-bold bg-white dark:bg-[#14205C] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-[#24368A] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#4CC417]"
                     />
                     <button
                       type="button"
                       onClick={() => void handleResolveBankAccount()}
                       disabled={isResolvingAccount || withdrawAccountNumber.length !== 10}
-                      className="px-3 py-2 rounded-xl bg-slate-900 dark:bg-slate-700 hover:bg-slate-800 dark:hover:bg-slate-600 text-white text-[11px] font-bold transition cursor-pointer disabled:opacity-50 flex-shrink-0"
+                      className="px-3 py-2 rounded-xl bg-[#0B1340] dark:bg-[#1D2B6F] hover:bg-[#14205C] dark:hover:bg-[#24368A] text-white text-[11px] font-bold transition cursor-pointer disabled:opacity-50 flex-shrink-0"
                     >
                       {isResolvingAccount ? 'Checking...' : 'Verify'}
                     </button>
@@ -791,8 +890,8 @@ export const WalletSection: React.FC<WalletSectionProps> = ({
               </div>
 
               {verifiedAccountName && (
-                <div className="px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs font-bold text-emerald-900 dark:text-emerald-200 flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
+                <div className="px-3 py-2 rounded-xl bg-[#ECFBE5] dark:bg-[#102B14]/70 border border-[#B9EAA5] dark:border-[#2A7D0E]/60 text-xs font-bold text-[#0B1340] dark:text-[#6BE33A] flex items-center gap-1.5">
+                  <ShieldCheck className="w-4 h-4 text-[#2A7D0E] dark:text-[#6BE33A] flex-shrink-0" />
                   <span>Verified Holder: {verifiedAccountName}</span>
                 </div>
               )}
@@ -811,13 +910,13 @@ export const WalletSection: React.FC<WalletSectionProps> = ({
                     value={withdrawAmountInput}
                     onChange={(e) => setWithdrawAmountInput(e.target.value)}
                     placeholder="Withdrawal amount (min 500)"
-                    className="w-full pl-8 pr-3.5 py-2.5 text-sm font-bold bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                    className="w-full pl-8 pr-3.5 py-2.5 text-sm font-bold bg-white dark:bg-[#14205C] text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-[#24368A] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#4CC417]"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={isWithdrawing || !verifiedAccountName}
-                  className="px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-[#1D4ED8] hover:bg-slate-800 dark:hover:bg-blue-700 text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 shadow-sm transition cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2.5 rounded-xl bg-[#0B1340] hover:bg-[#14205C] dark:bg-[#4CC417] dark:hover:bg-[#5CD624] text-white dark:text-[#0B1340] font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 shadow-sm transition cursor-pointer disabled:opacity-50"
                 >
                   <Landmark className="w-4 h-4" />
                   <span>{isWithdrawing ? 'Transferring...' : 'Withdraw to Bank'}</span>
@@ -832,8 +931,8 @@ export const WalletSection: React.FC<WalletSectionProps> = ({
               )}
 
               {withdrawSuccess && (
-                <div className="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs text-emerald-800 dark:text-emerald-200 font-semibold flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
+                <div className="p-2.5 rounded-xl bg-[#ECFBE5] dark:bg-[#102B14]/70 border border-[#B9EAA5] dark:border-[#2A7D0E]/60 text-xs text-[#2A7D0E] dark:text-[#6BE33A] font-semibold flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#2A7D0E] dark:text-[#6BE33A] flex-shrink-0" />
                   <span>{withdrawSuccess}</span>
                 </div>
               )}
@@ -841,26 +940,26 @@ export const WalletSection: React.FC<WalletSectionProps> = ({
 
             {/* Immutable Transaction Ledger */}
             <div>
-              <h3 className="text-xs font-extrabold text-slate-800 dark:text-slate-200 uppercase tracking-wider mb-2.5">
+              <h3 className="text-xs font-extrabold text-[#0B1340] dark:text-slate-200 uppercase tracking-wider mb-2.5">
                 Wallet Transaction History ({transactions.length})
               </h3>
               {transactions.length === 0 ? (
-                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 text-center">
+                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#080E30] border border-slate-200 dark:border-[#1E2E7A] text-xs text-slate-500 dark:text-slate-400 text-center">
                   No wallet transactions yet. Add money above to get started.
                 </div>
               ) : (
-                <div className="divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
+                <div className="divide-y divide-slate-100 dark:divide-[#1E2E7A] border border-slate-200 dark:border-[#1E2E7A] rounded-2xl overflow-hidden">
                   {transactions.slice(0, 15).map((tx) => {
                     const isCredit = tx.type === 'credit';
                     return (
                       <div
                         key={tx.id}
-                        className="px-3.5 py-2.5 bg-white dark:bg-slate-900 flex items-center justify-between gap-3 text-xs"
+                        className="px-3.5 py-2.5 bg-white dark:bg-[#0B1340] flex items-center justify-between gap-3 text-xs"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
                           <div
                             className={`w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 ${
-                              isCredit ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400' : 'bg-red-50 dark:bg-red-950/50 text-[#DC2626] dark:text-red-400'
+                              isCredit ? 'bg-[#ECFBE5] dark:bg-[#102B14]/70 text-[#2A7D0E] dark:text-[#6BE33A]' : 'bg-red-50 dark:bg-red-950/50 text-[#DC2626] dark:text-red-400'
                             }`}
                           >
                             {isCredit ? (
@@ -880,7 +979,7 @@ export const WalletSection: React.FC<WalletSectionProps> = ({
                         <div className="text-right flex-shrink-0">
                           <span
                             className={`font-extrabold block tabular-nums ${
-                              isCredit ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-900 dark:text-slate-100'
+                              isCredit ? 'text-[#2A7D0E] dark:text-[#6BE33A]' : 'text-slate-900 dark:text-slate-100'
                             }`}
                           >
                             {isCredit ? '+' : '-'}₦{tx.amountNaira.toLocaleString('en-NG')}
@@ -888,9 +987,9 @@ export const WalletSection: React.FC<WalletSectionProps> = ({
                           <span
                             className={`text-[10px] font-bold uppercase ${
                               tx.status === 'success'
-                                ? 'text-emerald-600 dark:text-emerald-400'
+                                ? 'text-[#2A7D0E] dark:text-[#6BE33A]'
                                 : tx.status === 'pending'
-                                ? 'text-amber-600 dark:text-amber-400'
+                                ? 'text-[#0B1340] dark:text-slate-300'
                                 : 'text-red-600 dark:text-red-400'
                             }`}
                           >

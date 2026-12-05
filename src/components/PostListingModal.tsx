@@ -342,18 +342,18 @@ export const PostListingModal: React.FC<PostListingModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
-      <div className="relative bg-white dark:bg-slate-900 rounded-3xl shadow-2xl max-w-2xl w-full overflow-hidden border border-slate-100 dark:border-slate-800 max-h-[92vh] flex flex-col">
+      <div className="relative bg-white dark:bg-[#0B1340] rounded-3xl shadow-2xl max-w-2xl w-full overflow-hidden border border-slate-100 dark:border-[#1E2E7A] max-h-[92vh] flex flex-col">
         {/* Modal Header */}
-        <div className="bg-[#1D4ED8] text-white px-5 sm:px-6 py-4 flex items-center justify-between flex-shrink-0">
+        <div className="bg-gradient-to-r from-[#0B1340] via-[#14205C] to-[#1D2B6F] border-b-2 border-[#4CC417] text-white px-5 sm:px-6 py-4 flex items-center justify-between flex-shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center font-bold">
-              <Sparkles className="w-4 h-4 text-white" />
+            <div className="w-8 h-8 rounded-lg bg-[#4CC417]/20 border border-[#4CC417]/50 flex items-center justify-center font-bold">
+              <Sparkles className="w-4 h-4 text-[#4CC417]" />
             </div>
             <div>
               <h2 className="font-heading font-extrabold text-lg sm:text-xl text-white">
                 Post a Product or Service
               </h2>
-              <p className="text-xs text-blue-100">
+              <p className="text-xs text-white/80">
                 Reach Wordspring Church members &amp; families instantly
               </p>
             </div>
@@ -370,7 +370,7 @@ export const PostListingModal: React.FC<PostListingModalProps> = ({
         {/* Modal Form Body */}
         <form onSubmit={handleSubmit} className="overflow-y-auto p-5 sm:p-6 space-y-5 flex-1">
           {/* Goods vs Skill Toggle */}
-          <div className="bg-slate-50 dark:bg-slate-800/70 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700">
+          <div className="bg-[#EEF2FB]/70 dark:bg-[#080E30] p-3.5 rounded-2xl border border-[#C6D2EC] dark:border-[#1E2E7A]">
             <span className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
               What are you posting? *
             </span>
@@ -380,8 +380,8 @@ export const PostListingModal: React.FC<PostListingModalProps> = ({
                 onClick={() => setListingType('product')}
                 className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border-2 transition cursor-pointer ${
                   listingType === 'product'
-                    ? 'border-[#1D4ED8] bg-blue-50 dark:bg-blue-950/60 text-[#1D4ED8] dark:text-blue-400'
-                    : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600'
+                    ? 'border-[#4CC417] bg-[#ECFBE5] dark:bg-[#102B14]/70 text-[#2A7D0E] dark:text-[#6BE33A]'
+                    : 'border-slate-200 dark:border-[#24368A] bg-white dark:bg-[#14205C] text-slate-600 dark:text-slate-300 hover:border-[#0B1340]/40 dark:hover:border-[#4CC417]/50'
                 }`}
               >
                 🛍️ Goods / Product (To Order)
@@ -391,8 +391,8 @@ export const PostListingModal: React.FC<PostListingModalProps> = ({
                 onClick={() => setListingType('skill')}
                 className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border-2 transition cursor-pointer ${
                   listingType === 'skill'
-                    ? 'border-[#1D4ED8] bg-blue-50 dark:bg-blue-950/60 text-[#1D4ED8] dark:text-blue-400'
-                    : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600'
+                    ? 'border-[#4CC417] bg-[#ECFBE5] dark:bg-[#102B14]/70 text-[#2A7D0E] dark:text-[#6BE33A]'
+                    : 'border-slate-200 dark:border-[#24368A] bg-white dark:bg-[#14205C] text-slate-600 dark:text-slate-300 hover:border-[#0B1340]/40 dark:hover:border-[#4CC417]/50'
                 }`}
               >
                 ✂️ Service / Skill (To Book)
@@ -411,8 +411,8 @@ export const PostListingModal: React.FC<PostListingModalProps> = ({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g., Hot Puff-Puff & Zobo or Tailoring & Alterations"
-                className={`w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 border rounded-xl focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] ${
-                  errors.title ? 'border-red-500' : 'border-slate-300 dark:border-slate-700'
+                className={`w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-[#14205C] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 border rounded-xl focus:bg-white dark:focus:bg-[#14205C] focus:outline-none focus:ring-2 focus:ring-[#4CC417] ${
+                  errors.title ? 'border-red-500' : 'border-slate-300 dark:border-[#24368A]'
                 }`}
               />
               {errors.title && (
@@ -427,7 +427,7 @@ export const PostListingModal: React.FC<PostListingModalProps> = ({
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as Exclude<CampusCategory, 'All'>)}
-                className="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] font-medium"
+                className="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-[#14205C] border border-slate-300 dark:border-[#24368A] text-slate-900 dark:text-slate-100 rounded-xl focus:bg-white dark:focus:bg-[#14205C] focus:outline-none focus:ring-2 focus:ring-[#4CC417] font-medium"
               >
                 {CATEGORIES.map((c) => (
                   <option key={c} value={c}>
@@ -453,8 +453,8 @@ export const PostListingModal: React.FC<PostListingModalProps> = ({
                   value={price}
                   onChange={(e) => setPrice(e.target.value)}
                   placeholder="e.g., 1500"
-                  className={`w-full pl-8 pr-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 border rounded-xl focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] font-bold ${
-                    errors.price ? 'border-red-500' : 'border-slate-300 dark:border-slate-700'
+                  className={`w-full pl-8 pr-3.5 py-2.5 text-sm bg-slate-50 dark:bg-[#14205C] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 border rounded-xl focus:bg-white dark:focus:bg-[#14205C] focus:outline-none focus:ring-2 focus:ring-[#4CC417] font-bold ${
+                    errors.price ? 'border-red-500' : 'border-slate-300 dark:border-[#24368A]'
                   }`}
                 />
               </div>
@@ -469,15 +469,15 @@ export const PostListingModal: React.FC<PostListingModalProps> = ({
               </label>
               <div className="relative">
                 <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
-                  <Phone className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  <Phone className="w-4 h-4 text-[#2A7D0E] dark:text-[#6BE33A]" />
                 </span>
                 <input
                   type="tel"
                   value={whatsappNumber}
                   onChange={(e) => setWhatsappNumber(e.target.value)}
                   placeholder="08123456789"
-                  className={`w-full pl-10 pr-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 border rounded-xl focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] ${
-                    errors.whatsappNumber ? 'border-red-500' : 'border-slate-300 dark:border-slate-700'
+                  className={`w-full pl-10 pr-3.5 py-2.5 text-sm bg-slate-50 dark:bg-[#14205C] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 border rounded-xl focus:bg-white dark:focus:bg-[#14205C] focus:outline-none focus:ring-2 focus:ring-[#4CC417] ${
+                    errors.whatsappNumber ? 'border-red-500' : 'border-slate-300 dark:border-[#24368A]'
                   }`}
                 />
               </div>
@@ -498,8 +498,8 @@ export const PostListingModal: React.FC<PostListingModalProps> = ({
                 value={sellerName}
                 onChange={(e) => setSellerName(e.target.value)}
                 placeholder="e.g., Chidinma"
-                className={`w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 border rounded-xl focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] ${
-                  errors.sellerName ? 'border-red-500' : 'border-slate-300 dark:border-slate-700'
+                className={`w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-[#14205C] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 border rounded-xl focus:bg-white dark:focus:bg-[#14205C] focus:outline-none focus:ring-2 focus:ring-[#4CC417] ${
+                  errors.sellerName ? 'border-red-500' : 'border-slate-300 dark:border-[#24368A]'
                 }`}
               />
               {errors.sellerName && (
@@ -514,7 +514,7 @@ export const PostListingModal: React.FC<PostListingModalProps> = ({
               <select
                 value={department}
                 onChange={(e) => setDepartment(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                className="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-[#14205C] border border-slate-300 dark:border-[#24368A] text-slate-900 dark:text-slate-100 rounded-xl focus:bg-white dark:focus:bg-[#14205C] focus:outline-none focus:ring-2 focus:ring-[#4CC417]"
               >
                 {WORDSPRING_DEPARTMENTS.map((dept) => (
                   <option key={dept} value={dept}>
@@ -531,7 +531,7 @@ export const PostListingModal: React.FC<PostListingModalProps> = ({
               <select
                 value={level}
                 onChange={(e) => setLevel(e.target.value as StudentLevel)}
-                className="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] font-bold"
+                className="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-[#14205C] border border-slate-300 dark:border-[#24368A] text-slate-900 dark:text-slate-100 rounded-xl focus:bg-white dark:focus:bg-[#14205C] focus:outline-none focus:ring-2 focus:ring-[#4CC417] font-bold"
               >
                 <option value="ND1">{getLevelDisplayLabel('ND1')}</option>
                 <option value="ND2">{getLevelDisplayLabel('ND2')}</option>
@@ -550,7 +550,7 @@ export const PostListingModal: React.FC<PostListingModalProps> = ({
               <select
                 value={zone}
                 onChange={(e) => setZone(e.target.value as Exclude<CampusZone, 'All Zones'>)}
-                className="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                className="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-[#14205C] border border-slate-300 dark:border-[#24368A] text-slate-900 dark:text-slate-100 rounded-xl focus:bg-white dark:focus:bg-[#14205C] focus:outline-none focus:ring-2 focus:ring-[#4CC417]"
               >
                 <option value="School Hostel">{getZoneDisplayLabel('School Hostel')}</option>
                 <option value="Main Gate">{getZoneDisplayLabel('Main Gate')}</option>
@@ -567,8 +567,8 @@ export const PostListingModal: React.FC<PostListingModalProps> = ({
                 value={locationDetails}
                 onChange={(e) => setLocationDetails(e.target.value)}
                 placeholder="e.g., Wordspring Welcome Desk or Grace Estate"
-                className={`w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 border rounded-xl focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] ${
-                  errors.locationDetails ? 'border-red-500' : 'border-slate-300 dark:border-slate-700'
+                className={`w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-[#14205C] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 border rounded-xl focus:bg-white dark:focus:bg-[#14205C] focus:outline-none focus:ring-2 focus:ring-[#4CC417] ${
+                  errors.locationDetails ? 'border-red-500' : 'border-slate-300 dark:border-[#24368A]'
                 }`}
               />
               {errors.locationDetails && (
@@ -580,7 +580,7 @@ export const PostListingModal: React.FC<PostListingModalProps> = ({
           </div>
 
           {/* Live Availability Status Switch (Free Now vs Currently in Service) */}
-          <div className="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl border border-slate-200 dark:border-slate-700">
+          <div className="bg-[#EEF2FB]/70 dark:bg-[#080E30] p-4 rounded-2xl border border-[#C6D2EC] dark:border-[#1E2E7A]">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <div>
                 <span className="block text-xs font-bold text-slate-800 dark:text-slate-100 uppercase tracking-wider">
@@ -592,17 +592,17 @@ export const PostListingModal: React.FC<PostListingModalProps> = ({
               </div>
 
               {/* Status Toggle Switch */}
-              <div className="inline-flex rounded-xl bg-slate-200 dark:bg-slate-900 p-1">
+              <div className="inline-flex rounded-xl bg-slate-200 dark:bg-[#060A24] p-1 border border-slate-300/60 dark:border-[#1E2E7A]">
                 <button
                   type="button"
                   onClick={() => setAvailability('Free Now')}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer ${
                     availability === 'Free Now'
-                      ? 'bg-emerald-600 text-white shadow-xs'
+                      ? 'bg-[#4CC417] text-[#0B1340] shadow-xs'
                       : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
-                  <span className="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                  <span className={`w-2 h-2 rounded-full animate-pulse ${availability === 'Free Now' ? 'bg-[#0B1340]' : 'bg-[#4CC417]'}`}></span>
                   <span>Free Now</span>
                 </button>
 
@@ -621,7 +621,7 @@ export const PostListingModal: React.FC<PostListingModalProps> = ({
               </div>
             </div>
 
-            <div className="mt-3 pt-3 border-t border-slate-200/80 dark:border-slate-700 flex items-center justify-between">
+            <div className="mt-3 pt-3 border-t border-[#C6D2EC]/80 dark:border-[#1E2E7A] flex items-center justify-between">
               <label
                 htmlFor="delivery-checkbox"
                 className="text-xs text-slate-700 dark:text-slate-300 font-semibold cursor-pointer"
@@ -633,22 +633,22 @@ export const PostListingModal: React.FC<PostListingModalProps> = ({
                 type="checkbox"
                 checked={deliveryAvailable}
                 onChange={(e) => setDeliveryAvailable(e.target.checked)}
-                className="w-4 h-4 text-[#1D4ED8] rounded focus:ring-[#1D4ED8] cursor-pointer"
+                className="w-4 h-4 accent-[#4CC417] rounded focus:ring-[#4CC417] cursor-pointer"
               />
             </div>
           </div>
 
           {/* Magic AI Bio Helper Box */}
-          <div className="bg-gradient-to-br from-blue-50/70 to-indigo-50/50 dark:from-blue-950/40 dark:to-indigo-950/30 p-4 rounded-2xl border border-blue-200 dark:border-blue-800/70">
+          <div className="bg-[#EEF2FB] dark:bg-[#080E30] p-4 rounded-2xl border border-[#C6D2EC] dark:border-[#1E2E7A]">
             <div className="flex items-center justify-between gap-2 mb-2">
               <div className="flex items-center gap-1.5">
-                <div className="w-6 h-6 rounded-md bg-[#1D4ED8] flex items-center justify-center text-white">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                <div className="w-6 h-6 rounded-md bg-[#0B1340] dark:bg-[#14205C] flex items-center justify-center text-white">
+                  <Sparkles className="w-3.5 h-3.5 text-[#4CC417]" />
                 </div>
-                <span className="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100">
+                <span className="font-bold text-xs sm:text-sm text-[#0B1340] dark:text-white">
                   Magic AI Bio Helper
                 </span>
-                <span className="text-[10px] font-bold bg-blue-100 dark:bg-blue-900/70 text-[#1D4ED8] dark:text-blue-300 px-2 py-0.5 rounded-full uppercase">
+                <span className="text-[10px] font-bold bg-[#ECFBE5] dark:bg-[#102B14]/70 border border-[#B9EAA5] dark:border-[#2A7D0E]/60 text-[#2A7D0E] dark:text-[#6BE33A] px-2 py-0.5 rounded-full uppercase">
                   Gemini Powered
                 </span>
               </div>
@@ -657,7 +657,7 @@ export const PostListingModal: React.FC<PostListingModalProps> = ({
                 type="button"
                 onClick={handleMagicAiBio}
                 disabled={isGeneratingBio}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 disabled:bg-blue-400 text-white font-bold text-xs shadow-xs transition active:scale-95 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#0B1340] hover:bg-[#14205C] dark:bg-[#4CC417] dark:hover:bg-[#5CD624] disabled:opacity-60 text-white dark:text-[#0B1340] font-extrabold text-xs shadow-xs transition active:scale-95 cursor-pointer"
               >
                 {isGeneratingBio ? (
                   <>
@@ -666,7 +666,7 @@ export const PostListingModal: React.FC<PostListingModalProps> = ({
                   </>
                 ) : (
                   <>
-                    <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                    <Sparkles className="w-3.5 h-3.5 text-[#4CC417] dark:text-[#0B1340]" />
                     <span>Expand with AI</span>
                   </>
                 )}
@@ -682,14 +682,14 @@ export const PostListingModal: React.FC<PostListingModalProps> = ({
               value={roughNote}
               onChange={(e) => setRoughNote(e.target.value)}
               placeholder="e.g., I do neat knotless braids and ghana weaving with free wash"
-              className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 border border-blue-200 dark:border-blue-800/70 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
+              className="w-full px-3 py-2 text-xs bg-white dark:bg-[#14205C] border border-[#C6D2EC] dark:border-[#24368A] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#4CC417] text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
             />
             {errors.roughNote && (
               <p className="text-xs text-red-600 dark:text-red-400 mt-1 font-medium">{errors.roughNote}</p>
             )}
 
             {aiSuccessMessage && (
-              <p className="text-xs text-emerald-700 dark:text-emerald-400 font-bold mt-2 flex items-center gap-1">
+              <p className="text-xs text-[#2A7D0E] dark:text-[#6BE33A] font-bold mt-2 flex items-center gap-1">
                 <Check className="w-3.5 h-3.5" />
                 {aiSuccessMessage}
               </p>
@@ -705,7 +705,7 @@ export const PostListingModal: React.FC<PostListingModalProps> = ({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Detailed description of your skill, delivery terms, and booking notes..."
-                className="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
+                className="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-white dark:bg-[#14205C] border border-slate-300 dark:border-[#24368A] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#4CC417] text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
               />
             </div>
           </div>
@@ -714,7 +714,7 @@ export const PostListingModal: React.FC<PostListingModalProps> = ({
           <div>
             <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5 flex items-center justify-between">
               <span className="flex items-center gap-1.5">
-                <Camera className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-blue-400" />
+                <Camera className="w-3.5 h-3.5 text-[#0B1340] dark:text-[#6BE33A]" />
                 <span>Choose Photo from Your Phone *</span>
               </span>
               <span className="text-[11px] font-normal text-slate-500 dark:text-slate-400">Gallery or camera</span>
@@ -737,10 +737,10 @@ export const PostListingModal: React.FC<PostListingModalProps> = ({
                 className={`w-full border-2 border-dashed rounded-2xl p-6 text-center cursor-pointer transition flex flex-col items-center justify-center group ${
                   errors.image
                     ? 'border-red-400 bg-red-50/40 dark:bg-red-950/30'
-                    : 'border-blue-300 dark:border-blue-700/70 hover:border-[#1D4ED8] bg-blue-50/40 dark:bg-blue-950/30 hover:bg-blue-50/70 dark:hover:bg-blue-950/50'
+                    : 'border-[#C6D2EC] dark:border-[#24368A] hover:border-[#4CC417] bg-[#EEF2FB]/50 dark:bg-[#080E30] hover:bg-[#ECFBE5]/60 dark:hover:bg-[#14205C]'
                 }`}
               >
-                <div className="w-12 h-12 rounded-full bg-white dark:bg-slate-800 text-[#1D4ED8] dark:text-blue-400 shadow-sm flex items-center justify-center mb-2 group-hover:scale-105 transition-transform">
+                <div className="w-12 h-12 rounded-full bg-white dark:bg-[#14205C] text-[#0B1340] dark:text-[#6BE33A] shadow-sm flex items-center justify-center mb-2 group-hover:scale-105 transition-transform">
                   {isReadingImage ? (
                     <Loader2 className="w-6 h-6 animate-spin" />
                   ) : (
@@ -755,8 +755,8 @@ export const PostListingModal: React.FC<PostListingModalProps> = ({
                 </span>
               </button>
             ) : (
-              <div className="rounded-2xl border border-blue-200 dark:border-blue-800/70 bg-slate-50 dark:bg-slate-800 overflow-hidden">
-                <div className="relative aspect-[16/10] bg-slate-900">
+              <div className="rounded-2xl border border-[#C6D2EC] dark:border-[#24368A] bg-slate-50 dark:bg-[#080E30] overflow-hidden">
+                <div className="relative aspect-[16/10] bg-[#060A24]">
                   <img
                     src={localPreviewUrl || uploadedImageDataUrl}
                     alt="Selected phone photo"
@@ -766,13 +766,13 @@ export const PostListingModal: React.FC<PostListingModalProps> = ({
                     className="w-full h-full object-cover"
                   />
                   {isReadingImage && (
-                    <div className="absolute inset-0 bg-slate-900/45 flex items-center justify-center gap-2 text-white text-xs font-bold">
+                    <div className="absolute inset-0 bg-[#060A24]/60 flex items-center justify-center gap-2 text-white text-xs font-bold">
                       <Loader2 className="w-4 h-4 animate-spin" />
                       <span>Uploading photo...</span>
                     </div>
                   )}
                 </div>
-                <div className="px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-700">
+                <div className="px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs bg-white dark:bg-[#0B1340] border-t border-slate-200 dark:border-[#1E2E7A]">
                   <span className="truncate font-semibold text-slate-700 dark:text-slate-200">
                     {uploadedFileName || 'Phone photo selected'}
                   </span>
@@ -781,7 +781,7 @@ export const PostListingModal: React.FC<PostListingModalProps> = ({
                       type="button"
                       disabled={isReadingImage}
                       onClick={() => fileInputRef.current?.click()}
-                      className="px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/70 disabled:opacity-50 text-[#1D4ED8] dark:text-blue-400 font-bold cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg bg-[#EEF2FB] dark:bg-[#14205C] hover:bg-[#DDE6F7] dark:hover:bg-[#1D2B6F] disabled:opacity-50 text-[#0B1340] dark:text-[#6BE33A] font-bold cursor-pointer"
                     >
                       Change Photo
                     </button>
@@ -819,11 +819,11 @@ export const PostListingModal: React.FC<PostListingModalProps> = ({
         </form>
 
         {/* Modal Footer */}
-        <div className="p-4 sm:p-5 bg-slate-50 dark:bg-slate-950/60 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-3 flex-shrink-0">
+        <div className="p-4 sm:p-5 bg-[#EEF2FB]/60 dark:bg-[#080E30] border-t border-slate-200 dark:border-[#1E2E7A] flex items-center justify-end gap-3 flex-shrink-0">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-xs sm:text-sm transition cursor-pointer"
+            className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-[#24368A] hover:bg-slate-100 dark:hover:bg-[#14205C] text-[#0B1340] dark:text-slate-200 font-bold text-xs sm:text-sm transition cursor-pointer"
           >
             Cancel
           </button>
@@ -831,7 +831,7 @@ export const PostListingModal: React.FC<PostListingModalProps> = ({
             type="button"
             disabled={isPublishing || isReadingImage}
             onClick={handleSubmit}
-            className="px-6 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 disabled:opacity-60 text-white font-bold text-xs sm:text-sm shadow-md transition active:scale-95 cursor-pointer"
+            className="px-6 py-2.5 rounded-xl bg-[#4CC417] hover:bg-[#5CD624] disabled:opacity-60 text-[#0B1340] font-extrabold text-xs sm:text-sm shadow-md transition active:scale-95 cursor-pointer"
           >
             {isPublishing ? 'Publishing...' : 'Publish to Spring Market'}
           </button>

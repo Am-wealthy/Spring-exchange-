@@ -6,6 +6,11 @@ import { MarketFeedSkeleton, NewsFeedSkeleton, RouteViewSkeleton } from './compo
 import type { ProfileSubPage } from './components/ProfileView';
 import type { SelectedSellerInfo } from './components/SellerProfileView';
 import type { GoogleSignedInUserPayload } from './components/StudentAuthModal';
+import {
+  type BackendAuthSuccessPayload,
+  type BackendAuthUserPayload,
+  buildStudentProfileFromBackendAuth,
+} from './utils/authValidation';
 import type {
   CheckoutTarget,
   EscrowCheckoutConfirmation,
@@ -368,7 +373,9 @@ export default function App() {
   const [hasMoreProducts, setHasMoreProducts] = useState(false);
   const [isLoadingMoreProducts, setIsLoadingMoreProducts] = useState(false);
 
-  // Real Google sign-in + Complete Registration modal states
+  // Real Google sign-in + Backend JWT in-memory session (never saved to localStorage/sessionStorage)
+  const backendAccessTokenRef = useRef<string | null>(null);
+  const hasBackendSessionRef = useRef<boolean>(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [authModalReason, setAuthModalReason] = useState<string | undefined>(undefined);
   const [isRegistrationModalOpen, setIsRegistrationModalOpen] = useState(false);
@@ -1426,11 +1433,37 @@ export default function App() {
     };
   }, [activeTab, isSuperAdminRoute, isSchoolAdminRoute, loadCampusFeeds]);
 
-  // Sync Supabase Auth + Firebase Google Auth session & profile state
+  // Sync Supabase Auth + Firebase Google Auth + Backend Session state
   useEffect(() => {
     if (isSuperAdminRoute || isSchoolAdminRoute) return;
 
     let mounted = true;
+    const sessionCheckPromise = fetch('/api/auth/session', {
+      credentials: 'include',
+    })
+      .then((res) => res.json().catch(() => null))
+      .then((data: { authenticated?: boolean; user?: BackendAuthUserPayload | null } | null) => {
+        if (!mounted) return false;
+        if (data?.authenticated && data?.user?.email) {
+          hasBackendSessionRef.current = true;
+          const verifiedUser = data.user;
+          setSentryUserId(verifiedUser.uid || String(verifiedUser.id));
+          setProfile((prev) => {
+            const nextProfile = buildStudentProfileFromBackendAuth(prev, verifiedUser);
+            try {
+              window.localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(nextProfile));
+            } catch {
+              // ignore storage errors
+            }
+            return nextProfile;
+          });
+          setPendingEmail(verifiedUser.email.toLowerCase());
+          return true;
+        }
+        return false;
+      })
+      .catch(() => false);
+
     supabase.auth.getSession().then(({ data }) => {
       if (mounted && data.session?.user) {
         void syncAuthenticatedUser(data.session.user);
@@ -1445,6 +1478,8 @@ export default function App() {
         void syncAuthenticatedUser(session.user);
         void loadCampusFeeds();
       } else if (event === 'SIGNED_OUT') {
+        hasBackendSessionRef.current = false;
+        backendAccessTokenRef.current = null;
         setSentryUserId(null);
         setProfile({ ...CURRENT_STUDENT_PROFILE, hasCustomAvatar: false });
         setPendingEmail('');
@@ -1457,18 +1492,28 @@ export default function App() {
     const unsubscribeFirebase = subscribeToGoogleAuth((firebaseUser) => {
       if (!mounted) return;
       if (!firebaseUser?.email) {
-        supabase.auth.getSession().then(({ data }) => {
-          if (!mounted || data.session?.user) return;
-          try {
-            window.localStorage.removeItem(PROFILE_STORAGE_KEY);
-          } catch {
-            // ignore storage errors
+        void Promise.all([supabase.auth.getSession(), sessionCheckPromise]).then(
+          ([{ data }, hasBackendCookieSession]) => {
+            if (
+              !mounted ||
+              data.session?.user ||
+              hasBackendCookieSession ||
+              hasBackendSessionRef.current ||
+              backendAccessTokenRef.current
+            ) {
+              return;
+            }
+            try {
+              window.localStorage.removeItem(PROFILE_STORAGE_KEY);
+            } catch {
+              // ignore storage errors
+            }
+            setProfile((prev) =>
+              prev.isGoogleSignedIn ? { ...CURRENT_STUDENT_PROFILE, hasCustomAvatar: false } : prev
+            );
+            setPendingEmail('');
           }
-          setProfile((prev) =>
-            prev.isGoogleSignedIn ? { ...CURRENT_STUDENT_PROFILE, hasCustomAvatar: false } : prev
-          );
-          setPendingEmail('');
-        });
+        );
         return;
       }
 
@@ -1609,6 +1654,42 @@ export default function App() {
     }
   };
 
+  const handleBackendAuthenticated = async (payload: BackendAuthSuccessPayload) => {
+    backendAccessTokenRef.current = payload.accessToken || null;
+    hasBackendSessionRef.current = true;
+    setSentryUserId(payload.user.uid || String(payload.user.id));
+
+    let builtProfile: StudentProfile | null = null;
+    setProfile((prev) => {
+      const nextProfile = buildStudentProfileFromBackendAuth(prev, payload.user);
+      builtProfile = nextProfile;
+      try {
+        window.localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(nextProfile));
+      } catch {
+        // ignore storage errors
+      }
+      return nextProfile;
+    });
+
+    const emailLower = (payload.user.email || '').trim().toLowerCase();
+    if (emailLower) {
+      setPendingEmail(emailLower);
+    }
+
+    const displayName =
+      (builtProfile as StudentProfile | null)?.name || payload.user.fullName || 'Member';
+    if (payload.isNewRegistration) {
+      addNotification(
+        'Welcome to Spring Market',
+        `Account created for ${displayName} (${emailLower}). Complete your Member Group & ID anytime.`,
+        'registration'
+      );
+      showToast(`✅ Account created! Welcome, ${displayName}!`);
+    } else {
+      showToast(`✅ Welcome back, ${displayName}!`);
+    }
+  };
+
   // Open unified Sign-In Modal (Firebase Google Popup + Email/Password)
   const handleChooseRealGmail = () => {
     setAuthModalReason('Sign in with Google or your Wordspring email to unlock Spring Market Wallet, orders, and posting.');
@@ -1616,8 +1697,22 @@ export default function App() {
   };
 
   const handleSignOutGoogle = async () => {
+    const token = backendAccessTokenRef.current;
+    hasBackendSessionRef.current = false;
+    backendAccessTokenRef.current = null;
     try {
-      await Promise.allSettled([signOutGoogle(), signOutSupabase()]);
+      await Promise.allSettled([
+        signOutGoogle(),
+        signOutSupabase(),
+        fetch('/api/auth/logout', {
+          method: 'POST',
+          credentials: 'include',
+          headers: {
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+            'X-Requested-With': 'XMLHttpRequest',
+          },
+        }),
+      ]);
     } catch {
       // Ignore sign-out errors
     }
@@ -1641,7 +1736,7 @@ export default function App() {
   const handleDeleteAccount = async () => {
     const sbToken = await getSupabaseAccessToken().catch(() => null);
     const fbToken = sbToken ? null : await getFirebaseIdToken().catch(() => null);
-    const authToken = sbToken || fbToken;
+    const authToken = sbToken || fbToken || backendAccessTokenRef.current;
 
     if (!authToken) {
       throw new Error('Please sign in again before deleting your account.');
@@ -1874,10 +1969,14 @@ export default function App() {
     }
 
     try {
-      const authToken = (await getSupabaseAccessToken()) || (await getFirebaseIdToken());
+      const authToken =
+        (await getSupabaseAccessToken()) ||
+        (await getFirebaseIdToken()) ||
+        backendAccessTokenRef.current;
       if (authToken) {
         await fetch('/api/auth/complete-registration', {
           method: 'POST',
+          credentials: 'include',
           headers: {
             'Content-Type': 'application/json',
             Authorization: `Bearer ${authToken}`,
@@ -3232,7 +3331,7 @@ export default function App() {
 
   return (
       <div
-        className={`min-h-screen flex flex-col bg-[#F8FAFC] dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased selection:bg-blue-600 selection:text-white transition-colors ${
+        className={`min-h-screen flex flex-col bg-[#F4F6FB] dark:bg-[#060A24] text-[#0B1340] dark:text-slate-100 antialiased selection:bg-[#0B1340] selection:text-[#6BE33A] transition-colors ${
           isVideoPage ? 'pb-16 md:pb-0' : 'pb-20 md:pb-12'
         }`}
       >
@@ -3240,8 +3339,8 @@ export default function App() {
 
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed top-18 right-4 z-50 bg-[#0F172A] text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs sm:text-sm font-semibold animate-fade-in border border-slate-700">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+        <div className="fixed top-18 right-4 z-50 bg-[#0B1340] text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs sm:text-sm font-semibold animate-fade-in border border-[#4CC417]/40">
+          <CheckCircle2 className="w-4 h-4 text-[#4CC417] flex-shrink-0" />
           <span>{toastMessage}</span>
         </div>
       )}
@@ -3301,10 +3400,10 @@ export default function App() {
 
       {/* Non-blocking Incomplete Registration Banner for Partially Registered Gmail Users */}
       {profile.isGoogleSignedIn && !profile.registrationCompleted && activeTab !== 'videos' && (
-        <div className="bg-amber-50 dark:bg-amber-950/60 border-b border-amber-200 dark:border-amber-900/60 px-3.5 sm:px-6 py-2">
+        <div className="bg-[#ECFBE5] dark:bg-[#0E1747] border-b border-[#B9EAA5] dark:border-[#1E2E7A] px-3.5 sm:px-6 py-2">
           <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 text-xs">
-            <div className="flex items-center gap-2 text-amber-950 dark:text-amber-200 min-w-0 flex-1">
-              <BellRing className="w-4 h-4 text-[#DC2626] dark:text-red-400 flex-shrink-0" />
+            <div className="flex items-center gap-2 text-[#0B1340] dark:text-slate-100 min-w-0 flex-1">
+              <BellRing className="w-4 h-4 text-[#2A7D0E] dark:text-[#6BE33A] flex-shrink-0" />
               <span className="truncate">
                 Signed in as <strong>{profile.email}</strong> • Add Gender, Church Group &amp; Member ID
               </span>
@@ -3315,7 +3414,7 @@ export default function App() {
                 setPendingEmail(profile.email);
                 setIsRegistrationModalOpen(true);
               }}
-              className="px-3 py-1.5 rounded-lg bg-[#1D4ED8] hover:bg-blue-800 text-white font-bold text-[11px] transition flex-shrink-0 cursor-pointer"
+              className="px-3 py-1.5 rounded-lg bg-[#0B1340] hover:bg-[#14205C] text-white font-bold text-[11px] transition flex-shrink-0 cursor-pointer"
             >
               Complete Now
             </button>
@@ -3398,6 +3497,7 @@ export default function App() {
               }
             }}
             onSignInGoogle={handleChooseRealGmail}
+            onBackendAuthenticated={handleBackendAuthenticated}
             onOpenCompleteRegistration={() => {
               setPendingEmail(profile.email);
               setIsRegistrationModalOpen(true);
@@ -3524,7 +3624,7 @@ export default function App() {
                       </p>
                       <button
                         onClick={handleResetFilters}
-                        className="px-4 py-2 bg-[#1D4ED8] text-white text-xs font-bold rounded-xl"
+                        className="px-4 py-2 bg-[#0B1340] hover:bg-[#14205C] text-white text-xs font-bold rounded-xl cursor-pointer"
                       >
                         Clear Filters
                       </button>
@@ -3534,14 +3634,14 @@ export default function App() {
               ) : syncedListings.length === 0 && isMarketLoading ? (
                 <MarketFeedSkeleton />
               ) : syncedListings.length === 0 ? (
-                <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 sm:p-10 text-center max-w-md mx-auto my-8 shadow-2xs">
-                  <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-[#1D4ED8] dark:text-blue-400 flex items-center justify-center mx-auto mb-3">
+                <div className="bg-white dark:bg-[#0B1340] rounded-3xl border border-slate-200 dark:border-[#1E2E7A] p-8 sm:p-10 text-center max-w-md mx-auto my-8 shadow-2xs">
+                  <div className="w-12 h-12 rounded-2xl bg-[#ECFBE5] dark:bg-[#14205C] text-[#2A7D0E] dark:text-[#6BE33A] flex items-center justify-center mx-auto mb-3">
                     <ShoppingBag className="w-6 h-6" />
                   </div>
-                  <h2 className="font-heading font-extrabold text-base text-slate-900 dark:text-slate-100">
+                  <h2 className="font-heading font-extrabold text-base text-[#0B1340] dark:text-white">
                     No Registered Member Listings Yet
                   </h2>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 mb-5 leading-relaxed">
+                  <p className="text-xs text-slate-500 dark:text-slate-300 mt-1.5 mb-5 leading-relaxed">
                     Only real products and services posted by registered Wordspring members appear here.
                   </p>
                   <button
@@ -3551,9 +3651,9 @@ export default function App() {
                         setIsPostChoiceOpen(true);
                       }
                     }}
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#1D4ED8] hover:bg-blue-800 text-white text-xs font-bold rounded-xl shadow-xs transition cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#0B1340] hover:bg-[#14205C] text-white text-xs font-bold rounded-xl shadow-xs transition cursor-pointer"
                   >
-                    <Plus className="w-4 h-4" />
+                    <Plus className="w-4 h-4 text-[#4CC417]" />
                     <span>Post Item or Service</span>
                   </button>
                 </div>
@@ -3570,7 +3670,7 @@ export default function App() {
                     onPlaceOrder={handleStartListingOrder}
                     onAddToCart={handleAddToCart}
                     onChatSeller={handleStartSkillChat}
-                    icon={<Sparkles className="w-4 h-4 text-amber-500" />}
+                    icon={<Sparkles className="w-4 h-4 text-[#2A7D0E] dark:text-[#6BE33A]" />}
                   />
 
                   {/* 2. Food & Snacks */}
@@ -3585,7 +3685,7 @@ export default function App() {
                     onAddToCart={handleAddToCart}
                     onChatSeller={handleStartSkillChat}
                     onViewCategory={(cat) => navigateTo({ selectedCategory: cat }, { scrollToTop: true })}
-                    icon={<UtensilsCrossed className="w-4 h-4 text-amber-600" />}
+                    icon={<UtensilsCrossed className="w-4 h-4 text-[#0B1340] dark:text-[#6BE33A]" />}
                   />
 
                   {/* 3. Hair & Beauty */}
@@ -3600,7 +3700,7 @@ export default function App() {
                     onAddToCart={handleAddToCart}
                     onChatSeller={handleStartSkillChat}
                     onViewCategory={(cat) => navigateTo({ selectedCategory: cat }, { scrollToTop: true })}
-                    icon={<Scissors className="w-4 h-4 text-pink-600" />}
+                    icon={<Scissors className="w-4 h-4 text-[#2A7D0E] dark:text-[#6BE33A]" />}
                   />
 
                   {/* 4. Books, Media & Tech */}
@@ -3615,7 +3715,7 @@ export default function App() {
                     onAddToCart={handleAddToCart}
                     onChatSeller={handleStartSkillChat}
                     onViewCategory={(cat) => navigateTo({ selectedCategory: cat }, { scrollToTop: true })}
-                    icon={<BookOpen className="w-4 h-4 text-blue-600" />}
+                    icon={<BookOpen className="w-4 h-4 text-[#0B1340] dark:text-[#6BE33A]" />}
                   />
 
                   {/* 5. Apparel & Thrift */}
@@ -3630,7 +3730,7 @@ export default function App() {
                     onAddToCart={handleAddToCart}
                     onChatSeller={handleStartSkillChat}
                     onViewCategory={(cat) => navigateTo({ selectedCategory: cat }, { scrollToTop: true })}
-                    icon={<Shirt className="w-4 h-4 text-purple-600" />}
+                    icon={<Shirt className="w-4 h-4 text-[#0B1340] dark:text-[#6BE33A]" />}
                   />
 
                   {/* 6. Errands & Home Care */}
@@ -3645,7 +3745,7 @@ export default function App() {
                     onAddToCart={handleAddToCart}
                     onChatSeller={handleStartSkillChat}
                     onViewCategory={(cat) => navigateTo({ selectedCategory: cat }, { scrollToTop: true })}
-                    icon={<Bike className="w-4 h-4 text-emerald-600" />}
+                    icon={<Bike className="w-4 h-4 text-[#2A7D0E] dark:text-[#6BE33A]" />}
                   />
 
                   {hasMoreProducts && (
@@ -3667,13 +3767,13 @@ export default function App() {
         </main>
       )}
 
-      {/* Footer in Charcoal Black (#0F172A) — hidden on full-screen video feed */}
+      {/* Footer in Wordspring Church Logo Midnight Navy (#0B1340) — hidden on full-screen video feed */}
       {!isVideoPage && (
-        <footer className="mt-auto bg-[#0F172A] text-slate-400 text-xs border-t border-slate-800">
+        <footer className="mt-auto bg-[#0B1340] text-slate-300 text-xs border-t border-[#1D2B6F]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
             <div className="flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-[#0D163E] flex items-center justify-center overflow-hidden shadow-xs border border-white/15">
+                <div className="w-8 h-8 rounded-lg bg-[#080E30] flex items-center justify-center overflow-hidden shadow-xs border border-[#4CC417]/40">
                   <img
                     src={SCHOOL_LOGO_SRC}
                     alt="Wordspring Church Logo"
@@ -3684,19 +3784,19 @@ export default function App() {
                   />
                 </div>
                 <span className="font-heading font-black text-white text-sm">
-                  Spring Market
+                  Spring <span className="text-[#4CC417]">Market</span>
                 </span>
               </div>
 
-              <div className="flex items-center gap-3 text-xs text-slate-400 font-medium">
-                <a href="/school-admin" className="hover:text-white transition-colors">
+              <div className="flex items-center gap-3 text-xs text-slate-300 font-medium">
+                <a href="/school-admin" className="hover:text-[#6BE33A] transition-colors">
                   Wordspring Sanctuary
                 </a>
-                <span aria-hidden="true">•</span>
-                <a href="/bobo" className="hover:text-white transition-colors">
+                <span aria-hidden="true" className="text-[#4CC417]">•</span>
+                <a href="/bobo" className="hover:text-[#6BE33A] transition-colors">
                   Church Courtyard
                 </a>
-                <span aria-hidden="true">•</span>
+                <span aria-hidden="true" className="text-[#4CC417]">•</span>
                 <span>Home Cells &amp; Environs</span>
               </div>
             </div>
@@ -3865,6 +3965,7 @@ export default function App() {
             isOpen={isAuthModalOpen}
             reason={authModalReason}
             onGoogleSignedIn={handleGoogleSignedIn}
+            onBackendAuthenticated={handleBackendAuthenticated}
             onClose={() => setIsAuthModalOpen(false)}
           />
         )}

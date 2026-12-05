@@ -16,7 +16,7 @@ export const PWAInstallButton: React.FC = () => {
       <button
         type="button"
         onClick={() => void install()}
-        className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shadow-xs transition active:scale-95 cursor-pointer whitespace-nowrap shrink-0"
+        className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#4CC417] hover:bg-[#5CD624] text-[#0B1340] font-extrabold text-xs shadow-xs transition active:scale-95 cursor-pointer whitespace-nowrap shrink-0"
         title="Install Spring Market App"
         aria-label="Install App"
       >
@@ -31,7 +31,7 @@ export const PWAInstallButton: React.FC = () => {
       <button
         type="button"
         onClick={() => setShowIOSGuide(true)}
-        className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shadow-xs transition active:scale-95 cursor-pointer whitespace-nowrap shrink-0"
+        className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#4CC417] hover:bg-[#5CD624] text-[#0B1340] font-extrabold text-xs shadow-xs transition active:scale-95 cursor-pointer whitespace-nowrap shrink-0"
         title="Install Spring Market on iPhone or iPad"
         aria-label="Install on iOS"
       >
@@ -68,20 +68,20 @@ export const PWAInstallButton: React.FC = () => {
 
             <ol className="mt-4 space-y-3 text-sm text-slate-700 dark:text-slate-300">
               <li className="flex items-center gap-2.5">
-                <span className="w-6 h-6 rounded-full bg-blue-50 dark:bg-blue-950/60 text-[#1D4ED8] dark:text-blue-400 font-bold text-xs flex items-center justify-center shrink-0">
+                <span className="w-6 h-6 rounded-full bg-[#EEF2FB] dark:bg-[#14205C] text-[#0B1340] dark:text-[#6BE33A] font-bold text-xs flex items-center justify-center shrink-0">
                   1
                 </span>
                 <span>
-                  Tap the <Share className="w-4 h-4 inline text-[#1D4ED8] dark:text-blue-400 mx-0.5" />{' '}
+                  Tap the <Share className="w-4 h-4 inline text-[#2A7D0E] dark:text-[#6BE33A] mx-0.5" />{' '}
                   <strong>Share</strong> button in Safari&apos;s toolbar.
                 </span>
               </li>
               <li className="flex items-center gap-2.5">
-                <span className="w-6 h-6 rounded-full bg-blue-50 dark:bg-blue-950/60 text-[#1D4ED8] dark:text-blue-400 font-bold text-xs flex items-center justify-center shrink-0">
+                <span className="w-6 h-6 rounded-full bg-[#EEF2FB] dark:bg-[#14205C] text-[#0B1340] dark:text-[#6BE33A] font-bold text-xs flex items-center justify-center shrink-0">
                   2
                 </span>
                 <span>
-                  Scroll down and tap <PlusSquare className="w-4 h-4 inline text-[#1D4ED8] dark:text-blue-400 mx-0.5" />{' '}
+                  Scroll down and tap <PlusSquare className="w-4 h-4 inline text-[#2A7D0E] dark:text-[#6BE33A] mx-0.5" />{' '}
                   <strong>Add to Home Screen</strong>.
                 </span>
               </li>
@@ -90,7 +90,7 @@ export const PWAInstallButton: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowIOSGuide(false)}
-              className="mt-5 w-full rounded-xl bg-[#1D4ED8] hover:bg-blue-800 py-2.5 text-sm font-bold text-white transition cursor-pointer"
+              className="mt-5 w-full rounded-xl bg-[#0B1340] hover:bg-[#14205C] dark:bg-[#4CC417] dark:hover:bg-[#5CD624] py-2.5 text-sm font-bold text-white dark:text-[#0B1340] transition cursor-pointer"
             >
               Got it
             </button>

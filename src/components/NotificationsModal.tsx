@@ -27,32 +27,32 @@ function getKindMeta(kind: NotificationKind) {
     case 'order':
       return {
         icon: Package,
-        iconBg: 'bg-emerald-100 text-emerald-700',
+        iconBg: 'bg-[#ECFBE5] dark:bg-[#102B14]/70 text-[#2A7D0E] dark:text-[#6BE33A]',
         label: 'Order Update',
       };
     case 'flash_drop':
       return {
         icon: Flame,
-        iconBg: 'bg-red-100 text-[#DC2626]',
+        iconBg: 'bg-[#0B1340] text-[#4CC417]',
         label: 'Flash Drop',
       };
     case 'registration':
       return {
         icon: GraduationCap,
-        iconBg: 'bg-amber-100 text-amber-800',
+        iconBg: 'bg-[#EEF2FB] dark:bg-[#14205C] text-[#0B1340] dark:text-[#6BE33A]',
         label: 'Registration',
       };
     case 'video':
       return {
         icon: Film,
-        iconBg: 'bg-slate-900 text-white',
+        iconBg: 'bg-[#0B1340] text-white',
         label: 'Church Reel',
       };
     case 'listing':
     default:
       return {
         icon: ShoppingBag,
-        iconBg: 'bg-blue-100 text-[#1D4ED8]',
+        iconBg: 'bg-[#EEF2FB] dark:bg-[#14205C] text-[#0B1340] dark:text-[#6BE33A]',
         label: 'Marketplace',
       };
   }
@@ -120,18 +120,18 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
       aria-modal="true"
       aria-label="Spring Market Notifications"
     >
-      <div className="relative bg-white dark:bg-slate-900 rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200 dark:border-slate-800 max-h-[88vh] flex flex-col">
+      <div className="relative bg-white dark:bg-[#0B1340] rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200 dark:border-[#1E2E7A] max-h-[88vh] flex flex-col">
         {/* Header */}
-        <div className="bg-[#1D4ED8] text-white px-5 py-4 flex items-center justify-between gap-2 flex-shrink-0">
+        <div className="bg-gradient-to-r from-[#0B1340] via-[#14205C] to-[#1D2B6F] border-b-2 border-[#4CC417] text-white px-5 py-4 flex items-center justify-between gap-2 flex-shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center flex-shrink-0">
-              <Bell className="w-5 h-5 text-white" />
+            <div className="w-9 h-9 rounded-xl bg-[#4CC417]/20 border border-[#4CC417]/50 flex items-center justify-center flex-shrink-0">
+              <Bell className="w-5 h-5 text-[#4CC417]" />
             </div>
             <div className="min-w-0">
               <h2 className="font-heading font-extrabold text-base sm:text-lg text-white truncate">
                 Notifications
               </h2>
-              <p className="text-xs text-blue-100 truncate">
+              <p className="text-xs text-white/80 truncate">
                 {unreadCount > 0
                   ? `${unreadCount} unread Spring Market alert${unreadCount === 1 ? '' : 's'}`
                   : 'All Spring Market alerts read'}
@@ -163,10 +163,10 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
 
         {/* Push Notifications Strip */}
         {pushStatus !== 'unsupported' && (
-          <div className="px-4 py-2.5 bg-blue-50/70 dark:bg-blue-950/40 border-b border-blue-100 dark:border-blue-900/60 flex items-center justify-between gap-3 flex-shrink-0">
+          <div className="px-4 py-2.5 bg-[#EEF2FB] dark:bg-[#14205C] border-b border-[#C6D2EC] dark:border-[#24368A] flex items-center justify-between gap-3 flex-shrink-0">
             <div className="min-w-0">
-              <p className="text-xs font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
-                <BellRing className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-blue-400" />
+              <p className="text-xs font-bold text-[#0B1340] dark:text-slate-100 flex items-center gap-1.5">
+                <BellRing className="w-3.5 h-3.5 text-[#2A7D0E] dark:text-[#6BE33A]" />
                 <span>
                   {pushStatus === 'enabled'
                     ? 'Device Push Alerts Active'
@@ -184,7 +184,7 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
                 type="button"
                 onClick={() => void handleEnablePush()}
                 disabled={pushStatus === 'enabling'}
-                className="px-3 py-1.5 rounded-xl bg-[#1D4ED8] hover:bg-blue-700 disabled:opacity-60 text-white text-xs font-bold transition cursor-pointer flex-shrink-0"
+                className="px-3 py-1.5 rounded-xl bg-[#4CC417] hover:bg-[#5CD624] disabled:opacity-60 text-[#0B1340] text-xs font-extrabold transition cursor-pointer flex-shrink-0"
               >
                 {pushStatus === 'enabling' ? 'Enabling...' : 'Enable Push Alerts'}
               </button>
@@ -193,10 +193,10 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
         )}
 
         {/* Notifications Feed */}
-        <div className="overflow-y-auto p-3.5 sm:p-4 space-y-2.5 bg-[#F8FAFC] dark:bg-slate-950 flex-1">
+        <div className="overflow-y-auto p-3.5 sm:p-4 space-y-2.5 bg-[#F8FAFC] dark:bg-[#060A24] flex-1">
           {notifications.length === 0 ? (
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center">
-              <Bell className="w-10 h-10 text-slate-300 dark:text-slate-600 mx-auto mb-2" />
+            <div className="bg-white dark:bg-[#0B1340] rounded-2xl border border-slate-200 dark:border-[#1E2E7A] p-8 text-center">
+              <Bell className="w-10 h-10 text-slate-300 dark:text-slate-500 mx-auto mb-2" />
               <h3 className="font-bold text-sm text-slate-800 dark:text-slate-100">No Notifications Yet</h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                 Order alerts, Flash Drops, and registration updates will appear here.
@@ -214,8 +214,8 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
                   onClick={() => onSelectNotification(item)}
                   className={`w-full text-left p-3.5 rounded-2xl border transition flex items-start gap-3 cursor-pointer ${
                     item.read
-                      ? 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
-                      : 'bg-blue-50/70 dark:bg-blue-950/35 border-blue-200 dark:border-blue-800/70 hover:border-[#1D4ED8] shadow-2xs'
+                      ? 'bg-white dark:bg-[#0B1340] border-slate-200 dark:border-[#1E2E7A] hover:border-slate-300 dark:hover:border-[#24368A]'
+                      : 'bg-[#EEF2FB]/80 dark:bg-[#14205C] border-[#C6D2EC] dark:border-[#4CC417]/60 hover:border-[#4CC417] shadow-2xs'
                   }`}
                 >
                   <div
@@ -243,7 +243,7 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
 
                   {!item.read && (
                     <span
-                      className="w-2.5 h-2.5 rounded-full bg-[#DC2626] flex-shrink-0 mt-1"
+                      className="w-2.5 h-2.5 rounded-full bg-[#4CC417] flex-shrink-0 mt-1"
                       aria-label="Unread notification"
                     />
                   )}
